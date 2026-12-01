@@ -1,4 +1,8 @@
 // src/mailer.js — sends the Gmail OTP + certificate result emails, honestly.
+// v2.2.0: OTP email redesigned with the blue/gold AI Coding Mentor brand
+// (same subject and same plain-text version — only the HTML is new).
+// v2.2.2: footer now says the email was sent automatically and asks
+// learners not to reply to it.
 //
 // HOW EMAIL LEAVES THIS SERVER (v2.1.0):
 // 1. BREVO HTTPS API first (BREVO_API_KEY + BREVO_SENDER_EMAIL).
@@ -124,12 +128,24 @@ async function sendOtpEmail(to, code) {
     'It is valid for 10 minutes and can be used only once. ' +
     'If you did not ask for this code, ignore this email.\n\n' +
     '— AI Coding Mentor';
+  const siteUrl = 'https://aryancodes-dev.github.io/ai-coding-mentor/';
   const html =
-    '<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;">' +
-    '<h2 style="color:#4f46e5;">Your AI Coding Mentor login code</h2>' +
-    '<p style="font-size:28px;font-weight:bold;letter-spacing:6px;">' + code + '</p>' +
-    '<p>It is valid for <b>10 minutes</b> and can be used only once. If you did not ask for this code, ignore this email.</p>' +
-    '<p style="color:#667085;font-size:13px;">— AI Coding Mentor</p></div>';
+    '<div style="background:#eef2ff;padding:24px 12px;font-family:Arial,sans-serif;">'
+    + '<div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;">'
+    + '<div style="background:linear-gradient(135deg,#0b4fd6,#0a3fae);padding:28px 24px 24px;text-align:center;">'
+    + '<p style="margin:0;color:#ffffff;font-size:24px;font-weight:bold;">AI Coding Mentor</p>'
+    + '<p style="margin:8px 0 0;color:#f2d06b;font-size:11px;letter-spacing:3px;">CODE TODAY &bull; LEAD TOMORROW</p></div>'
+    + '<div style="padding:28px 24px;">'
+    + '<h1 style="margin:0 0 8px;font-size:20px;color:#0f172a;">Your login code</h1>'
+    + '<p style="margin:0 0 20px;color:#475569;font-size:15px;line-height:1.6;">Use the code below to log in. It is valid for <b>10 minutes</b> and can be used only once.</p>'
+    + '<div style="background:#eef4ff;border:2px dashed #0b4fd6;border-radius:12px;padding:22px 12px;text-align:center;">'
+    + '<p style="margin:0;color:#0b4fd6;font-size:38px;font-weight:bold;letter-spacing:10px;">' + code + '</p></div>'
+    + '<p style="margin:16px 0 0;text-align:center;color:#64748b;font-size:13px;">Valid for 10 minutes &middot; One-time use</p>'
+    + '<p style="margin:20px 0 0;color:#64748b;font-size:13px;line-height:1.6;">If you didn&rsquo;t ask for this code, just ignore this email. We will never ask you for your code.</p>'
+    + '</div>'
+    + '<div style="border-top:1px solid #e2e8f0;padding:18px 24px 22px;text-align:center;">'
+    + '<p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.6;">AI Coding Mentor &mdash; CODE TODAY &bull; LEAD TOMORROW<br><a href="' + siteUrl + '" style="color:#0b4fd6;">aryancodes-dev.github.io/ai-coding-mentor</a><br>This email was sent automatically by AI Coding Mentor. Please don&rsquo;t reply to this email.</p>'
+    + '</div></div></div>';
   return sendMail(to, 'Your AI Coding Mentor login code: ' + code, text, html, 'OTP');
 }
 

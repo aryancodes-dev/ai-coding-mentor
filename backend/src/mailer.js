@@ -54,4 +54,31 @@ async function sendOtpEmail(to, code) {
   }
 }
 
-module.exports = { emailConfigured, sendOtpEmail };
+module.exports = { emailConfigured, sendOtpEmail, sendResultEmail };
+
+// Sends the certificate exam result email (v2.0.0). Uses the beautiful
+// HTML template in email-templates.js. Returns { sent: true } or
+// { sent: false, reason } — if SMTP is not configured nothing is sent
+// and nothing is claimed as sent.
+async function sendResultEmail(to, data) {
+  const transport = getTransporter();
+  if (!transport) {
+    console.log('[mailer] result email NOT sent — SMTP not configured (to ' + to + ', ' + data.path + ' ' + data.tier + ')');
+    return { sent: false, reason: 'not-configured' };
+  }
+  const { resultEmail } = require('./email-templates');
+  const tpl = resultEmail(data);
+  try {
+    await transport.sendMail({
+      from: process.env.SMTP_FROM || process.env.SMTP_USER,
+      to,
+      subject: tpl.subject,
+      text: tpl.text,
+      html: tpl.html,
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error('[mailer] failed to send result email:', err.message);
+    return { sent: false, reason: 'send-failed' };
+  }
+}

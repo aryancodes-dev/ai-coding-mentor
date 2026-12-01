@@ -47,4 +47,30 @@ function requireAuth(req, res, next) {
   }
 }
 
-module.exports = { hashPassword, checkPassword, signToken, requireAuth };
+// Optional auth (v2.0.0): guests may call the route without a token.
+// If a Bearer token IS sent it must be valid; a bad token is rejected
+// rather than silently treated as a guest.
+function optionalAuth(req, res, next) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token) { req.user = null; return next(); }
+  try {
+    req.user = jwt.verify(token, JWT_SECRET);
+    next();
+  } catch (e) {
+    return res.status(401).json({ ok: false, error: 'Login has expired. Please sign in again.' });
+  }
+}
+
+// Admin check (v2.0.0): the JWT user's email must equal ADMIN_EMAIL.
+// If ADMIN_EMAIL is not set, nobody is admin.
+function requireAdmin(req, res, next) {
+  const adminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase();
+  if (!adminEmail) return res.status(403).json({ ok: false, error: 'Admin access is not configured.' });
+  if (!req.user || String(req.user.email || '').toLowerCase() !== adminEmail) {
+    return res.status(403).json({ ok: false, error: 'Admin access required.' });
+  }
+  next();
+}
+
+module.exports = { hashPassword, checkPassword, signToken, requireAuth, optionalAuth, requireAdmin };

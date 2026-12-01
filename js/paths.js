@@ -72,10 +72,20 @@
       var done = doneLessons(path.id).length;
       var total = path.lessons.length;
       var pct = total ? Math.round((done / total) * 100) : 0;
+      var levelLine = "";
+      if (hasACM && ACM.progress) {
+        var unlocked = ACM.progress.unlockedLevel(path.lang);
+        var passedCount = (ACM.levels || []).filter(function (lv) { return ACM.progress.passedLevel(path.lang, lv); }).length;
+        levelLine = "<p>Practice level: <strong>" + esc(ACM.levelLabels[unlocked] || unlocked) + "</strong> unlocked (" + passedCount + " of 5 levels passed)</p>";
+      }
       html += '<article class="card"><h2>' + esc(path.title) + '</h2>' +
         '<p><span class="badge">' + esc(path.lang) + '</span> <span class="badge">' + esc(path.icon) + '</span></p>' +
         '<p>' + esc(path.desc) + '</p>' +
-        '<p>' + total + ' lessons</p>' + progressBar(done, total) +
+        '<p>' + total + ' lessons</p>' + progressBar(done, total) + levelLine +
+        '<p style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-ghost" href="trainer.html">Trainer</a>' +
+        '<a class="btn btn-ghost" href="mock.html">Mock tests</a>' +
+        '<a class="btn btn-ghost" href="exam.html">Exam</a>' +
+        '<a class="btn btn-ghost" href="certificate.html">Certificate</a></p>' +
         '<button type="button" class="btn btn-primary" data-open-path="' + esc(path.id) + '">' +
         (done > 0 ? (pct === 100 ? "Review path" : "Continue path") : "Start path") + '</button></article>';
     });
@@ -91,8 +101,10 @@
       '<h2>' + esc(path.title) + '</h2><p>' + esc(path.desc) + '</p>' + progressBar(done.length, path.lessons.length);
     if (complete) {
       html += '<div class="card"><h3>Path complete — well done!</h3>' +
-        '<p>You finished every lesson in ' + esc(path.title) + '. You can claim your certificate for this path.</p>' +
-        '<a class="btn btn-primary" href="certificate.html">Get your certificate</a></div>';
+        '<p>You finished every lesson in ' + esc(path.title) + '. Next: practise at each level, then take the proctored exam to earn your certificate.</p>' +
+        '<p style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-primary" href="exam.html">Take the exam</a> ' +
+        '<a class="btn btn-ghost" href="trainer.html">Practise</a> ' +
+        '<a class="btn btn-ghost" href="certificate.html">My certificates</a></p></div>';
     }
     html += '<ol>';
     path.lessons.forEach(function (lesson, i) {

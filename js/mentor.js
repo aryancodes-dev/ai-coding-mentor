@@ -1,9 +1,11 @@
-/* AI Coding Mentor — AI Mentor + Doubt Solver page logic.
-   Uses the shared ACM contract from js/app.js (never redefined here).
-   Live AI first (Groq, then Gemini, via ACM.ai.callAI); if that returns
-   nothing, answers come only from the curated offline KB in
-   data/mentor-kb.js. The mentor never invents an offline answer.
-   Chat history is session-only. Saved doubts live in ACM.store 'notes'. */
+/* AI Coding Mentor — AI Mentor + Doubt Solver page logic (v2.0.0).
+   Server-side AI (Coursera model): the mentor answers live from the
+   platform's own AI via POST /api/ai (ACM.ai.ask). The user NEVER
+   provides a key — there is no key input anywhere in the app. If the
+   live AI is unreachable, answers come only from the curated offline
+   KB in data/mentor-kb.js, labelled honestly. The mentor never
+   invents an offline answer. Chat history is session-only; saved
+   doubts live in ACM.store 'notes'. */
 (function () {
   'use strict';
 
@@ -15,7 +17,7 @@
     ? ACM_DATA_MENTOR_KB
     : [];
 
-  var NO_MATCH_TEXT = "I don't have an offline answer for this — add a free Groq or Gemini key in Settings → Developer Only for live answers.";
+  var NO_MATCH_TEXT = "I don't have an offline answer for this — the live AI is resting right now. Try asking about a topic from the lessons (variables, loops, functions, arrays, recursion, sorting, binary search) or try again in a little while.";
 
   var lang = 'en'; // 'en' = English, 'hi' = Hinglish
   var history = []; // AI conversation history, session-only: [{ role, content }]
@@ -43,7 +45,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Escaped text with line breaks kept, so step-by-step KB answers stay readable.
   function formatText(text) {
     return esc(String(text)).replace(/\n/g, '<br>');
   }
@@ -74,8 +75,6 @@
     wrap.scrollIntoView({ block: 'nearest' });
   }
 
-  // Every mentor answer carries an honest source badge. `suggestions` is an
-  // optional array of { label, question } shown as clickable chips.
   function addMentorMessage(question, answer, sourceLabel, suggestions) {
     hideChatEmpty();
     var wrap = document.createElement('div');
@@ -133,9 +132,6 @@
   }
 
   // --- Offline KB matching -------------------------------------------------
-  // Score an entry by keyword overlap with the question. Multi-word
-  // keywords score more than single words; single shared words count too,
-  // so near-misses can still be ranked for the "closest topics" chips.
   function scoreEntry(entry, qLower, qWords) {
     var score = 0;
     var keywords = entry.keywords || [];
@@ -187,7 +183,7 @@
     return { answer: best.title + '\n\n' + text, suggestions: [] };
   }
 
-  // --- Ask flow: live AI first, curated offline KB second -----------------
+  // --- Ask flow: live server AI first, curated offline KB second ----------
   async function ask(question) {
     var q = String(question || '').trim();
     if (!q || busy) {
@@ -203,20 +199,12 @@
 
     var result = null;
     try {
-      if (ACM.ai && typeof ACM.ai.callAI === 'function') {
+      if (ACM.ai && typeof ACM.ai.ask === 'function') {
         var langName = lang === 'hi'
           ? 'Hinglish (Hindi written in Roman letters)'
           : 'English';
-        // history already ends with this user question (pushed above),
-        // so it must not be appended a second time.
-        var messages = [
-          {
-            role: 'system',
-            content: 'You are a friendly coding mentor for beginners. Explain simply, with a short example. Answer in ' + langName + '.'
-          }
-        ].concat(history);
-        // callAI may be sync or async; await handles both.
-        result = await ACM.ai.callAI(messages);
+        var prompt = 'You are a friendly coding mentor for beginners. Explain simply, with a short example. Answer in ' + langName + '.\n\nQuestion: ' + q;
+        result = await ACM.ai.ask(prompt);
       }
     } catch (e) {
       result = null;
@@ -226,16 +214,15 @@
       thinking.parentNode.removeChild(thinking);
     }
 
-    if (result && result.text) {
-      var sourceLabel = result.source === 'gemini' ? 'Live AI — Gemini' : 'Live AI — Groq';
+    if (result && !result.offline && result.text) {
       history.push({ role: 'assistant', content: result.text });
       if (history.length > 10) {
         history = history.slice(-10);
       }
-      addMentorMessage(q, result.text, sourceLabel, []);
+      addMentorMessage(q, result.text, 'Live AI', []);
     } else {
       var offline = offlineAnswer(q);
-      addMentorMessage(q, offline.answer, 'Offline mentor — no AI key set', offline.suggestions);
+      addMentorMessage(q, offline.answer, 'Offline answer — live AI is resting', offline.suggestions);
     }
 
     busy = false;

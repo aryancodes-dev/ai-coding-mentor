@@ -74,7 +74,7 @@
       if (!res || res.offline === true || res.ok === false) {
         var empty = document.createElement("p");
         empty.className = "empty-state";
-        empty.textContent = "Leaderboard needs the backend — connect it in Settings → Developer Only.";
+        empty.textContent = "The leaderboard needs the platform backend — it will appear once the backend is reachable.";
         box.appendChild(empty);
         return;
       }
@@ -111,7 +111,7 @@
       box.innerHTML = "";
       var empty = document.createElement("p");
       empty.className = "empty-state";
-      empty.textContent = "Leaderboard needs the backend — connect it in Settings → Developer Only.";
+      empty.textContent = "The leaderboard needs the platform backend — it will appear once the backend is reachable.";
       box.appendChild(empty);
     });
   }

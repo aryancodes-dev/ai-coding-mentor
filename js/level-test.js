@@ -36,12 +36,12 @@
   var saved = false;
 
   function levelFor(score) {
-    if (score <= 6) return { name: "Beginner", path: "python", pathName: "Python Basics", alt: "C Programming", altId: "c",
+    if (score <= 6) return { name: "Beginner", startLevel: "easy", path: "python", pathName: "Python Basics", alt: "C Programming", altId: "c",
       advice: "Start from the very beginning. Python Basics (or C Programming if you prefer your BCA syllabus order) builds the core ideas step by step — variables, decisions, loops and functions." };
-    if (score <= 11) return { name: "Intermediate", path: "javascript", pathName: "JavaScript Basics", alt: "Data Structures and Algorithms", altId: "dsa",
+    if (score <= 11) return { name: "Intermediate", startLevel: "intermediate", path: "javascript", pathName: "JavaScript Basics", alt: "Data Structures and Algorithms", altId: "dsa",
       advice: "You know the basics. JavaScript Basics turns that knowledge into interactive web pages, or jump to Data Structures and Algorithms to sharpen problem solving." };
-    return { name: "Advanced", path: "dsa", pathName: "Data Structures and Algorithms", alt: "Project Path", altId: "projects",
-      advice: "You are ready for harder material. Data Structures and Algorithms prepares you for interviews, and the Project Path turns your skills into portfolio projects." };
+    return { name: "Advanced", startLevel: "hard", path: "dsa", pathName: "Data Structures and Algorithms", alt: "Web Development", altId: "web",
+      advice: "You are ready for harder material. Data Structures and Algorithms prepares you for interviews, and Web Development turns your skills into portfolio projects." };
   }
 
   function renderIntro() {
@@ -103,6 +103,9 @@
       '<p class="stat">Score: ' + score + " / " + TOTAL + "</p>" +
       "<p>Your level is <strong>" + level.name + "</strong>.</p>" +
       "<p>" + esc(level.advice) + "</p>" +
+      "<p>Your practice starting level is <strong>" +
+      (hasACM && ACM.levelLabels ? ACM.levelLabels[level.startLevel] : level.startLevel) +
+      "</strong> — the Trainer, mock tests and exams start there, and harder levels unlock as you pass each one.</p>" +
       '<p>Recommended starting path: <a class="btn btn-primary" href="paths.html">Start ' + esc(level.pathName) + '</a> ' +
       '<a class="btn btn-ghost" href="paths.html">Browse all paths</a></p>' +
       '<p><button type="button" class="btn btn-primary" id="save-level"' + (saved ? " disabled" : "") + ">" +
@@ -122,6 +125,13 @@
       var p = getProgress();
       p.level = level.name;
       saveProgress(p);
+      if (hasACM && ACM.progress && ACM.progress.setStartLevel) {
+        // v2: the level-test result sets the practice starting level.
+        ACM.progress.setStartLevel(level.startLevel);
+      } else {
+        p.startLevel = level.startLevel;
+        saveProgress(p);
+      }
       saved = true;
       toast("Your level (" + level.name + ") has been saved.");
       document.getElementById("save-level").disabled = true;

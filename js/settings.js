@@ -1,13 +1,15 @@
+/* AI Coding Mentor — Settings page logic (v2.0.0).
+   User-facing sections only: Profile, Theme, Language, Notifications,
+   Pro plan + Transactions, Learning data, Advanced, Help, About.
+   There is NO backend-connection section and NO key section anywhere
+   in this file or in settings.html — the platform's backend and AI
+   key live on the server and are never shown, asked for or stored
+   in the frontend. The export never includes any key. */
 (function () {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
   function setText(el, msg) { if (el) el.textContent = msg || ''; }
-  function masked(key) {
-    if (!key) return 'Not set.';
-    var tail = String(key).slice(-4);
-    return 'Saved (ends …' + tail + ').';
-  }
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -46,81 +48,7 @@
       ACM.toast('Profile saved.');
     });
 
-    /* ---------- Backend ---------- */
-    var urlInput = $('backend-url');
-    var backendStatus = $('backend-status');
-    if (urlInput) urlInput.value = ACM.store.get('backend_url', '') || '';
-    var bSave = $('backend-save');
-    if (bSave) bSave.addEventListener('click', function () {
-      var v = urlInput ? urlInput.value.trim() : '';
-      ACM.store.set('backend_url', v);
-      setText(backendStatus, v ? 'Backend URL saved.' : 'Backend URL cleared — the platform will keep working fully on this device.');
-      ACM.toast('Backend URL saved.');
-    });
-    var bTest = $('backend-test');
-    if (bTest) bTest.addEventListener('click', function () {
-      setText(backendStatus, 'Testing connection…');
-      ACM.api.get('/api/health').then(function (res) {
-        if (res && res.ok) {
-          setText(backendStatus, 'Connected — backend is alive' + (res.version ? ' (version ' + res.version + ')' : '') + '.');
-        } else if (res && res.offline) {
-          setText(backendStatus, 'Could not reach the backend. Check the URL and that the backend is running. Free Render services sleep after inactivity and take 30–60 seconds to wake — try again in a minute.');
-        } else {
-          setText(backendStatus, 'Backend answered but did not report healthy. Check the URL.');
-        }
-      });
-    });
-
-    /* ---------- Developer Only: AI keys ---------- */
-    var groqInput = $('groq-key');
-    var geminiInput = $('gemini-key');
-    var keysStatus = $('keys-status');
-    function refreshSaved() {
-      var keys = ACM.ai.getKeys();
-      setText($('groq-saved'), masked(keys.groq));
-      setText($('gemini-saved'), masked(keys.gemini));
-    }
-    refreshSaved();
-    function bindToggle(btnId, input) {
-      var btn = $(btnId);
-      if (!btn || !input) return;
-      btn.addEventListener('click', function () {
-        var show = input.type === 'password';
-        input.type = show ? 'text' : 'password';
-        btn.textContent = show ? 'Hide key' : 'Show key';
-        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
-      });
-    }
-    bindToggle('groq-toggle', groqInput);
-    bindToggle('gemini-toggle', geminiInput);
-    var kSave = $('keys-save');
-    if (kSave) kSave.addEventListener('click', function () {
-      ACM.store.set('groq_key', groqInput ? groqInput.value.trim() : '');
-      ACM.store.set('gemini_key', geminiInput ? geminiInput.value.trim() : '');
-      if (groqInput) groqInput.value = '';
-      if (geminiInput) geminiInput.value = '';
-      refreshSaved();
-      setText(keysStatus, 'Keys saved on this device only.');
-      ACM.toast('AI keys saved.');
-    });
-    var kTest = $('keys-test');
-    if (kTest) kTest.addEventListener('click', function () {
-      var keys = ACM.ai.getKeys();
-      if (!keys.groq && !keys.gemini) {
-        setText(keysStatus, 'No AI key set. Add a free Groq or Gemini key above first.');
-        return;
-      }
-      setText(keysStatus, 'Testing live AI…');
-      ACM.ai.callAI([{ role: 'user', content: 'Reply with the single word OK.' }]).then(function (res) {
-        if (res && res.text) {
-          setText(keysStatus, 'Live AI works — answered via ' + res.source + ': ' + res.text.trim().slice(0, 80));
-        } else {
-          setText(keysStatus, 'The AI did not answer. Check the key is correct and that you are online.');
-        }
-      });
-    });
-
-    /* ---------- Appearance ---------- */
+    /* ---------- Theme ---------- */
     var themeSelect = $('theme-select');
     if (themeSelect) {
       themeSelect.value = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -133,14 +61,90 @@
       ACM.toast('Theme set to ' + want + '.');
     });
 
-    /* ---------- My data ---------- */
+    /* ---------- Language ---------- */
+    var langSelect = $('language-select');
+    if (langSelect) langSelect.value = ACM.store.get('mentor_lang', 'en') || 'en';
+    var lApply = $('language-apply');
+    if (lApply) lApply.addEventListener('click', function () {
+      ACM.store.set('mentor_lang', langSelect ? langSelect.value : 'en');
+      ACM.toast('Mentor language saved.');
+    });
+
+    /* ---------- Notifications ---------- */
+    var notifToggle = $('notifications-toggle');
+    var notifStatus = $('notifications-status');
+    if (notifToggle) {
+      notifToggle.checked = !!ACM.store.get('notifications', false);
+      notifToggle.addEventListener('change', function () {
+        ACM.store.set('notifications', notifToggle.checked);
+        setText(notifStatus, notifToggle.checked
+          ? 'Daily practice reminders are on. Your browser may ask for permission the first time.'
+          : 'Daily practice reminders are off.');
+        ACM.toast(notifToggle.checked ? 'Reminders turned on.' : 'Reminders turned off.');
+      });
+    }
+
+    /* ---------- Pro plan + Transactions ---------- */
+    var proStatus = $('pro-status');
+    var txList = $('transactions-list');
+    var txEmpty = $('transactions-empty');
+    var pro = ACM.progress.get().pro || {};
+    if (pro.active && pro.until) {
+      setText(proStatus, 'Pro is active until ' + pro.until + '. Unlimited live AI, all exams, verified certificates and priority answers.');
+    } else {
+      setText(proStatus, 'Pro — ₹149/month. Unlimited live AI, all exams, verified certificates and priority answers.');
+    }
+    function renderTransactions(items) {
+      if (!txList) return;
+      txList.innerHTML = '';
+      if (!items || items.length === 0) {
+        if (txEmpty) txEmpty.style.display = '';
+        return;
+      }
+      if (txEmpty) txEmpty.style.display = 'none';
+      items.forEach(function (tx) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        var amount = tx.amount != null ? ('₹' + tx.amount) : '—';
+        var date = tx.date || tx.createdAt || '';
+        var status = tx.status || tx.state || '—';
+        card.innerHTML = '<p><strong>' + ACM.esc(amount) + '</strong> — ' + ACM.esc(String(status)) + '</p>' +
+          '<p class="muted small">' + ACM.esc(String(tx.orderId || tx.id || '')) +
+          (date ? ' · ' + ACM.esc(String(date).slice(0, 10)) : '') + '</p>';
+        txList.appendChild(card);
+      });
+    }
+    if (user && !user.guest) {
+      renderTransactions(null);
+      ACM.api.get('/api/pro/transactions').then(function (res) {
+        var items = null;
+        if (Array.isArray(res)) items = res;
+        else if (res && Array.isArray(res.transactions)) items = res.transactions;
+        else if (res && Array.isArray(res.data)) items = res.data;
+        if (res && res.offline) {
+          setText(proStatus, (pro.active ? 'Pro is active. ' : '') + 'Transactions could not be loaded right now — the backend is resting. Your Pro status on this device is unchanged.');
+          renderTransactions([]);
+          return;
+        }
+        renderTransactions(items || []);
+      }).catch(function () {
+        renderTransactions([]);
+      });
+    } else {
+      renderTransactions([]);
+    }
+
+    /* ---------- Learning data ---------- */
     var dataStatus = $('data-status');
+    function isKeyField(k) {
+      return /key|token|secret|password|credential/i.test(k);
+    }
     function collectData() {
       var out = {};
       try {
         for (var i = 0; i < window.localStorage.length; i++) {
           var k = window.localStorage.key(i);
-          if (k && k.indexOf('acm_') === 0 && k !== 'acm_groq_key' && k !== 'acm_gemini_key') out[k] = window.localStorage.getItem(k);
+          if (k && k.indexOf('acm_') === 0 && !isKeyField(k)) out[k] = window.localStorage.getItem(k);
         }
       } catch (e) { /* storage unavailable */ }
       return out;
@@ -156,7 +160,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-      setText(dataStatus, 'Backup downloaded. API keys are not included in the export.');
+      setText(dataStatus, 'Backup downloaded. No key or secret is ever included in the export.');
     });
     var impInput = $('data-import');
     if (impInput) impInput.addEventListener('change', function () {
@@ -169,11 +173,11 @@
           if (!data || typeof data !== 'object') throw new Error('bad file');
           var count = 0;
           Object.keys(data).forEach(function (k) {
-            if (k.indexOf('acm_') === 0 && k !== 'acm_groq_key' && k !== 'acm_gemini_key') {
+            if (k.indexOf('acm_') === 0 && !isKeyField(k)) {
               try { window.localStorage.setItem(k, String(data[k])); count++; } catch (e) { /* skip */ }
             }
           });
-          setText(dataStatus, 'Backup imported (' + count + ' items). Reloading…');
+          setText(dataStatus, 'Backup imported (' + count + ' items). Any key fields in the file were ignored. Reloading…');
           setTimeout(function () { window.location.reload(); }, 800);
         } catch (e) {
           setText(dataStatus, 'That file is not a valid backup. Nothing was changed.');
@@ -196,5 +200,38 @@
       setText(dataStatus, 'All data cleared. Reloading…');
       setTimeout(function () { window.location.reload(); }, 800);
     });
+
+    /* ---------- Advanced ---------- */
+    var advStatus = $('advanced-status');
+    function bindPref(id, storeKey, def) {
+      var el = $(id);
+      if (!el) return;
+      el.checked = ACM.store.get(storeKey, def) !== false && ACM.store.get(storeKey, def) !== 'false';
+      if (ACM.store.get(storeKey, null) === null) el.checked = !!def;
+      el.addEventListener('change', function () {
+        ACM.store.set(storeKey, el.checked);
+        applyReduceMotion();
+        setText(advStatus, 'Preference saved.');
+      });
+    }
+    function applyReduceMotion() {
+      var reduce = ACM.store.get('reduce_motion', false);
+      var on = reduce === true || reduce === 'true';
+      document.documentElement.setAttribute('data-reduce-motion', on ? 'true' : 'false');
+      var t = $('reduce-motion-toggle');
+      if (t) t.checked = on;
+    }
+    bindPref('confirm-submit-toggle', 'exam_confirm_submit', true);
+    bindPref('exam-timer-toggle', 'exam_show_timer', true);
+    var rm = $('reduce-motion-toggle');
+    if (rm) {
+      rm.checked = ACM.store.get('reduce_motion', false) === true;
+      rm.addEventListener('change', function () {
+        ACM.store.set('reduce_motion', rm.checked);
+        applyReduceMotion();
+        setText(advStatus, 'Preference saved.');
+      });
+    }
+    applyReduceMotion();
   });
 })();

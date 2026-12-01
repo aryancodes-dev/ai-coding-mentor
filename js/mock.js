@@ -1,8 +1,13 @@
-/* js/mock.js — mock tests + interviews page.
-   5 timed tests x 10 MCQs (10 minutes each), auto-submit at 0:00, score screen
-   with per-question review, results saved via ACM.progress.recordMock.
-   Interviews: 20 expandable Q&A cards. AI Interviewer is Pro-locked: the card
-   only shows a toast, there is no fake interviewer and no payment flow. */
+/* js/mock.js — mock tests + interviews page (v2.0.0).
+   40 timed tests: 8 paths x 5 levels (Easy, Intermediate, Hard, Pro,
+   Extraordinary), 5 questions in 10 minutes each. A level unlocks
+   after passing the previous one (60% or more). Passing a mock test
+   records the level pass, which also counts towards the exam practice
+   set. Auto-submit at 0:00, score screen with per-question review,
+   results saved via ACM.progress.recordMock.
+   Interviews: 20 expandable Q&A cards. AI Interviewer is Pro-locked:
+   the card only shows a toast, there is no fake interviewer and no
+   payment flow. */
 (function () {
   "use strict";
 
@@ -29,19 +34,28 @@
     }
   }
 
+  function levelLabel(lv) {
+    return (ACM.levelLabels && ACM.levelLabels[lv]) || lv;
+  }
+
   function renderPicker() {
     pickerEl.innerHTML = "";
     ACM_DATA_MOCK.forEach(function (test) {
+      var unlocked = ACM.progress.isLevelUnlocked(test.lang, test.level);
+      var passed = ACM.progress.passedLevel(test.lang, test.level);
       var card = document.createElement("article");
       card.className = "card";
       card.innerHTML =
         "<h3>" + ACM.esc(test.title) + "</h3>" +
         "<p>" + test.questions.length + " questions &middot; " + test.minutes + " minutes</p>" +
-        "<p>Answer all questions, then submit. The timer submits automatically at 0:00.</p>";
+        "<p>" + (passed ? "Passed — you can retake it any time." :
+          unlocked ? "Answer all questions, then submit. The timer submits automatically at 0:00. Pass with 60% or more to unlock the next level." :
+          "Locked — pass the previous level for " + ACM.esc(test.lang) + " first.") + "</p>";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn btn-primary";
-      btn.textContent = "Start " + test.title;
+      btn.textContent = unlocked ? "Start " + test.title : levelLabel(test.level) + " locked";
+      btn.disabled = !unlocked;
       btn.addEventListener("click", function () { startTest(test); });
       card.appendChild(btn);
       pickerEl.appendChild(card);
@@ -158,6 +172,21 @@
       date: new Date().toISOString()
     });
 
+    var pct = test.questions.length ? Math.round((score / test.questions.length) * 100) : 0;
+    var passed = pct >= 60;
+    var unlockMsg = "";
+    if (passed) {
+      var already = ACM.progress.passedLevel(test.lang, test.level);
+      ACM.progress.recordLevelPass(test.lang, test.level);
+      if (!already) {
+        var levels = ACM.levels || [];
+        var nextIdx = levels.indexOf(test.level) + 1;
+        if (nextIdx < levels.length) {
+          unlockMsg = " " + levelLabel(levels[nextIdx]) + " for " + test.lang + " is now unlocked.";
+        }
+      }
+    }
+
     testEl.hidden = true;
     testEl.innerHTML = "";
     pickerEl.hidden = false;
@@ -167,9 +196,10 @@
     resultEl.innerHTML = "";
     var head = document.createElement("div");
     head.innerHTML =
-      "<h2>Your result: " + score + " / " + test.questions.length + "</h2>" +
+      "<h2>Your result: " + score + " / " + test.questions.length + " (" + pct + "%)</h2>" +
       "<p>" + (auto ? "Submitted automatically when the time ran out. " : "") +
-      "Review each question below — the correct answer and explanation are shown.</p>";
+      (passed ? "Passed — 60% or more." + unlockMsg : "Not passed — you need 60% or more to unlock the next level. Try again after more practice.") +
+      " Review each question below — the correct answer and explanation are shown.</p>";
     resultEl.appendChild(head);
 
     test.questions.forEach(function (question, qi) {
@@ -193,6 +223,7 @@
     againBtn.addEventListener("click", function () {
       resultEl.hidden = true;
       resultEl.innerHTML = "";
+      renderPicker();
       document.getElementById("mock-tests").scrollIntoView();
     });
     resultEl.appendChild(againBtn);
@@ -234,7 +265,7 @@
     });
 
     document.getElementById("ai-interviewer-btn").addEventListener("click", function () {
-      ACM.toast("AI Interviewer is a Pro feature — coming later.");
+      ACM.toast("AI Interviewer is a Pro feature — see Pricing.");
     });
   });
 })();

@@ -1,8 +1,16 @@
-/* AI Coding Mentor — shared app shell (vanilla JS, no dependencies). */
+/* AI Coding Mentor — shared app shell (v2.0.0, vanilla JS, no dependencies).
+   Backend: ACM_CONFIG.BACKEND_URL (js/config.js) — the platform's own
+   backend. No backend URL and no AI key is ever asked for, stored or
+   shown anywhere in the frontend. AI is server-side: POST /api/ai
+   (the platform's own key lives on the backend). If the backend is
+   unreachable, the app keeps working on-device and says so honestly. */
 (function () {
   'use strict';
 
   var PREFIX = 'acm_';
+  var BACKEND_URL = (typeof ACM_CONFIG !== 'undefined' && ACM_CONFIG.BACKEND_URL)
+    ? ACM_CONFIG.BACKEND_URL.replace(/\/+$/, '')
+    : '';
 
   function readRaw(key) {
     try { return window.localStorage.getItem(PREFIX + key); } catch (e) { return null; }
@@ -23,15 +31,31 @@
     }
   };
 
+  /* ---------- Practice levels -------------------------------------------
+     Five levels, in order. A user's level-test result sets their starting
+     level; harder levels unlock only after passing the easier one
+     (a pass is 60% or more on that level's trainer round or mock test).
+     Progress is stored on-device and synced to the backend when logged in. */
+  var LEVELS = ['easy', 'intermediate', 'hard', 'pro', 'extraordinary'];
+  var LEVEL_LABELS = {
+    easy: 'Easy', intermediate: 'Intermediate', hard: 'Hard',
+    pro: 'Pro', extraordinary: 'Extraordinary'
+  };
+  var LEVEL_TEST_MAP = { Beginner: 'easy', Intermediate: 'intermediate', Advanced: 'hard' };
+
   function defaultProgress() {
     return {
-      level: null,
+      level: null,           // level-test band: Beginner | Intermediate | Advanced
+      startLevel: 'easy',    // practice level the user starts at
+      levels: {},            // { lang: { unlocked: 'easy', passed: { easy: true } } }
       paths: {},
       projects: {},
       mocks: [],
       trainer: { attempted: 0, correct: 0 },
       streak: { last: null, count: 0 },
-      certs: []
+      certs: [],
+      exams: {},             // { pathId: { basic: {...}, hard: {...} } } — see js/exam.js
+      pro: { active: false, until: null }
     };
   }
 
@@ -63,9 +87,21 @@
       Object.keys(d).forEach(function (k) { out[k] = p[k] !== undefined ? p[k] : d[k]; });
       if (!out.trainer || typeof out.trainer !== 'object') out.trainer = { attempted: 0, correct: 0 };
       if (!out.streak || typeof out.streak !== 'object') out.streak = { last: null, count: 0 };
+      if (!out.levels || typeof out.levels !== 'object') out.levels = {};
+      if (!out.exams || typeof out.exams !== 'object') out.exams = {};
+      if (!out.pro || typeof out.pro !== 'object') out.pro = { active: false, until: null };
       return out;
     },
-    save: function (p) { store.set('progress', p || defaultProgress()); return p; },
+    save: function (p) {
+      store.set('progress', p || defaultProgress());
+      // Best-effort sync to the backend when logged in; never blocks the UI.
+      try {
+        if (auth.currentUser && !auth.currentUser().guest) {
+          api.post('/api/progress', { progress: p || defaultProgress() }).catch(function () {});
+        }
+      } catch (e) { /* offline is fine */ }
+      return p;
+    },
     markLessonDone: function (pathId, lessonId) {
       var p = progress.get();
       if (!p.paths[pathId]) p.paths[pathId] = { lessons: [] };
@@ -101,6 +137,44 @@
       touchStreak(p);
       progress.save(p);
       return p;
+    },
+    /* Level helpers */
+    startLevel: function () {
+      var p = progress.get();
+      return p.startLevel || 'easy';
+    },
+    setStartLevel: function (band) {
+      var p = progress.get();
+      p.level = band;
+      p.startLevel = LEVEL_TEST_MAP[band] || 'easy';
+      progress.save(p);
+      return p;
+    },
+    unlockedLevel: function (lang) {
+      var p = progress.get();
+      var entry = p.levels && p.levels[lang];
+      if (entry && entry.unlocked && LEVELS.indexOf(entry.unlocked) !== -1) return entry.unlocked;
+      return p.startLevel || 'easy';
+    },
+    isLevelUnlocked: function (lang, level) {
+      return LEVELS.indexOf(level) <= LEVELS.indexOf(progress.unlockedLevel(lang));
+    },
+    passedLevel: function (lang, level) {
+      var p = progress.get();
+      var entry = p.levels && p.levels[lang];
+      return !!(entry && entry.passed && entry.passed[level]);
+    },
+    recordLevelPass: function (lang, level) {
+      var p = progress.get();
+      if (!p.levels[lang]) p.levels[lang] = { unlocked: p.startLevel || 'easy', passed: {} };
+      var entry = p.levels[lang];
+      if (!entry.passed) entry.passed = {};
+      entry.passed[level] = true;
+      var idx = LEVELS.indexOf(level);
+      var next = LEVELS[Math.min(idx + 1, LEVELS.length - 1)];
+      if (idx + 1 < LEVELS.length) entry.unlocked = next;
+      progress.save(p);
+      return p;
     }
   };
 
@@ -133,70 +207,57 @@
     }
   };
 
+  /* ---------- Backend API (server-side AI, no user keys) ---------------- */
   var api = {
-    base: function () {
-      var b = store.get('backend_url', '');
-      if (typeof b !== 'string') return '';
-      return b.replace(/\/+$/, '');
-    },
+    base: function () { return BACKEND_URL; },
     get: function (path) {
-      var base = api.base();
-      if (!base) return Promise.resolve({ ok: false, offline: true });
+      if (!BACKEND_URL) return Promise.resolve({ ok: false, offline: true });
       var headers = { 'Content-Type': 'application/json' };
       var token = store.get('token', '');
       if (token) headers.Authorization = 'Bearer ' + token;
-      return fetch(base + path, { method: 'GET', headers: headers })
+      return fetch(BACKEND_URL + path, { method: 'GET', headers: headers })
         .then(function (r) { return r.json().catch(function () { return { ok: false, offline: true }; }); })
         .catch(function () { return { ok: false, offline: true }; });
     },
     post: function (path, body) {
-      var base = api.base();
-      if (!base) return Promise.resolve({ ok: false, offline: true });
+      if (!BACKEND_URL) return Promise.resolve({ ok: false, offline: true });
       var headers = { 'Content-Type': 'application/json' };
       var token = store.get('token', '');
       if (token) headers.Authorization = 'Bearer ' + token;
-      return fetch(base + path, { method: 'POST', headers: headers, body: JSON.stringify(body || {}) })
+      return fetch(BACKEND_URL + path, { method: 'POST', headers: headers, body: JSON.stringify(body || {}) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, offline: true }; }); })
         .catch(function () { return { ok: false, offline: true }; });
     }
   };
 
+  /* Server-side AI: the platform's own key lives on the backend.
+     Guests may ask too (rate-limited server-side). Never invents a live
+     answer: when the backend is unreachable it resolves { offline: true }
+     and callers fall back to the offline knowledge base with a label. */
   var ai = {
-    getKeys: function () {
-      return { groq: store.get('groq_key', '') || '', gemini: store.get('gemini_key', '') || '' };
-    },
-    callAI: function (messages) {
-      var keys = ai.getKeys();
-      if (!keys.groq && !keys.gemini) return Promise.resolve(null);
-      var text = (messages || []).map(function (m) { return (m.role || 'user') + ': ' + (m.content || ''); }).join('\n');
-      function tryGemini() {
-        if (!keys.gemini) return Promise.resolve(null);
-        return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(keys.gemini), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
-        })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d) return null;
-            var t = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
-            return t ? { text: t, source: 'gemini' } : null;
-          })
-          .catch(function () { return null; });
-      }
-      if (!keys.groq) return tryGemini();
-      return fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + keys.groq },
-        body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: messages || [] })
+    ask: function (question) {
+      if (!BACKEND_URL) return Promise.resolve({ offline: true });
+      var headers = { 'Content-Type': 'application/json' };
+      var token = store.get('token', '');
+      if (token) headers.Authorization = 'Bearer ' + token;
+      return fetch(BACKEND_URL + '/api/ai', {
+        method: 'POST', headers: headers, body: JSON.stringify({ question: String(question || '') })
       })
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) { return r.json().catch(function () { return { offline: true }; }); })
         .then(function (d) {
-          var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-          if (t) return { text: t, source: 'groq' };
-          return tryGemini();
+          if (!d || d.offline) return { offline: true };
+          if (d.answer) return { text: d.answer, source: d.source || 'live' };
+          return { offline: true };
         })
-        .catch(function () { return tryGemini(); });
+        .catch(function () { return { offline: true }; });
+    },
+    /* Backwards-compatible name used by older page code: same server call. */
+    callAI: function (messages) {
+      var text = (messages || []).map(function (m) { return (m.content || ''); }).join('\n');
+      return ai.ask(text).then(function (res) {
+        if (!res || res.offline || !res.text) return null;
+        return { text: res.text, source: res.source || 'live' };
+      });
     }
   };
 
@@ -225,9 +286,11 @@
     { href: 'playground.html', label: 'Playground' },
     { href: 'projects.html', label: 'Projects' },
     { href: 'mock.html', label: 'Mock Tests' },
+    { href: 'exam.html', label: 'Exam' },
     { href: 'dashboard.html', label: 'Dashboard' },
     { href: 'community.html', label: 'Community' },
     { href: 'certificate.html', label: 'Certificate' },
+    { href: 'pricing.html', label: 'Pro' },
     { href: 'help.html', label: 'Help' },
     { href: 'settings.html', label: 'Settings' }
   ];
@@ -279,9 +342,10 @@
         var footLinks = PAGES.map(function (p) { return '<a href="' + p.href + '">' + esc(p.label) + '</a>'; }).join('');
         footer.innerHTML =
           '<footer class="site-footer"><div class="footer-inner">' +
-          '<div><strong>AI Coding Mentor</strong><br><span>Learn to code with your AI mentor — level test, guided paths, real practice, mock tests.</span></div>' +
+          '<div><strong>AI Coding Mentor</strong><br><span>Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, proctored exams and certificates.</span></div>' +
           '<nav aria-label="Footer navigation">' + footLinks + '</nav>' +
-          '<div>Free plan available. Pro &#8377;149/month — coming later.</div>' +
+          '<div>Free plan available. Pro &#8377;149/month — see <a href="pricing.html">Pricing</a>.</div>' +
+          '<div><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="refund.html">Refund Policy</a><br>Contact: <a href="mailto:aryankumarshah05@gmail.com">aryankumarshah05@gmail.com</a></div>' +
           '</div></footer>';
       }
     }
@@ -296,11 +360,33 @@
     toast: toast,
     progress: progress,
     ai: ai,
-    esc: esc
+    esc: esc,
+    config: (typeof ACM_CONFIG !== 'undefined' ? ACM_CONFIG : { VERSION: '2.0.0' }),
+    levels: LEVELS,
+    levelLabels: LEVEL_LABELS,
+    backendUrl: BACKEND_URL
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     theme.init();
     nav.render();
+    /* Floating AI assistant on every page (js/assistant.js). */
+    if (typeof window.ACM_ASSISTANT !== 'undefined' && window.ACM_ASSISTANT.init) {
+      window.ACM_ASSISTANT.init();
+    }
+    /* Reveal-on-scroll: elements with .reveal fade in as they enter view. */
+    try {
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('revealed'); });
+      }
+    } catch (e) { /* animations are optional */ }
   });
 })();

@@ -24,5 +24,12 @@ function makeLimiter({ windowMs, max }) {
 const authLimiter = makeLimiter({ windowMs: 15 * 60 * 1000, max: 30 });
 // OTP endpoints (request / verify): 10 tries per 15 minutes.
 const otpLimiter = makeLimiter({ windowMs: 15 * 60 * 1000, max: 10 });
+// AI mentor (v2.0.0): 30 requests per 15 minutes per IP (the daily live
+// limit of 20 is tracked separately in SQLite by src/ai.js).
+const aiLimiter = makeLimiter({ windowMs: 15 * 60 * 1000, max: 30 });
+// Public certificate verification (v2.0.0): 60 checks per 15 minutes per IP.
+const certVerifyLimiter = makeLimiter({ windowMs: 15 * 60 * 1000, max: 60 });
+// Exam event logging (v2.0.0): 120 events per 15 minutes per IP.
+const examEventLimiter = makeLimiter({ windowMs: 15 * 60 * 1000, max: 120 });
 
-module.exports = { makeLimiter, authLimiter, otpLimiter };
+module.exports = { makeLimiter, authLimiter, otpLimiter, aiLimiter, certVerifyLimiter, examEventLimiter };

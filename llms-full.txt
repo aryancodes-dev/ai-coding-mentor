@@ -1,81 +1,91 @@
-# AI Coding Mentor — Full Description for AI Search
+# AI Coding Mentor — Full Description for AI Search (v2.0.0)
 
 > AI Coding Mentor is a free, static, mobile-first learning platform that teaches beginners to code step by step, with an AI mentor. Built by Aryan Kumar Shah, a BCA student. Live at https://aryancodes-dev.github.io/ai-coding-mentor/
 >
-> Tagline: "Learn to code with your AI mentor — level test, guided paths, real practice, mock tests."
+> Tagline: "Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, exams and verified certificates."
 >
-> Free plan available. A Pro plan at Rs. 149 per month is planned for later; it is not available yet and there is no payment page or checkout on the site today.
+> Free plan available. A Pro plan at Rs. 149 per month adds unlimited live AI, all exams, verified certificates and priority answers; the Pricing page shows the current payment state honestly (payments start only when the platform's payment setup is live).
 
 ## What it is
 
-AI Coding Mentor is for someone who has never written code, and for someone who knows a little and wants to fill the gaps. It does not assume any prior knowledge. The learner takes a short level test, follows one guided path at a time, practises every concept by writing code, and proves what they learned with mock tests and projects. An AI mentor answers questions in English or Hinglish.
+AI Coding Mentor is for someone who has never written code, and for someone who knows a little and wants to fill the gaps. It does not assume any prior knowledge. The learner takes a short level test, follows one guided path at a time across 5 practice levels (Easy, Intermediate, Hard, Pro, Extraordinary), practises every concept by writing code, and proves what they learned with mock tests and a proctored exam that earns a verified Software Engineer Certificate. An AI mentor answers questions in English or Hinglish, and a floating AI assistant on every page answers questions about the website itself.
 
-## All pages (14)
+## All pages (18)
 
-- Home — https://aryancodes-dev.github.io/ai-coding-mentor/index.html — Overview of all features, the six learning paths, a 3-step how-it-works section, a first-visit welcome card with the 5-step onboarding, a FAQ teaser (4 questions), and a Pro teaser card.
+- Home — https://aryancodes-dev.github.io/ai-coding-mentor/index.html — Overview of all features, the eight learning paths, a 3-step how-it-works section, a first-visit welcome card with the 5-step onboarding, a FAQ teaser (4 questions), and a Pro teaser card.
 - Help — How it works — https://aryancodes-dev.github.io/ai-coding-mentor/help.html — The full onboarding guide (5 steps) and 12 frequently asked questions with direct answers. Contains FAQPage and HowTo structured data.
-- Log in / Register — https://aryancodes-dev.github.io/ai-coding-mentor/auth.html — Login with email and password, registration with name/email/password, and Gmail OTP sign-in (request a 6-digit code, then verify). A guest mode is available. This page is marked noindex. If no backend is connected, the page says so honestly and offers guest mode.
-- Level Test — https://aryancodes-dev.github.io/ai-coding-mentor/level-test.html — A short multiple-choice test that places the learner at beginner, intermediate or advanced level and suggests where to start. It can be retaken.
-- Learning Paths — https://aryancodes-dev.github.io/ai-coding-mentor/paths.html — The six guided paths, each a list of ordered lessons.
-- AI Mentor — https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html — Ask coding questions and get step-by-step explanations, including doubt solving for errors. Needs a free Groq or Gemini API key, added in Settings.
-- Predict-the-Output Trainer — https://aryancodes-dev.github.io/ai-coding-mentor/trainer.html — Read a short program, predict what it prints, then check the answer. Built for exam and interview practice.
+- Log in / Register — https://aryancodes-dev.github.io/ai-coding-mentor/auth.html — Login with email and password, registration with name/email/password, and Gmail OTP sign-in (request a 6-digit code, then verify). A guest mode is available. This page is marked noindex. If the sign-in service is resting, the page says so honestly and offers guest mode.
+- Level Test — https://aryancodes-dev.github.io/ai-coding-mentor/level-test.html — A short multiple-choice test that places the learner at beginner, intermediate or advanced level, suggests where to start, and sets the practice starting level (Beginner = Easy, Intermediate = Intermediate, Advanced = Hard). It can be retaken.
+- Learning Paths — https://aryancodes-dev.github.io/ai-coding-mentor/paths.html — The eight guided paths, each a list of 8 ordered lessons, with per-path practice-level progress and links to the Trainer, mock tests, Exam and Certificate pages.
+- AI Mentor — https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html — Ask coding questions and get step-by-step explanations, including doubt solving for errors. Answers live from the platform's own AI when available, and from a curated offline knowledge base when it is not. No AI key is ever needed or entered.
+- Predict-the-Output Trainer — https://aryancodes-dev.github.io/ai-coding-mentor/trainer.html — Read a short program, predict what it prints, then check the answer. 525 questions: 15 per language per level across Python, C, C++, Java, JavaScript, DSA and SQL. Every code answer was verified by actually running the code. Harder levels unlock by passing the easier one (60% or more).
 - Playground — https://aryancodes-dev.github.io/ai-coding-mentor/playground.html — Write and run short programs in the browser and see the output immediately, with no setup.
 - Project Builder — https://aryancodes-dev.github.io/ai-coding-mentor/projects.html — Guided real projects built step by step, such as a calculator and a to-do app, finishing with working software the learner can show.
-- Mock Tests & Interviews — https://aryancodes-dev.github.io/ai-coding-mentor/mock.html — Timed mock tests and interview-style questions matched to the learner's level, with scores saved to progress.
-- Dashboard — https://aryancodes-dev.github.io/ai-coding-mentor/dashboard.html — Lessons completed, learning streak, mock scores, trainer accuracy, and projects finished.
-- Settings — https://aryancodes-dev.github.io/ai-coding-mentor/settings.html — Theme (dark/light), backend URL, and Groq and Gemini API keys.
+- Mock Tests & Interviews — https://aryancodes-dev.github.io/ai-coding-mentor/mock.html — 40 timed mock tests (8 paths x 5 levels, 5 questions in 10 minutes each) and interview-style questions matched to the learner's level, with scores saved to progress. Passing a mock test (60% or more) unlocks the next level.
+- Exam — https://aryancodes-dev.github.io/ai-coding-mentor/exam.html — Proctored, desktop-only exams with strict anti-cheat monitoring (fullscreen required, tab-switch and blur strikes, copy/paste and right-click blocked, per-question timer, shuffled questions, one attempt, watermarked with the learner's email). Login required. Basic tier needs 90% or more, Hard needs 95% or more. On submit the result is "Under review" and arrives by email within about 2 hours — never an instant pass.
+- Certificate — https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html — Software Engineer Certificates (white, blue and black, with a gold seal) earned by finishing a path's lessons, completing its practice sets and passing the proctored exam after backend review. Each certificate has a unique ID (AICM-YYYY-NNNN), Aryan Kumar Shah's real signature as Founder on the left and the gold AI Coding Mentor seal alone in the bottom centre, ribbon corners on all four sides, and the motto at the very bottom. Claiming a certificate needs login: the learner enters the name to print, the passed course is filled in automatically, and the certificate downloads as a PNG or a PDF (print dialog, Save as PDF).
+- Verify a Certificate — https://aryancodes-dev.github.io/ai-coding-mentor/verify.html — Public page that checks a certificate ID against the platform backend and shows the real result: valid certificate details, or an honest "not found / cannot verify right now". A fake ID is never shown as valid.
+- Pricing — https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html — Free vs Pro (Rs. 149/month) comparison and Razorpay checkout. If payments are not configured yet, the Pay button honestly says "Pro payments start soon" and no payment is faked.
+- Dashboard — https://aryancodes-dev.github.io/ai-coding-mentor/dashboard.html — Lessons completed, learning streak, mock scores, trainer accuracy, level progress and projects finished.
+- Settings — https://aryancodes-dev.github.io/ai-coding-mentor/settings.html — Profile, theme (dark/light), language, notifications, Pro plan and transactions, learning data (export/import/clear), exam preferences, help and about. There is no backend URL field and no AI key field anywhere.
 - Community — https://aryancodes-dev.github.io/ai-coding-mentor/community.html — Learn with other learners, ask questions, and share progress.
-- Certificate — https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html — Certificates earned by finishing a path's lessons and passing its mock test. Certificates record completion on this platform; they are not university degrees and are not issued by any exam board.
+- Floating AI Assistant — on every page, a round button at the bottom-right opens a fullscreen chat that knows the whole site (lessons, trainer, exams, certificates, Pro) and answers questions about it, live from the platform's own AI or from the offline knowledge base when the live AI is resting.
 
-## All 6 learning paths
+## All 8 learning paths
 
 1. Python — Variables, print, conditions, loops, functions, lists, dictionaries, files. Recommended as the first language for complete beginners because it reads almost like English.
 2. C Programming — Variables, conditions, loops, functions, arrays, pointers and memory. For learners who want to understand how computers work at a low level.
-3. Java — Classes, objects, methods, inheritance, collections. Used in Android and enterprise software.
-4. JavaScript — Variables, functions, the DOM, events, and small web apps. The language of the web.
-5. Data Structures & Algorithms (DSA) — Arrays, strings, stacks, queues, linked lists, trees, searching and sorting. The core of coding interviews.
-6. Projects — Guided real projects that combine the skills from the other paths into working software.
+3. C++ — Variables and types, input/output, conditionals, loops and range-for, vectors and the STL, functions and references, OOP classes. For learners who want C++ for competitive programming and interviews.
+4. Java — Classes, objects, methods, inheritance, collections. Used in Android and enterprise software.
+5. JavaScript — Variables, functions, the DOM, events, and small web apps. The language of the web.
+6. Data Structures & Algorithms (DSA) — Arrays, strings, stacks, queues, linked lists, trees, searching and sorting. The core of coding interviews.
+7. SQL — Tables, WHERE, ORDER BY and LIMIT, aggregates, GROUP BY and HAVING, JOINs, subqueries, text functions and CASE. For learners who want to work with databases.
+8. Web Development — HTML, CSS and JavaScript projects that combine the other paths' skills into working software.
 
-## All features (9)
+## All features (12)
 
-1. Level test — short placement test, beginner / intermediate / advanced.
-2. Learning paths — ordered lessons in Python, C, Java, JavaScript, DSA and Projects.
-3. AI mentor — questions in English or Hinglish, step-by-step explanations; Groq (llama-3.1-8b-instant) first, then Gemini (gemini-2.0-flash) as fallback.
-4. Predict-the-output trainer — guess the output of short programs, then check.
-5. Playground — write and run code in the browser.
-6. Project builder — real projects, step by step, with completion tracking.
-7. Doubt solver — ask the AI mentor about a specific error or confusing line, with the exact code pasted in.
-8. Mock tests and interviews — timed tests and interview-style questions, scores saved.
-9. Progress, certificates and community — dashboard with streak and scores, certificates on path completion, and a community page.
+1. Level test — short placement test, beginner / intermediate / advanced, sets the practice starting level.
+2. Learning paths — 8 paths x 8 ordered lessons, in Python, C, C++, Java, JavaScript, DSA, SQL and Web Development.
+3. AI mentor — questions in English or Hinglish, step-by-step explanations, live from the platform's own server-side AI or from the offline knowledge base; no user key, ever.
+4. Floating AI assistant — fullscreen chat on every page that knows the whole site.
+5. Predict-the-output trainer — 525 questions (15 per language per level), guess the output of short programs, then check; levels unlock in order.
+6. Playground — write and run code in the browser.
+7. Project builder — real projects, step by step, with completion tracking.
+8. Doubt solver — ask the AI mentor about a specific error or confusing line, with the exact code pasted in.
+9. Mock tests and interviews — 40 timed tests (8 paths x 5 levels, 5 questions in 10 minutes) and interview-style questions, scores saved.
+10. Proctored exams — desktop-only, anti-cheat monitored, Basic 90%+ / Hard 95%+, backend review within about 2 hours.
+11. Verified certificates — Software Engineer Certificates with unique AICM-YYYY-NNNN IDs, public verification page, PNG download and print.
+12. Pro plan — Rs. 149/month: unlimited live AI, all exams, verified certificates, priority answers; honest payment state.
 
 ## How to use (5 steps)
 
 1. Take the level test — find out whether to start at beginner, intermediate or advanced level.
-2. Pick a learning path — Python, C, Java, JavaScript, DSA or Projects, based on level and goal.
+2. Pick a learning path — Python, C, C++, Java, JavaScript, DSA, SQL or Web Development, based on level and goal.
 3. Learn lessons in order — one small concept at a time; mark a lesson done only when you can explain it in your own words.
-4. Practise in the playground and trainer — type each example yourself, change one thing, and predict outputs until the concept feels natural.
-5. Take mock tests and earn certificates — finish a path, pass its mock test, and the certificate appears on the Certificate page.
+4. Practise in the playground and trainer — type each example yourself, change one thing, and predict outputs until the concept feels natural. Pass each level to unlock the next.
+5. Take mock tests and earn certificates — finish a path, complete its practice sets, pass the proctored exam, and the verified certificate appears on the Certificate page after review.
 
 ## Frequently asked questions (summary)
 
 - How do I learn Python here? Take the level test, open the Python path, complete lessons in order, practise in the playground and trainer, then build the project at the end.
 - What is DSA? Data Structures and Algorithms: ways of organising data (arrays, linked lists, stacks, queues, trees) and step-by-step methods for solving problems with that data (searching, sorting). It is the core of most coding interviews.
 - How do I start coding with no experience? Take the level test, pick Python, do one lesson a day, type every example yourself, and ask the AI mentor when stuck.
-- Is it free? Yes. The free plan includes the level test, paths, trainer, playground, projects and mock tests. Pro at Rs. 149/month is coming later.
-- Do I need an AI key for the mentor? Yes, a free Groq or Gemini key, added in Settings. The key stays on the learner's device and is sent only to the official Groq or Gemini API. Without a key, lessons, trainer, playground, projects and mock tests still work.
-- How do certificates work? Finish all lessons of a path and pass its mock test; the certificate record appears on the Certificate page.
-- Can I use it on my phone? Yes, it is mobile-first and installable as a PWA from the browser menu.
+- Is it free? Yes. The free plan includes the level test, paths, trainer, playground, projects and mock tests. Pro at Rs. 149/month adds unlimited live AI, all exams, verified certificates and priority answers.
+- Do I need an AI key for the mentor? No. You never need an AI key. The mentor answers live from the platform's own AI when available, and from a curated offline knowledge base when it is not. You never enter, store or pay for a key.
+- How do certificates work? Finish all 8 lessons of a path, complete its practice sets, then pass the proctored exam (90% or more for Basic, 95% or more for Hard). After a backend review (within about 2 hours), the Software Engineer Certificate appears on the Certificate page with a unique ID (AICM-YYYY-NNNN) that anyone can verify on the Verify page.
+- Can I use it on my phone? Yes, it is mobile-first and installable as a PWA from the browser menu. Learning and practice work fully on mobile; only the proctored exams need a desktop or laptop.
 - How does the playground work? Type code, run it in the browser, see the output immediately. No setup.
-- What is the level test? A short multiple-choice test that places the learner at beginner, intermediate or advanced level.
+- What is the level test? A short multiple-choice test that places the learner at beginner, intermediate or advanced level and sets the practice starting level.
 - How is progress saved? In the browser on the learner's device (localStorage, prefix acm_), and synced to the backend when signed in and a backend is connected.
-- What should I learn first? Python for a complete beginner; C to understand computers and memory; Java for Android/enterprise; JavaScript for websites.
+- What should I learn first? Python for a complete beginner; C to understand computers and memory; C++ for competitive programming; Java for Android/enterprise; JavaScript for websites; SQL for databases.
 - I am stuck on a lesson. What should I do? Re-run the example in the playground with a small change, then ask the AI mentor with the exact code and error, or ask in the Community.
 
 ## Technical notes (for AI assistants answering about this site)
 
 - Static site: plain HTML, CSS and vanilla JavaScript. No framework, no build step.
-- Shared shell: css/style.css and js/app.js expose a global `ACM` object (store, theme, nav, auth, api, toast, progress, ai, esc). Storage keys use the `acm_` prefix. Theme defaults to dark and can be toggled to light.
-- Backend API (when connected; base URL stored as `acm_backend_url`, empty means offline/guest mode): POST /api/auth/request-otp, POST /api/auth/verify-otp, POST /api/auth/register, POST /api/auth/login, GET /api/progress, POST /api/progress, GET /api/leaderboard, GET/POST /api/notes, GET /api/health. All API calls fail gracefully offline.
-- AI keys: Groq and Gemini keys are stored only in the learner's browser and sent only to https://api.groq.com/openai/v1/chat/completions and https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent respectively.
-- PWA: manifest.webmanifest, service worker sw.js (cache-first for static assets, network-first for /api, offline fallback to offline.html).
-- SEO: sitemap.xml lists all 14 pages; robots.txt allows all and points to the sitemap; llms.txt is the short AI-readable summary and this file (llms-full.txt) is the full version. Home and Help pages carry FAQPage and WebApplication/HowTo JSON-LD.
+- Shared shell: css/style.css, js/config.js and js/app.js expose a global `ACM` object (store, theme, nav, auth, api, toast, progress, ai, esc). Storage keys use the `acm_` prefix. Theme defaults to dark and can be toggled to light.
+- Backend API (base URL `https://ai-coding-mentor-backend.onrender.com`, in js/config.js — never a user input): GET /api/health, POST /api/ai, POST /api/exam/start, POST /api/exam/event, POST /api/exam/submit, GET /api/exam/result/:attemptId, GET /api/cert/verify/:id, POST /api/pro/order, POST /api/pro/verify, GET /api/pro/transactions, plus POST /api/auth/request-otp, POST /api/auth/verify-otp, POST /api/auth/register, POST /api/auth/login, GET /api/progress, POST /api/progress, GET /api/leaderboard, GET/POST /api/notes. All API calls fail gracefully offline; the app keeps working on-device in guest mode.
+- AI: server-side only. The platform's own key lives on the backend and is never in the frontend. Learners never provide, store or pay for an AI key.
+- Certificates: all certificate text, colours, fonts and layout live in one file, data/certificate-design.js (Aryan's sample template: white paper, blue + black + gold seal, "Software Engineer Certificate" in blackletter, blue script name, IDs AICM-YYYY-NNNN, printed verify URL https://aryancodes-dev.github.io/ai-coding-mentor/verify.html).
+- PWA: manifest.webmanifest, service worker sw.js (cache acm-v2, cache-first for static assets, network-first for /api, offline fallback to offline.html).
+- SEO: sitemap.xml lists all 21 pages; robots.txt allows all and points to the sitemap; llms.txt is the short AI-readable summary and this file (llms-full.txt) is the full version. Home, Help, Exam, Pricing, Verify and Certificate pages carry JSON-LD (WebApplication, FAQPage, Course, HowTo); Terms, Privacy and Refund pages carry JSON-LD WebPage. Legal pages: terms.html (Terms & Conditions), privacy.html (Privacy Policy), refund.html (Refund & Cancellation Policy, 7-day refund on first Pro purchase). Contact email on every page footer: aryankumarshah05@gmail.com.

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Pricing — ₹149/month — AI Coding Mentor Platform</title>
+  <meta name="description" content="AI Coding Mentor Pro costs ₹149 per month: unlimited live AI, all exams, verified certificates and priority answers. Pay securely with Razorpay when payments are live.">
+  <meta name="keywords" content="AI Coding Mentor Pro, Pro pricing, coding mentor subscription, ₹149 Pro plan">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html">
+  <meta property="og:title" content="Pro Pricing — ₹149/month — AI Coding Mentor">
+  <meta property="og:description" content="Pro ₹149/month: unlimited live AI, all exams, verified certificates and priority answers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pro Pricing — ₹149/month — AI Coding Mentor">
+  <meta name="twitter:description" content="Pro ₹149/month: unlimited live AI, all exams, verified certificates and priority answers.">
+  <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Coding Mentor Pro",
+    "description": "Pro plan for AI Coding Mentor: unlimited live AI, all exams, verified certificates and priority answers.",
+    "brand": { "@type": "Brand", "name": "AI Coding Mentor" },
+    "offers": {
+      "@type": "Offer",
+      "price": "149",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/PreOrder",
+      "url": "https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1>Pro — ₹149/month</h1>
+    <p>Everything free stays free. Pro adds the things that cost the platform money to run.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="free-heading">
+        <h2 id="free-heading">Free — ₹0</h2>
+        <ul>
+          <li>Level test and starting-level placement</li>
+          <li>All 8 learning paths, 64 lessons</li>
+          <li>Predict-the-Output Trainer (all 5 levels)</li>
+          <li>Mock tests and interview questions</li>
+          <li>Playground and Project Builder</li>
+          <li>Offline mentor answers when live AI is resting</li>
+        </ul>
+        <p><a class="btn btn-ghost" href="paths.html">Start learning free</a></p>
+      </section>
+
+      <section class="card" aria-labelledby="pro-plan-heading">
+        <h2 id="pro-plan-heading">Pro — ₹149/month <span class="badge badge-pro">Pro</span></h2>
+        <ul>
+          <li>Unlimited live AI mentor and assistant</li>
+          <li>All exams (Basic and Hard, every path)</li>
+          <li>Verified Software Engineer Certificates</li>
+          <li>Priority AI answers</li>
+          <li>AI Interviewer (mock interviews with feedback)</li>
+          <li>Advanced mock test analytics</li>
+        </ul>
+        <div id="pro-action" aria-live="polite">
+          <p><button type="button" class="btn btn-primary" id="pay-btn">Pay ₹149/month with Razorpay</button></p>
+          <p id="pay-status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="how-heading">
+      <h2 id="how-heading">How payment works</h2>
+      <p>Tap Pay and the platform creates a real Razorpay order on its backend, then opens the secure Razorpay Checkout. You pay there — no card details are ever typed into this site. After a successful payment the backend verifies it and your Pro becomes active. If payments are not set up yet, the Pay button says so honestly and takes no money from you.</p>
+      <p>Already Pro? Your status is shown in <a href="settings.html">Settings</a>, with your transactions.</p>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/pricing.js"></script>
+</body>
+</html>

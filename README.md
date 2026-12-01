@@ -2,18 +2,18 @@
 
 # 🎓 AI Coding Mentor
 
-### Learn to code with your AI mentor — level test, guided paths, real practice, mock tests.
+### Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, and certificates you actually earn.
 
-![Version](https://img.shields.io/badge/version-1.0.0-indigo)
+![Version](https://img.shields.io/badge/version-2.0.0-indigo)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PWA](https://img.shields.io/badge/PWA-installable-blue)
-![Free](https://img.shields.io/badge/price-free-brightgreen)
 ![Pro](https://img.shields.io/badge/Pro-%E2%82%B9149%2Fmonth-orange)
-![Platform](https://img.shields.io/badge/platform-web%20%7C%20PWA-lightgrey)
+![Platform](https://img.shields.io/badge/platform-web%20%7C%20PWA%20%7C%20Android-lightgrey)
+![Backend](https://img.shields.io/badge/backend-Node.js%20%7C%20Express%20%7C%20SQLite-339933)
 
 **Live site:** https://aryancodes-dev.github.io/ai-coding-mentor/
 
-**Backend:** own Node.js + Express + SQLite backend (Render free tier)
+**Backend:** own Node.js + Express + SQLite backend (Render free tier) — `https://ai-coding-mentor-backend.onrender.com`
 
 </div>
 
@@ -21,13 +21,32 @@
 
 ## What it is
 
-**AI Coding Mentor** is a complete, free coding-learning platform for students who are learning to code. It is the **2nd of 3 big platforms** by Aryan Kumar Shah (after [AI Campus OS](https://aryancodes-dev.github.io/ai-campus-os/) and before AI WhatsApp Shop OS).
+**AI Coding Mentor** is a complete coding-learning platform for students who are learning to code. It is the **2nd of Aryan Kumar Shah's 3 big platforms** (after AI Campus OS and before AI WhatsApp Shop OS).
 
-It does not just show lessons. It **tests your level**, puts you on the **right path**, answers your **doubts with a real AI mentor**, lets you **run real code in the browser**, makes you **build real projects**, and finishes with **timed mock tests, mock interviews, and a certificate you actually earned**.
+It does not just show lessons. It **tests your level**, puts you on the **right path**, answers your **doubts with a real AI mentor**, lets you **run real code in the browser**, makes you **build real projects**, and finishes with **timed mock tests, a strict anti-cheat certificate exam, and a certificate you actually earned** — verified on a public page.
 
-Everything works **on your device** — guest mode needs no account at all. Connect the free backend to sync progress, or add your own free Groq / Gemini key to unlock the live AI mentor.
+Everything works **on your device** — guest mode needs no account at all. Log in (Gmail OTP or password) and connect the free backend to sync progress, use the live AI mentor, take certificate exams, and pay for Pro.
 
 > **No fake data. No demo content. No placeholder text.** Every lesson, question, snippet and project in this platform is real, and every trainer answer was verified by actually running the code.
+
+---
+
+## ✨ What is NEW in v2.0.0
+
+| # | New in v2 | What changed |
+|---|-----------|--------------|
+| 1 | **8 learning paths, 64 lessons** | v1 had 6 paths / 48 lessons. v2 adds **C++** and **SQL**, and a new **Web Development** path — 8 paths × 8 lessons = 64 lessons. |
+| 2 | **5 practice levels** | Easy → Intermediate → Hard → Pro → **Extraordinary**. Score **60%+** to unlock the next level. |
+| 3 | **Trainer grown to 525 questions** | v1 had 30 snippets. v2 has **525 predict-the-output questions** — 15 per language per level, 7 languages × 5 levels. Every answer verified by running the code. |
+| 4 | **Strict certificate exams** | New **Exam** page: login required, fullscreen required, **3-strike** tab-switch / blur / resize rule, copy / paste / right-click / PrintScreen blocked, email watermark, **desktop-only**, **2-hour backend review**, no instant result. Pass marks: **Basic 90%, Hard 95%**. |
+| 5 | **Two certificate tiers** | **Basic + Hard** certificates per path, issued only after lessons + practice + a passed, reviewed exam. Public **Verify** page for every certificate. |
+| 6 | **Server-side AI mentor** | Users **never provide API keys** (the Coursera model). The platform's own Groq / Gemini key sits on the backend, hidden. **20 live questions per user per day**, then an honest offline fallback. No key boxes anywhere in the app. |
+| 7 | **Pro payments that really work** | **Pro ₹149/month** via **Razorpay Checkout** (UPI / cards / netbanking / wallets), with order, verify and webhook on the backend. Payments go live only when Aryan's Razorpay keys are set in Render. |
+| 8 | **40 mock tests** | v1 had 5 tests × 10 questions. v2 has **40 tests × 5 questions** — 8 paths × 5 levels, 10 minutes each. |
+| 9 | **Floating AI assistant** | A floating assistant button (bottom-right) on **every page** opens a fullscreen AI chat, anywhere in the platform. |
+| 10 | **Android app (APK project)** | New `android/` project (Capacitor 7, appId `dev.aryancodes.aicodingmentor`, version 2.0.0). The APK is built on Aryan's own computer — see [APK build](#apk-build-android). |
+| 11 | **Settings rebuilt** | No backend URL box, no AI key boxes anywhere. Settings is for profile, theme, data and Pro only. |
+| 12 | **21 pages** | Home, Auth, Level Test, Paths, AI Mentor, Trainer, Playground, Projects, Mock Tests, Exam, Dashboard, Settings, Community, Certificate, Verify, Pricing, Help, Offline, Terms, Privacy, Refund. |
 
 ---
 
@@ -35,16 +54,20 @@ Everything works **on your device** — guest mode needs no account at all. Conn
 
 | # | Feature | What you get |
 |---|---------|--------------|
-| 1 | **Level Test** | 15 real questions (Python, C, Java, JavaScript, DSA/logic). Places you as **Beginner / Intermediate / Advanced** and recommends your starting path. |
-| 2 | **Learning Paths** | 6 paths — **Python, C, Java, JavaScript, DSA, Projects** — 48 lessons total (8 per path). Each lesson: concept + real example code + a check question. Progress saved. |
-| 3 | **AI Mentor** | Ask any coding doubt in **English or Hinglish**. Uses your own free **Groq / Gemini** key (Settings → Developer Only). No key? An honest **offline mentor** answers from a 28-topic curated knowledge base — and says so. It never invents answers. |
-| 4 | **Predict-the-Output Trainer** | 30 real snippets (Python 8, C 6, Java 6, JavaScript 6, DSA 4). Guess the output, then see the verified answer and why. Every answer was verified by running the code (node / python3 / gcc / javac). |
-| 5 | **Code Playground** | Run real code in the browser: **JavaScript natively**, **Python via Skulpt**. C/Java: editor + samples + syntax highlighting, honestly labelled as editor-only (no fake execution). |
-| 6 | **Project Builder** | 6 guided, completable projects: Number Guessing Game, To-Do App, Calculator, Quiz App, Portfolio Website, Rock-Paper-Scissors — steps + starter code + checklist. |
-| 7 | **Doubt Solver** | Ask any doubt, get a step-by-step explanation, and **save it to your notes** with one tap. |
-| 8 | **Mock Tests + Interviews** | 5 timed mock tests × 10 MCQs (Python, C, Java, JavaScript, DSA), 10-minute timer, score + review. 20 interview Q&A (10 HR + 10 technical) with model answers. |
-| 9 | **Progress, Certificates, Community** | Dashboard with streak, per-path progress, mock history; a **completion certificate per finished path** (canvas PNG download, unique ID); community page with 18 real coding tips and a real leaderboard (backend only — no fake users). |
-| 10 | **Free + Pro ₹149/month** | Pro features exist but are **locked for now** (AI Interviewer, advanced analytics, PDF certificates) — shown with a Pro badge, no payment flow, no fake checkout. Paid Pro comes only later, after users connect. |
+| 1 | **Level Test** | 15 real questions (Python, C, Java, JavaScript, DSA / logic). Places you as **Beginner / Intermediate / Advanced** and recommends your starting practice level. |
+| 2 | **Learning Paths** | **8 paths — Python, C, C++, Java, JavaScript, DSA, SQL, Web Development** — 64 lessons total (8 per path). Each lesson: concept + real example code + a check question. Progress saved. |
+| 3 | **AI Mentor** | Ask any coding doubt in **English or Hinglish**. The backend calls Groq first, then Gemini, using the platform's own keys. No key, or both fail? An honest **offline mentor** answers from a curated knowledge base — and says so. It never invents answers. |
+| 4 | **Predict-the-Output Trainer** | **525 real snippets** — 15 per language per level, 7 languages (Python, C, C++, Java, JavaScript, DSA, SQL) × 5 levels (Easy / Intermediate / Hard / Pro / Extraordinary). Guess the output, then see the verified answer and why. |
+| 5 | **Code Playground** | Run real code in the browser: **JavaScript natively**, **Python via Skulpt**. **C / Java / C++ are editor-only, labelled honestly** (no fake execution). SQL runs via SQLite inside the lessons. |
+| 6 | **Project Builder** | **6 guided, completable projects** — steps + starter code + checklist. |
+| 7 | **Mock Tests** | **40 timed tests × 5 questions** — 8 paths × 5 levels, **10 minutes each**, score + review. |
+| 8 | **Certificate Exam (anti-cheat)** | Login required, fullscreen required, **3 strikes** for tab-switch / blur / resize, copy / paste / right-click / PrintScreen blocked, email watermark, **desktop-only**, **2-hour backend review**, no instant result. Pass: **Basic 90%, Hard 95%**. |
+| 9 | **Certificates + Verify** | **Basic + Hard certificates per path**, issued only after lessons + practice + a passed, reviewed exam. Design matches Aryan's sample template: white + royal blue + black, **"Software Engineer Certificate"**, his chosen style-10 signature image on the left, gold seal on the right. ID format `AICM-YYYY-NNNN` (e.g. `AICM-2026-0001`). Anyone can check a certificate on the public **Verify** page. |
+| 10 | **Floating AI assistant** | Bottom-right button on **every page** — fullscreen AI chat, anywhere in the platform. |
+| 11 | **Dashboard** | Streak, per-path progress, mock history, exam and certificate status. |
+| 12 | **Community** | Coding tips and a real leaderboard (backend only — no fake users). |
+| 13 | **Free + Pro ₹149/month** | Everything free stays free. **Pro ₹149/month** adds unlimited live AI, all exams, verified certificates and priority answers. Paid securely with **Razorpay Checkout** (UPI / cards / netbanking / wallets). Pro goes live only when Aryan's Razorpay keys are set in Render — until then the pricing page says so honestly, and no fake checkout is shown. |
+| 14 | **PWA** | Installable app: `manifest.webmanifest`, service worker (`sw.js`), offline page. Works offline for lessons and pages already loaded. |
 
 ### New-user onboarding
 
@@ -54,13 +77,13 @@ First visit shows a welcome card and a **5-step guide**: take the level test →
 
 ## How to use (new user, 5 steps)
 
-1. **Take the level test** — Home → **Level Test**. Answer 15 questions. You get your level (Beginner / Intermediate / Advanced) and a recommended starting path. Save your level.
+1. **Take the level test** — Home → **Level Test**. Answer 15 questions. You get your level (Beginner / Intermediate / Advanced) and a recommended starting practice level. Save your level.
 2. **Pick a learning path** — Open **Paths**, choose your path, and work through the lessons in order. Read the concept, study the example, answer the check question, mark the lesson done.
-3. **Ask the mentor** — Stuck? Open **AI Mentor**, ask in English or Hinglish. For live AI answers, add a free Groq or Gemini key in **Settings → Developer Only** (links are on that page). Save useful answers to your notes.
-4. **Practise** — Open **Trainer** to predict outputs, and **Playground** to write and run real code (JavaScript and Python run in the browser).
-5. **Build and prove it** — Finish a project in **Projects**, then take a timed test in **Mock Tests**. Finish all 8 lessons of a path and download your **certificate** from the Certificate page.
+3. **Ask the mentor** — Stuck? Open **AI Mentor** (or tap the floating assistant button on any page) and ask in English or Hinglish. Just log in — **no keys to add, ever**. You get 20 live AI questions a day; after that the offline mentor answers honestly.
+4. **Practise** — Open **Trainer** to predict outputs (score 60%+ to unlock the next level), and **Playground** to write and run real code (JavaScript and Python run in the browser).
+5. **Build and prove it** — Finish a project in **Projects**, then take a timed test in **Mock Tests**. When a path is fully done — lessons + practice — take the **Exam** on a desktop computer. Pass it (Basic 90% / Hard 95%), wait for the 2-hour backend review, and download your **certificate** from the Certificate page. Anyone can verify it at the Verify page.
 
-No account is needed. Your progress is saved on your device. Log in (Gmail OTP or password) and connect the backend to sync it.
+No account is needed to learn. Log in (Gmail OTP or password) to sync progress, use live AI, take exams, and get certificates.
 
 ---
 
@@ -70,42 +93,60 @@ No account is needed. Your progress is saved on your device. Log in (Gmail OTP o
 
 ```
 Browser (static site on GitHub Pages)
-  ├── 15 HTML pages + css/style.css + js/app.js (shared: theme, nav, auth, storage, AI client)
-  ├── js/data/*.js (all lessons, questions, snippets, KB — plain data, no server needed)
+  ├── 18 HTML pages + css/style.css + js/app.js (shared: theme, nav, auth, storage)
+  ├── js/*.js (one file per page) + data/*.js (all lessons, questions, snippets, KB — plain data, no server needed)
   ├── PWA: manifest.webmanifest + sw.js + offline.html
-  └── Optional: own backend (Render) for auth, sync, leaderboard
-        └── Node.js + Express + SQLite (better-sqlite3) + JWT + nodemailer (Gmail OTP)
+  └── Own backend (Render) — Node.js + Express + SQLite
+        ├── Auth: JWT + bcrypt + Gmail OTP
+        ├── Server-side AI proxy (Groq → Gemini → offline fallback)
+        ├── Exams: start / event / submit / review queue
+        ├── Certificates: issue + public verify
+        ├── Pro: Razorpay order / verify / webhook
+        └── Admin: email-gated routes
 ```
 
 ### Auth
 
 - **Guest mode** — everything works on-device with `localStorage`. No account, no tracking.
 - **Gmail OTP** — 6-digit code by email (10-minute expiry, single-use), or **password login** (bcrypt-hashed). JWT (30 days) for API calls.
-- **Sync** — when a backend URL is set in Settings, progress and notes sync to your account.
+- **Sync** — when logged in, progress and notes sync to your account on the backend.
 
-### AI mentor
+### Server-side AI (the Coursera model)
 
-1. You ask a question (English or Hinglish).
-2. If a Groq key is set, the mentor calls Groq (`llama-3.1-8b-instant`); if that fails and a Gemini key is set, it calls Gemini (`gemini-2.0-flash`). The answer is labelled **"Live AI — Groq"** or **"Live AI — Gemini"**.
-3. If no key is set (or both fail), the **offline mentor** answers from the curated 28-topic knowledge base and is labelled **"Offline mentor — no AI key set"**. If it has no answer, it says so honestly and suggests the closest topics. Keys never leave your device except to the official Groq / Gemini APIs.
+1. You ask a question (English or Hinglish) — logged in, from the Mentor page or the floating assistant.
+2. The backend calls **Groq first, then Gemini**, using **the platform's own keys** stored in Render env vars. The answer is labelled live AI.
+3. If both fail, or the **20 live questions per day** limit is reached, the **offline mentor** answers from the built-in guide and says so honestly.
+4. **Users never provide keys.** There is no key box anywhere in the app. Keys never leave the backend.
 
-### Playground
+### Exam & anti-cheat
 
-- **JavaScript** runs natively in the browser (sandboxed `Function`, captured console).
-- **Python** runs via [Skulpt](https://skulpt.org/) loaded from CDN — needs internet; if the CDN fails, the page says so honestly.
-- **C / Java** are editor + samples + syntax highlighting only. The page says plainly: *"C / Java do not run in the browser — editor and samples only."*
+- Login required. **Desktop only** — on a phone the exam page says so plainly and does not start.
+- **Fullscreen required** the whole time. Leaving fullscreen, switching tabs, blurring the window or resizing counts as a **strike — 3 strikes ends the exam**.
+- **Copy, paste, right-click and PrintScreen are blocked.** Your email is shown as a **watermark** on the exam screen.
+- On submit, the attempt goes into a **review queue**. The backend reviews it after **2 hours** (`ACM_REVIEW_DELAY_MS`, default 7,200,000 ms). **No instant result** — the result and certificate (if passed) arrive by email and on the Certificate page.
+- Pass marks: **Basic 90%, Hard 95%**.
 
 ### Certificates
 
-A certificate is issued only when **all 8 lessons of a path are marked done** (checked from real progress data). It renders on a canvas with your name, path, date and a unique `ACM-XXXXXXXX` ID, and downloads as a PNG. No certificate is ever issued for unfinished work.
+- A certificate is issued only when **all 8 lessons of a path are done + practice is complete + the reviewed exam is passed** (checked from real data, on the backend).
+- Design is fixed in one file, `data/certificate-design.js`: white + royal blue + black, **"Software Engineer Certificate"** in Old English style, Aryan's chosen style-10 signature image on the left, gold AI Coding Mentor seal on the right, ID `AICM-YYYY-NNNN`.
+- Every certificate can be checked on the public **Verify** page — no login needed.
+- **Note:** the certificate prints the real live verify page, `https://aryancodes-dev.github.io/ai-coding-mentor/verify.html`. It never prints a domain Aryan does not own (the sample shows `aicodingmentor.in`, but that domain is not registered). When he picks his own domain, update the one value in `data/certificate-design.js`.
 
----
+### Payments (Pro ₹149/month)
 
-## How Aryan made it
+- Pro is **₹149/month**, paid through **Razorpay Checkout** (UPI / cards / netbanking / wallets).
+- Flow: frontend asks the backend for an order → Razorpay Checkout opens → payment is verified on the backend → the webhook confirms it → Pro is activated on the account.
+- **If Razorpay keys are not set, `/api/pro/order` answers `payments_not_configured`** — never a fake order. The pricing page says Pro is not live yet.
 
-**AI Coding Mentor** is the 2nd of Aryan Kumar Shah's 3 big platforms, built at **ultra level** — big and advanced, never small or child-level. The idea and full spec came from Aryan (15 Nov 2026): level test, six learning paths, AI mentor in English and Hinglish, the predict-the-output trainer (grown from his DryRun project), a real playground, guided projects, mock tests and interviews, progress with certificates and community, and free + Pro ₹149/month.
+### Playground — what really runs
 
-He built it with **Muse** as his coding partner: the platform was planned, built in parts (shell, paths, mentor, trainer, playground, projects, backend), and verified before delivery — every page served locally and checked, every JavaScript file syntax-checked, and **every trainer answer verified by actually running the code** (Python with python3, JavaScript with node, C with gcc, Java with javac). The build follows the same proven pattern as his AI Campus OS: static multi-page frontend + his own Node/Express/SQLite backend on Render's free tier.
+| Language | What happens |
+|----------|--------------|
+| JavaScript | Runs natively in the browser (sandboxed, captured console). |
+| Python | Runs in the browser via [Skulpt](https://skulpt.org/) (CDN — needs internet). If the CDN fails, the page says so. |
+| C / Java / C++ | Editor + samples + syntax highlighting **only**. The page says plainly that they do not run in the browser. |
+| SQL | Runs via SQLite inside the lessons. |
 
 ---
 
@@ -117,60 +158,110 @@ He built it with **Muse** as his coding partner: the platform was planned, built
 | Styling | Custom design system (dark + light themes, mobile-first, responsive) |
 | Storage | `localStorage` on-device; SQLite on the backend |
 | Python in browser | Skulpt 1.2.0 (CDN) |
-| Backend | Node.js 22+, Express 4, better-sqlite3, jsonwebtoken, bcryptjs, nodemailer, dotenv |
+| Backend | Node.js 22.5+, Express 4, better-sqlite3, jsonwebtoken, bcryptjs, nodemailer, dotenv, razorpay |
 | Auth | Gmail 6-digit OTP + password, JWT (30 days) |
+| AI | Groq + Gemini, server-side only (no user keys) |
+| Payments | Razorpay Checkout (₹149/month) |
 | Hosting | GitHub Pages (frontend) + Render free tier (backend) |
+| Android | Capacitor 7 (appId `dev.aryancodes.aicodingmentor`, version 2.0.0) |
 | PWA | manifest.webmanifest, service worker, offline page, installable |
-| SEO | sitemap.xml, robots.txt, llms.txt + llms-full.txt, JSON-LD (Course / FAQPage / WebApplication / HowTo / Quiz), Open Graph + Twitter cards |
+| SEO / AEO / GEO / AXO | sitemap.xml (21 pages), robots.txt, llms.txt + llms-full.txt, JSON-LD (Course / WebApplication / FAQPage / HowTo / Quiz / Product), Open Graph + Twitter cards on every page |
 
 ---
 
 ## File structure
 
+Exact structure of this delivery — **147 files** (excluding `backend/node_modules`, which reinstalls with `npm install`, and the generated copy of the web files inside `android/app/src/main/assets/public/`, which is rebuilt by `android/sync-web.sh`).
+
 ```
-ai-coding-mentor/
-├── index.html            Home + onboarding + FAQ teaser
+ai-coding-mentor/                          (repo root = GitHub Pages site)
+├── index.html            Home + onboarding + FAQ
 ├── auth.html             Login / Register / Gmail OTP
 ├── level-test.html       15-question placement test
-├── paths.html            6 learning paths, 48 lessons
-├── mentor.html           AI mentor chat + doubt solver
-├── trainer.html          Predict-the-output trainer (30 snippets)
-├── playground.html       Code playground (JS / Python / C / Java)
+├── paths.html            8 learning paths, 64 lessons
+├── mentor.html           AI mentor chat
+├── trainer.html          Predict-the-output trainer (525 questions)
+├── playground.html       Code playground (JS / Python / C / Java / C++ / SQL)
 ├── projects.html         6 guided projects
-├── mock.html             5 timed mock tests + 20 interview Q&A
-├── dashboard.html        Streak, progress, mock history
-├── settings.html         Profile, backend, AI keys, data, Pro
+├── mock.html             40 timed mock tests
+├── exam.html             Strict anti-cheat certificate exam
+├── dashboard.html        Streak, progress, mock + exam history
+├── settings.html         Profile, theme, data, Pro (no backend URL, no AI keys)
 ├── community.html        Coding tips + real leaderboard
 ├── certificate.html      Certificates for finished paths
+├── verify.html           Public certificate verification
+├── pricing.html          Pro ₹149/month
 ├── help.html             How it works + real FAQ (AEO)
 ├── offline.html          Offline fallback page
 ├── css/
 │   └── style.css         Design system (dark + light)
 ├── js/
-│   ├── app.js            Shared: theme, nav, auth, storage, API, AI client
+│   ├── app.js            Shared: theme, nav, auth, storage, API
+│   ├── assistant.js      Floating AI assistant (every page)
+│   ├── config.js         Backend URL (the ONLY place it lives) + version
 │   ├── level-test.js     paths.js, mentor.js, trainer.js, playground.js
-│   ├── projects.js       mock.js, dashboard.js, settings.js
-│   └── community.js      certificate.js
+│   ├── projects.js       mock.js, exam.js, dashboard.js, settings.js
+│   ├── community.js      certificate.js, verify.js, pricing.js
+│   └── (17 js files, one per page/feature — see listing above)
 ├── data/
-│   ├── paths-data.js     6 paths × 8 lessons
+│   ├── paths-data.js     8 paths × 8 lessons
 │   ├── level-data.js     15 level-test questions
-│   ├── mentor-kb.js      28-topic offline mentor knowledge base
-│   ├── trainer-data.js   30 verified output-prediction snippets
-│   ├── projects-data.js  6 projects, 38 steps
-│   └── mock-data.js      50 mock questions + 20 interview Q&A
-├── assets/               icon.svg, icon-192.png, icon-512.png
+│   ├── mentor-kb.js      Offline mentor knowledge base
+│   ├── trainer-data.js   525 verified output-prediction questions
+│   ├── projects-data.js  6 projects
+│   ├── mock-data.js      40 mock tests × 5 questions
+│   └── certificate-design.js   THE one file for certificate design
+├── assets/               icon.svg, icon-192.png, icon-512.png, signature-aryan.png
 ├── manifest.webmanifest  PWA manifest
 ├── sw.js                 Service worker
 ├── robots.txt            sitemap.xml, llms.txt, llms-full.txt
-└── backend/              Own Node/Express/SQLite backend
-    ├── server.js         package.json, render.yaml, .env.example
-    ├── src/db.js         src/mailer.js, src/validate.js
-    ├── src/middleware/   auth.js, rateLimit.js
-    ├── src/routes/       auth.js, data.js
-    └── scripts/test.js   Smoke test (node built-ins only)
+├── sitemap.xml           All 21 pages
+├── llms.txt / llms-full.txt   Plain-text summaries for AI search (GEO)
+├── capacitor.config.json App id, name, webDir ("."), theme colour
+├── README.md             This file
+├── LICENSE               MIT licence (Copyright 2026 Aryan Kumar Shah)
+├── .gitignore            node_modules/, .env, *.db, android build outputs
+├── backend/              Own Node/Express/SQLite backend
+│   ├── server.js         Entry point (routes, health, review worker)
+│   ├── package.json      Dependencies + test script (Node >= 22.5.0)
+│   ├── package-lock.json
+│   ├── render.yaml       One-click Render deploy (service: ai-coding-mentor-backend)
+│   ├── .env.example      Every env var, with placeholder values only
+│   ├── .gitignore        node_modules/, .env, *.db
+│   ├── src/
+│   │   ├── db.js         SQLite setup
+│   │   ├── ai.js         Groq → Gemini → offline fallback, 20/day limit
+│   │   ├── mailer.js     Gmail SMTP (OTP + result emails)
+│   │   ├── email-templates.js
+│   │   ├── review.js     Exam review worker (every 60s)
+│   │   ├── validate.js
+│   │   ├── middleware/   auth.js, rateLimit.js
+│   │   ├── routes/       auth.js, data.js, ai.js, exam.js, cert.js, pro.js, admin.js
+│   │   └── data/         exam-bank.js
+│   └── scripts/
+│       ├── test.js       v1 smoke test
+│       └── test-v2.js    v2 smoke test (AI, exam, cert, Pro, admin)
+└── android/              Capacitor Android project (APK built on your computer)
+    ├── BUILD_STEPS.md    Exact build commands — read this first
+    ├── sync-web.sh       Copies web files into the APK assets (never run plain `npx cap sync`)
+    ├── build.gradle      Android Gradle plugin 8.7.2, SDK 35
+    ├── settings.gradle   App + Capacitor modules
+    ├── variables.gradle  compileSdk 35, targetSdk 35, minSdk 23
+    ├── gradle.properties
+    ├── gradlew / gradlew.bat   Gradle wrapper (Gradle 8.11.1)
+    ├── gradle/wrapper/   gradle-wrapper.jar + .properties
+    ├── capacitor.settings.gradle
+    ├── capacitor-cordova-android-plugins/
+    └── app/
+        ├── build.gradle  applicationId, versionCode 1, versionName 2.0.0
+        ├── src/main/AndroidManifest.xml   Launcher activity + INTERNET permission
+        ├── src/main/java/dev/aryancodes/aicodingmentor/MainActivity.java
+        ├── src/main/assets/public/   Bundled PWA files (generated by sync-web.sh)
+        ├── src/main/assets/capacitor.config.json   (generated by sync-web.sh)
+        └── src/main/res/  App icon + splash screen (from assets/icon-*.png)
 ```
 
-**58 files, ~585 KB** (excluding `backend/node_modules`, which reinstalls with `npm install`).
+> `backend/node_modules/` is **not** part of the delivery to GitHub — it reinstalls with `npm install` on Render. `android/` contains **no** `node_modules` — the Capacitor packages are installed once on the build computer (see `android/BUILD_STEPS.md`, step 2) and must not be uploaded either.
 
 ---
 
@@ -183,46 +274,98 @@ cd backend
 npm install
 cp .env.example .env        # fill in your values — never commit .env
 node server.js              # runs on http://localhost:3000
-node scripts/test.js        # smoke test: health, register, login, progress, notes
+npm test                    # smoke tests: node scripts/test.js && node scripts/test-v2.js
+```
+
+Check it is alive:
+
+```bash
+curl http://localhost:3000/api/health
+# {"ok":true,"status":"alive","version":"2.0.0","apps":["ai-coding-mentor"]}
 ```
 
 ### Environment variables (`.env`)
 
-| Variable | What it is |
-|----------|------------|
-| `PORT` | Port to listen on (Render sets this; default 3000) |
-| `JWT_SECRET` | Secret for signing JWTs — **required in production** (Render generates one; see `render.yaml`) |
-| `SMTP_HOST` / `SMTP_PORT` | Gmail SMTP (`smtp.gmail.com`, `587`) |
-| `SMTP_USER` / `SMTP_PASS` | Gmail address + 16-character app password (not your normal password) |
-| `NODE_ENV` | `production` on Render |
+All values below are **placeholders** — put your own real values in. Never commit `.env` to GitHub.
 
-> Free Render disks are ephemeral: the SQLite file resets when the service redeploys. That is expected on the free tier and is noted in `render.yaml`.
+| Variable | What it is | Example / where to get it |
+|----------|------------|---------------------------|
+| `JWT_SECRET` | Secret for signing login tokens — **required in production** (server refuses to start without it) | A long random string. Make one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. On Render, use Generate (see `render.yaml`). |
+| `PORT` | Port to listen on (Render sets this itself; default 3000) | `3000` |
+| `DB_PATH` | Where the SQLite file lives | `./data/app.db` |
+| `SMTP_HOST` / `SMTP_PORT` | Gmail SMTP | `smtp.gmail.com` / `465` |
+| `SMTP_USER` / `SMTP_PASS` | Gmail address + 16-character **app password** (not your normal password) | Your Gmail + app password from Google Account → Security → App passwords → Mail (needs 2-Step Verification on). |
+| `SMTP_FROM` | Sender name shown in OTP emails | `AI Coding Mentor <your-gmail@gmail.com>` |
+| `GROQ_API_KEY` | Platform's own Groq key (server only, never shown to users) | From https://console.groq.com/keys — leave empty for offline-only AI. |
+| `GEMINI_API_KEY` | Platform's own Gemini key (fallback after Groq) | From https://aistudio.google.com/app/apikey — leave empty for offline-only AI. |
+| `RAZORPAY_KEY_ID` | Razorpay Key ID (Pro payments) | From your Razorpay dashboard → Settings → API Keys. Leave empty and payments answer `payments_not_configured`. |
+| `RAZORPAY_KEY_SECRET` | Razorpay Key Secret (Pro payments) | Same place as above. **Never** put it in frontend code. |
+| `ADMIN_EMAIL` | Email of the admin user — only this user can call `/api/admin/*` | `your-email@gmail.com` (leave empty = nobody is admin). |
+| `ACM_REVIEW_DELAY_MS` | How long an exam waits in review after submit, in ms | `7200000` (2 hours). Shorter values are for testing only. |
+| `ACM_SITE_URL` | Frontend origin, used for the certificate link in the result email | `https://aryancodes-dev.github.io/ai-coding-mentor` |
+| `ACM_PUBLIC_URL` | Public backend origin, used for the certificate verify link in the result email | `https://ai-coding-mentor-backend.onrender.com` |
+| `NODE_ENV` | `production` on Render | `production` |
+
+> **Free Render disks are ephemeral:** the SQLite file resets when the service redeploys or restarts. That is expected on the free tier and is fine for testing — but do not treat free-tier data as permanent. Real users need a permanent database later (a paid Render persistent disk, or an external database). The free service also **sleeps after ~15 minutes idle** — the first tap after a break takes 30–60 seconds to wake up.
 
 ### API
 
 | Endpoint | Method | Auth | What it does |
 |----------|--------|------|--------------|
-| `/api/health` | GET | — | `{ok:true, status:'alive', version:'1.0.0', apps:['ai-coding-mentor']}` |
-| `/api/auth/request-otp` | POST | — | Sends a 6-digit OTP by email (10-min expiry) |
+| `/api/health` | GET | — | `{ok:true, status:'alive', version:'2.0.0', apps:['ai-coding-mentor']}` |
+| `/api/auth/request-otp` | POST | — | Sends a 6-digit OTP by email (10-min expiry). Answers `Email not configured` if SMTP is empty. |
 | `/api/auth/verify-otp` | POST | — | Verifies OTP → `{token, user}` |
 | `/api/auth/register` | POST | — | Name + email + password → `{token, user}` |
 | `/api/auth/login` | POST | — | Email + password → `{token, user}` |
 | `/api/progress` | GET / POST | Bearer | Get / save progress JSON |
 | `/api/leaderboard` | GET | — | Top learners from real stored progress |
 | `/api/notes` | GET / POST | Bearer | Saved doubts / notes |
+| `/api/ai/ask` | POST | Bearer | Live AI mentor (Groq → Gemini → offline fallback, 20 live/day) |
+| `/api/exam/start` | POST | Bearer | Starts a certificate exam attempt |
+| `/api/exam/event` | POST | Bearer | Reports an anti-cheat event (tab / blur / resize) |
+| `/api/exam/submit` | POST | Bearer | Submits the exam → goes to the 2-hour review queue |
+| `/api/cert/verify` | GET | — | Public certificate verification by ID |
+| `/api/pro/order` | POST | Bearer | Creates a Razorpay order (₹149/month) — `payments_not_configured` if keys are empty |
+| `/api/pro/verify` | POST | Bearer | Verifies a Razorpay payment |
+| `/api/pro/webhook` | POST | — | Razorpay webhook (raw-body signature check) |
+| `/api/admin/*` | GET / POST | Bearer + admin email | Admin routes (incl. `POST /api/admin/review-now` to run the review worker on demand) |
 
 ---
 
 ## GitHub Pages deploy
 
-1. Create a repo named **`ai-coding-mentor`** on GitHub (Public).
-2. Unzip `ai-coding-mentor-v1.zip` on your laptop.
-3. Upload **all contents** (not the zip) to the repo root, in batches of ~5 files (big files one at a time). Do **not** upload `backend/node_modules` — it reinstalls on Render.
-4. Commit after each batch.
-5. **Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.** Wait 1–2 minutes.
-6. Open https://aryancodes-dev.github.io/ai-coding-mentor/ and check the home page loads.
-7. Deploy the backend on Render (free): New → Web Service → connect the same repo → Root Directory `backend` → Build Command `npm install` → Start Command `node server.js` → add env vars (`JWT_SECRET`, `SMTP_*`) → Create. Copy the service URL into the app: **Settings → Backend connection**.
-8. Phone test: level test, one lesson, mentor question, trainer snippet, playground Run, one mock test, dashboard.
+1. Use the existing repo **`ai-coding-mentor`** on GitHub (Public) — replace its contents with v2 (see the deploy doc for the exact steps).
+2. Upload **all contents** of the v2 zip to the repo root, in batches of ~5 files. Do **not** upload `backend/node_modules` — it reinstalls on Render. `android/` has no `node_modules` to worry about.
+3. **Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.** Wait 1–2 minutes.
+4. Open https://aryancodes-dev.github.io/ai-coding-mentor/ and check the home page loads.
+5. Deploy the backend on Render (free): New → Web Service → connect the same repo → Root Directory `backend` → Build Command `npm install` → Start Command `node server.js` → service name **must be `ai-coding-mentor-backend`** (the frontend URL is built in) → add env vars → Create. Test `/api/health`.
+6. **Paste nothing in the app.** There is no backend URL box in Settings — the app uses the built-in URL in `js/config.js`.
+7. Phone test: level test, one lesson, mentor question (offline + live), trainer snippet, playground Run, one mock test, exam desktop-only message on phone, certificate verify page, pricing page, PWA install, floating assistant.
+
+Full step-by-step: see **`ai-coding-mentor-v2-deploy.md`** (next to the zip).
+
+---
+
+## Render deploy
+
+`backend/render.yaml` is a one-click Blueprint: New → Web Service → pick the repo → Render reads this file. It sets the service name `ai-coding-mentor-backend`, plan `free`, build `npm install`, start `node server.js`, generates `JWT_SECRET`, and sets `NODE_ENV=production`, SMTP host/port, `ACM_REVIEW_DELAY_MS=7200000` and `ACM_PUBLIC_URL`. Add the remaining env vars (`SMTP_USER`, `SMTP_PASS`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_EMAIL`) in the Render dashboard — never in this file.
+
+---
+
+## APK build (Android)
+
+**No `.apk` file is included in this delivery.** The Android project is fully configured (Capacitor 7, appId `dev.aryancodes.aicodingmentor`, versionName 2.0.0, web assets bundled), but the APK could **not** be built in the sandbox: Gradle needs its launcher to talk to its build daemon over a loopback TCP connection, and the sandbox blocks TCP from Java processes. That is a sandbox limit, not a project defect — the exact commands below build the APK on any normal computer in about 2–5 minutes.
+
+Full steps are in **`android/BUILD_STEPS.md`**. The 4 commands, from the project root:
+
+```bash
+npm install @capacitor/cli@7 @capacitor/core@7 @capacitor/android@7
+bash android/sync-web.sh
+cd android && ./gradlew assembleDebug
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Needs: Node.js 18+ (20 LTS recommended), JDK 17 or 21, Android SDK (API 35 + 34, build-tools 34.0.0) with `ANDROID_HOME` set. Android 6.0 (API 23) and newer. A **debug APK cannot go on Google Play** — publishing needs your own Play developer account ($25 one-time) and a signed release build (`./gradlew bundleRelease`, `.aab` upload). See `android/BUILD_STEPS.md` section 7.
 
 ---
 
@@ -230,20 +373,37 @@ node scripts/test.js        # smoke test: health, register, login, progress, not
 
 | File | Purpose |
 |------|---------|
-| `sitemap.xml` | All 15 pages for Google/Bing crawlers. |
+| `sitemap.xml` | All 21 pages for Google / Bing crawlers. |
 | `robots.txt` | Allows crawling; points to the sitemap. |
 | `llms.txt` | Short plain-text summary of the platform for AI search (ChatGPT, Gemini, Perplexity). |
 | `llms-full.txt` | Full plain-text description — every page, path and feature — for AI answers (GEO). |
-| JSON-LD in pages | `Course` (each learning path), `FAQPage` (Help + Mentor), `WebApplication` (home), `HowTo` (playground + onboarding), `Quiz` (level test + mock tests). |
+| JSON-LD in pages | `Course` (each learning path), `FAQPage` (Help + Mentor), `WebApplication` (home), `HowTo` (playground + onboarding), `Quiz` (level test + mock tests), `Product` (Pro pricing). |
 | OG + Twitter cards | Rich previews when a page link is shared. Every page has unique title, description, keywords and canonical URL. |
+
+---
+
+## ⚠️ What is NOT live yet
+
+Saying this plainly, so nobody is misled:
+
+- **Backend not deployed yet.** The code is complete, but the Render service `ai-coding-mentor-backend` does not exist until Aryan creates it. Until then the app runs in guest / offline mode and says so honestly.
+- **No APK file.** The Android project is ready; the APK is built on Aryan's own computer with the 4 commands above.
+- **Live AI needs Aryan's keys.** Until `GROQ_API_KEY` / `GEMINI_API_KEY` are set in Render, the mentor answers from the offline guide only (and says so).
+- **Pro payments need Aryan's Razorpay keys.** Until `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` are set in Render, `/api/pro/order` answers `payments_not_configured` and no payment can be taken.
+- **Gmail OTP needs his Gmail app password.** Until `SMTP_USER` / `SMTP_PASS` are set, OTP requests answer `Email not configured`; password login still works.
+- **Certificate printed URL is the real GitHub Pages verify page.** The certificate prints `https://aryancodes-dev.github.io/ai-coding-mentor/verify.html`. It never prints a domain Aryan does not own. When he picks his own domain, update the one value in `data/certificate-design.js`.
+- **Free-tier limits.** Render sleeps after ~15 min idle (30–60 s wake) and its SQLite disk resets on redeploy — fine for testing, not for real users yet.
+- **Phone test not done yet.** The site has not been tested on Aryan's phone after this v2 upload.
 
 ---
 
 ## Privacy
 
 - **Guest mode needs no account.** Progress, notes and settings live in your browser's `localStorage`.
-- **AI keys** (Groq / Gemini) are stored only in your browser and sent only to the official Groq / Gemini APIs. They are **never** sent to this platform's backend, and they are **excluded** from data export.
+- **No user API keys, ever.** There is no key box anywhere. The platform's own Groq / Gemini keys live only in Render env vars and are **never** sent to any client.
 - **Backend accounts** store only name, email and a bcrypt-hashed password. OTP codes expire in 10 minutes and are never logged.
+- **Exam data:** anti-cheat events (tab / blur / resize) are recorded only for the exam attempt, to decide the review outcome. The email watermark is shown on screen only.
+- **Payments** are handled by Razorpay Checkout — card / UPI details never touch this platform's servers.
 - **No ads, no trackers, no analytics** in this platform. No data is sold or shared.
 
 ---
@@ -260,7 +420,7 @@ Found a wrong answer or a bug? Ideas for a new lesson or project?
 
 ## License
 
-MIT — free to use, learn from, and build on. See `LICENSE` in the repo (or use it under the MIT terms).
+MIT — free to use, learn from, and build on.
 
 ---
 
@@ -269,5 +429,7 @@ MIT — free to use, learn from, and build on. See `LICENSE` in the repo (or use
 **Made by [Aryan Kumar Shah](https://github.com/aryancodes-dev)** — Aspiring Software Developer · BCA, MAKAUT
 
 Portfolio: https://aryancodes-dev.github.io/ · LinkedIn: https://www.linkedin.com/in/aryan-kumar-shah-933222443
+
+**AI Coding Mentor v2.0.0** — Learn • Code • Grow
 
 </div>

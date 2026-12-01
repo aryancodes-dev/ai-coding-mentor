@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify a Certificate — AI Coding Mentor Platform</title>
+  <meta name="description" content="Verify an AI Coding Mentor Software Engineer Certificate by its unique ID (for example AICM-2026-0001). The page shows the real result from the platform backend — valid certificate details, or an honest not-found message.">
+  <meta name="keywords" content="verify certificate, certificate verification, AICM certificate, AI Coding Mentor certificate check">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/verify.html">
+  <meta property="og:title" content="Verify a Certificate — AI Coding Mentor Platform">
+  <meta property="og:description" content="Check whether an AI Coding Mentor certificate is real, by its unique ID.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/verify.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Verify a Certificate — AI Coding Mentor Platform">
+  <meta name="twitter:description" content="Check whether an AI Coding Mentor certificate is real, by its unique ID.">
+  <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Coding Mentor — Certificate Verification",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "Verify an AI Coding Mentor Software Engineer Certificate by its unique ID (AICM-YYYY-NNNN)."
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1>Verify a Certificate</h1>
+    <p>Enter a certificate ID (for example <code>AICM-2026-0001</code>) to check whether it is a real AI Coding Mentor certificate. The result comes from the platform backend — a certificate is never shown as valid unless the backend confirms it.</p>
+
+    <section class="card" aria-labelledby="verify-heading">
+      <h2 id="verify-heading">Check a certificate ID</h2>
+      <form id="verify-form">
+        <label for="verify-input">Certificate ID</label>
+        <input class="input" type="text" id="verify-input" placeholder="AICM-2026-0001" autocomplete="off" required>
+        <p><button type="submit" class="btn btn-primary">Verify</button></p>
+      </form>
+      <p id="verify-status" aria-live="polite"></p>
+    </section>
+
+    <div id="verify-result" aria-live="polite"></div>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="data/certificate-design.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>

@@ -1,9 +1,19 @@
-/* AI Coding Mentor service worker: cache-first for static assets, network-first for /api. */
-var CACHE = 'acm-v1';
+/* AI Coding Mentor service worker (v2.0.0): cache-first for static assets, network-first for /api. */
+var CACHE = 'acm-v2';
 var STATIC_ASSETS = [
   './', 'index.html', 'auth.html', 'help.html', 'offline.html',
-  'css/style.css', 'js/app.js',
-  'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'
+  'level-test.html', 'paths.html', 'mentor.html', 'trainer.html',
+  'playground.html', 'projects.html', 'mock.html', 'exam.html',
+  'certificate.html', 'verify.html', 'pricing.html', 'dashboard.html',
+  'settings.html', 'community.html',
+  'terms.html', 'privacy.html', 'refund.html',
+  'css/style.css', 'js/config.js', 'js/app.js', 'js/assistant.js',
+  'js/mentor.js', 'js/trainer.js', 'js/mock.js', 'js/exam.js',
+  'js/certificate.js', 'js/verify.js', 'js/pricing.js', 'js/settings.js',
+  'data/paths-data.js', 'data/trainer-data.js', 'data/mock-data.js',
+  'data/mentor-kb.js', 'data/certificate-design.js', 'data/level-data.js',
+  'data/projects-data.js',
+  'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/signature-aryan.png'
 ];
 
 self.addEventListener('install', function (event) {

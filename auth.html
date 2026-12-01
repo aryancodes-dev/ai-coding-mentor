@@ -88,7 +88,9 @@
 </main>
 <div id="app-footer"></div>
 <div id="toast-root"></div>
-<script src="js/app.js"></script>
+<script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
 <script>
 (function () {
   function show(tab) {
@@ -105,7 +107,7 @@
   }
   function handleAuthResult(res) {
     if (res && res.offline) {
-      msg('Backend not connected — continue as guest. You can set the backend URL in Settings, or keep learning as a guest.', true);
+      msg('The sign-in service is resting right now — continue as a guest. Your progress stays on this device, and you can sign in later.', true);
       return;
     }
     if (res && res.token && res.user) {
@@ -121,9 +123,8 @@
     document.querySelectorAll('[data-tab]').forEach(function (b) {
       b.addEventListener('click', function () { show(b.getAttribute('data-tab')); });
     });
-    var backend = ACM.store.get('backend_url', '');
     var note = document.getElementById('backend-note');
-    if (note) note.textContent = backend ? 'Backend connected.' : 'Backend not connected — continue as guest. You can set the backend URL in Settings.';
+    if (note) note.textContent = 'Signing in is optional — you can keep learning as a guest and sign in later.';
     var login = document.getElementById('panel-login');
     if (login) login.addEventListener('submit', function (e) {
       e.preventDefault();

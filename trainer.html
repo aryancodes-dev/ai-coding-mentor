@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Predict the Output Trainer — AI Coding Mentor</title>
-  <meta name="description" content="Predict the output of real Python, C, Java, JavaScript and DSA code snippets, check your answer instantly, and track your score. Free practice for BCA and beginner programmers.">
-  <meta name="keywords" content="predict the output, code quiz, Python quiz, C quiz, Java quiz, JavaScript quiz, DSA practice, BCA programming practice, AI Coding Mentor">
+  <meta name="description" content="Predict the output of real Python, C, C++, Java, JavaScript, DSA and SQL code snippets across 5 levels — Easy, Intermediate, Hard, Pro, Extraordinary. Every answer verified by running the code. Free practice for BCA and beginner programmers.">
+  <meta name="keywords" content="predict the output, code quiz, Python quiz, C quiz, C++ quiz, Java quiz, JavaScript quiz, SQL quiz, DSA practice, BCA programming practice, AI Coding Mentor">
   <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/trainer.html">
   <meta property="og:title" content="Predict the Output Trainer — AI Coding Mentor">
   <meta property="og:description" content="Predict the output of real Python, C, Java, JavaScript and DSA code snippets and check your answer instantly.">
@@ -39,7 +39,7 @@
   <div id="app-header"></div>
   <main class="container">
     <h1>Predict the Output Trainer</h1>
-    <p>Read the code, predict what it prints, then check your answer. Every snippet has been run and verified, and every answer explains why.</p>
+    <p>Read the code, predict what it prints, then check your answer. Every snippet has been run and verified, and every answer explains why. There are 15 questions per language per level — Easy, Intermediate, Hard, Pro and Extraordinary — and harder levels unlock when you pass the easier one (60% or more).</p>
 
     <section class="card" aria-label="Trainer controls">
       <div class="tabs" role="tablist" aria-label="Filter by language" id="lang-tabs">
@@ -49,7 +49,11 @@
         <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Java">Java</button>
         <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="JavaScript">JavaScript</button>
         <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="DSA">DSA</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="C++">C++</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="SQL">SQL</button>
       </div>
+      <div class="tabs" role="tablist" aria-label="Filter by level" id="level-tabs" style="margin-top: 1rem;"></div>
+      <p id="level-note" class="muted small" aria-live="polite"></p>
       <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
         <label for="shuffle-toggle" style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
           <input type="checkbox" id="shuffle-toggle">
@@ -78,7 +82,9 @@
   </main>
   <div id="app-footer"></div>
   <div id="toast-root"></div>
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
   <script src="data/trainer-data.js"></script>
   <script src="js/trainer.js"></script>
 </body>

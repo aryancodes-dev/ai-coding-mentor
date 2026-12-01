@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Mentor &amp; Doubt Solver — Learn Coding with Live AI or Offline Answers | AI Coding Mentor</title>
-  <meta name="description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish. Uses live Groq or Gemini AI when a free key is set, and a curated offline mentor when no key is set. Save answers to your notes.">
+  <meta name="description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish. Answers live from the platform's own AI when it is available, and from a curated offline mentor when it is not. No key needed, ever. Save answers to your notes.">
   <meta name="keywords" content="coding mentor, doubt solver, learn programming, Python mentor, C programming help, recursion, data structures, AI coding mentor">
   <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html">
   <meta property="og:title" content="AI Mentor &amp; Doubt Solver | AI Coding Mentor">
-  <meta property="og:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when a key is set, curated offline answers when it is not.">
+  <meta property="og:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when it is available, curated offline answers when it is not.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html">
   <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI Mentor &amp; Doubt Solver | AI Coding Mentor">
-  <meta name="twitter:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when a key is set, curated offline answers when it is not.">
+  <meta name="twitter:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when it is available, curated offline answers when it is not.">
 <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.webmanifest">
@@ -80,7 +80,7 @@
   <main class="container">
     <section class="card" aria-labelledby="mentor-title">
       <h1 id="mentor-title">AI Mentor &amp; Doubt Solver</h1>
-      <p>Ask any coding doubt and get a simple, step-by-step answer with a small example. Choose English or Hinglish. If you have added a free Groq or Gemini key in Settings &rarr; Developer Only, the mentor answers with live AI. Without a key, it answers from a curated offline knowledge base — and it says so honestly on every answer. It never invents an answer it does not have.</p>
+      <p>Ask any coding doubt and get a simple, step-by-step answer with a small example. Choose English or Hinglish. The mentor answers live from the platform's own AI when it is available — you never need a key, and you never enter one anywhere. When the live AI is resting, it answers from a curated offline knowledge base — and it says so honestly on every answer. It never invents an answer it does not have.</p>
       <div role="group" aria-label="Answer language">
         <button type="button" class="btn btn-primary" id="lang-en" aria-pressed="true">English</button>
         <button type="button" class="btn btn-ghost" id="lang-hi" aria-pressed="false">Hinglish</button>
@@ -142,7 +142,9 @@
   </main>
   <div id="app-footer"></div>
   <div id="toast-root"></div>
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
   <script src="data/mentor-kb.js"></script>
   <script src="js/mentor.js"></script>
 </body>

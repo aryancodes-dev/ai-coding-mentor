@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Settings — AI Coding Mentor Platform</title>
-  <meta name="description" content="Settings for the AI Coding Mentor Platform: your profile, backend connection, free AI keys (Groq and Gemini) in Developer Only, theme, your data export and import, and Pro plan status.">
-  <meta name="keywords" content="coding mentor settings, Groq API key, Gemini API key, backend connection, learning data export">
+  <meta name="description" content="Settings for the AI Coding Mentor Platform: your profile, theme, language, notifications, Pro plan and transactions, learning data, and advanced options.">
+  <meta name="keywords" content="coding mentor settings, learning data export, Pro plan, theme settings">
   <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/settings.html">
   <meta property="og:title" content="Settings — AI Coding Mentor Platform">
-  <meta property="og:description" content="Profile, backend connection, free AI keys, theme and your data.">
+  <meta property="og:description" content="Profile, theme, language, notifications, Pro plan and your learning data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/settings.html">
   <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Settings — AI Coding Mentor Platform">
-  <meta name="twitter:description" content="Profile, backend connection, free AI keys, theme and your data.">
-<meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:description" content="Profile, theme, language, notifications, Pro plan and your learning data.">
+  <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -24,7 +24,7 @@
   <div id="app-header"></div>
   <main class="container">
     <h1>Settings</h1>
-    <p>Your profile, backend connection, AI keys and data. Everything here is stored on this device unless you connect the backend.</p>
+    <p>Your profile, appearance, language, notifications, Pro plan and learning data. Everything here is stored on this device, and synced to the platform backend when you are logged in.</p>
 
     <section class="card" aria-labelledby="profile-heading">
       <h2 id="profile-heading">Profile</h2>
@@ -43,43 +43,8 @@
       </p>
     </section>
 
-    <section class="card" aria-labelledby="backend-heading">
-      <h2 id="backend-heading">Backend connection</h2>
-      <p>Connect your own backend to sync progress and notes and to use the leaderboard. Leave it empty to keep using the platform fully on this device.</p>
-      <div>
-        <label for="backend-url">Backend URL</label>
-        <input class="input" type="url" id="backend-url" placeholder="https://your-backend.onrender.com" autocomplete="off">
-      </div>
-      <p>
-        <button class="btn btn-primary" type="button" id="backend-save">Save backend URL</button>
-        <button class="btn btn-ghost" type="button" id="backend-test">Test connection</button>
-      </p>
-      <p id="backend-status" aria-live="polite"></p>
-    </section>
-
-    <section class="card" aria-labelledby="dev-heading">
-      <h2 id="dev-heading">Developer Only — free AI keys</h2>
-      <p>Enter your own free keys to unlock the live AI mentor. Keys are stored only in this browser and are sent only to the official Groq and Gemini APIs. No key is ever sent to our backend.</p>
-      <p>Get a free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq console — API Keys</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio — API key</a></p>
-      <div>
-        <label for="groq-key">Groq API key</label>
-        <input class="input" type="password" id="groq-key" autocomplete="off" placeholder="gsk_...">
-        <p><button class="btn btn-ghost" type="button" id="groq-toggle" aria-pressed="false">Show key</button> <span id="groq-saved"></span></p>
-      </div>
-      <div>
-        <label for="gemini-key">Gemini API key</label>
-        <input class="input" type="password" id="gemini-key" autocomplete="off" placeholder="AIza...">
-        <p><button class="btn btn-ghost" type="button" id="gemini-toggle" aria-pressed="false">Show key</button> <span id="gemini-saved"></span></p>
-      </div>
-      <p>
-        <button class="btn btn-primary" type="button" id="keys-save">Save keys</button>
-        <button class="btn btn-ghost" type="button" id="keys-test">Test AI</button>
-      </p>
-      <p id="keys-status" aria-live="polite"></p>
-    </section>
-
     <section class="card" aria-labelledby="appearance-heading">
-      <h2 id="appearance-heading">Appearance</h2>
+      <h2 id="appearance-heading">Theme</h2>
       <div>
         <label for="theme-select">Theme</label>
         <select class="select" id="theme-select">
@@ -90,9 +55,44 @@
       <p><button class="btn btn-primary" type="button" id="theme-apply">Apply theme</button></p>
     </section>
 
+    <section class="card" aria-labelledby="language-heading">
+      <h2 id="language-heading">Language</h2>
+      <p>The AI mentor answers in English or Hinglish — you choose the language on the mentor page itself. This setting chooses the language for mentor answers by default.</p>
+      <div>
+        <label for="language-select">Mentor answer language</label>
+        <select class="select" id="language-select">
+          <option value="en">English</option>
+          <option value="hi">Hinglish</option>
+        </select>
+      </div>
+      <p><button class="btn btn-primary" type="button" id="language-apply">Save language</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="notifications-heading">
+      <h2 id="notifications-heading">Notifications</h2>
+      <p>Reminders to keep your daily streak going. Notifications only work when you are logged in and your browser allows them.</p>
+      <p>
+        <label for="notifications-toggle" style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="notifications-toggle">
+          Daily practice reminders
+        </label>
+      </p>
+      <p id="notifications-status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="pro-heading">
+      <h2 id="pro-heading">Pro plan <span class="badge badge-pro">Pro</span></h2>
+      <p id="pro-status" aria-live="polite">Pro — ₹149/month. Unlimited live AI, all exams, verified certificates and priority answers.</p>
+      <p><a class="btn btn-primary" href="pricing.html">See Pro pricing</a></p>
+      <h3>Transactions</h3>
+      <p>Your Pro payments, from the platform backend. Log in to see them.</p>
+      <div id="transactions-list" aria-live="polite"></div>
+      <p class="empty-state" id="transactions-empty">No transactions yet — or log in to see your Pro payments.</p>
+    </section>
+
     <section class="card" aria-labelledby="data-heading">
-      <h2 id="data-heading">My data</h2>
-      <p>Export a backup of everything stored on this device (profile, progress, notes, keys are NOT included in the export), import a backup, or clear all data.</p>
+      <h2 id="data-heading">Learning data</h2>
+      <p>Export a backup of everything stored on this device (profile, progress, notes), import a backup, or clear all data. The export never includes any key or secret.</p>
       <p>
         <button class="btn btn-primary" type="button" id="data-export">Export my data</button>
         <label class="btn btn-ghost" for="data-import">Import backup</label>
@@ -102,23 +102,49 @@
       <p id="data-status" aria-live="polite"></p>
     </section>
 
-    <section class="card" aria-labelledby="pro-heading">
-      <h2 id="pro-heading">Pro plan <span class="badge badge-pro">Pro</span></h2>
-      <p><strong>Pro — ₹149/month — coming later.</strong> There is no payment here and no checkout. Planned Pro features:</p>
-      <ul>
-        <li>AI Interviewer — practise mock interviews with an AI interviewer</li>
-        <li>Advanced mock test analytics</li>
-        <li>Downloadable PDF certificates</li>
-        <li>Priority AI mentor answers</li>
-      </ul>
-      <p>Everything else on this platform is free and fully usable now.</p>
+    <section class="card" aria-labelledby="advanced-heading">
+      <h2 id="advanced-heading">Advanced</h2>
+      <p>
+        <label for="confirm-submit-toggle" style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="confirm-submit-toggle" checked>
+          Ask for confirmation before submitting an exam
+        </label>
+      </p>
+      <p>
+        <label for="reduce-motion-toggle" style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="reduce-motion-toggle">
+          Reduce motion (turn off animations)
+        </label>
+      </p>
+      <p>
+        <label for="exam-timer-toggle" style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
+          <input type="checkbox" id="exam-timer-toggle" checked>
+          Show the per-question timer during exams
+        </label>
+      </p>
+      <p id="advanced-status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="help-heading">
+      <h2 id="help-heading">Help</h2>
+      <p>How the platform works, step by step, with answers to common questions.</p>
+      <p><a class="btn btn-ghost" href="help.html">Open Help</a></p>
+    </section>
+
+    <section class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p><strong>AI Coding Mentor</strong> — learn to code with your AI mentor: level test, guided paths, real practice, mock tests, proctored exams and verified certificates.</p>
+      <p>Built by Aryan Kumar Shah, BCA student and aspiring software developer.</p>
+      <p>App version: <strong>2.0.0</strong></p>
     </section>
 
     <p><a href="help.html">Need help? See How it works and the FAQ.</a></p>
   </main>
   <div id="app-footer"></div>
   <div id="toast-root"></div>
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
   <script src="js/settings.js"></script>
 </body>
 </html>

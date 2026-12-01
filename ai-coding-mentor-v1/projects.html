@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guided Coding Projects — AI Coding Mentor Platform</title>
+  <meta name="description" content="Build 6 real guided coding projects step by step: a Python number guessing game, a JavaScript to-do app, a calculator, a quiz app, a portfolio website and Rock-Paper-Scissors. Real runnable code, progress saved as you go.">
+  <meta name="keywords" content="coding projects for beginners, Python number guessing game, JavaScript to-do app, calculator project, quiz app project, portfolio website project, rock paper scissors Python, learn coding by building">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/projects.html">
+  <meta property="og:title" content="Guided Coding Projects — AI Coding Mentor Platform">
+  <meta property="og:description" content="Build 6 real coding projects step by step with runnable code: Python games, JavaScript apps and a portfolio website.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/projects.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Guided Coding Projects — AI Coding Mentor Platform">
+  <meta name="twitter:description" content="Build 6 real coding projects step by step with runnable code: Python games, JavaScript apps and a portfolio website.">
+<meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Guided Coding Projects",
+    "description": "Six guided coding projects on the AI Coding Mentor Platform, each with step-by-step instructions and real runnable code.",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Number Guessing Game", "description": "A Python number guessing game with hints, score tracking and play-again mode." },
+      { "@type": "ListItem", "position": 2, "name": "To-Do App", "description": "A JavaScript and HTML to-do list app with add, complete and delete, saved in localStorage." },
+      { "@type": "ListItem", "position": 3, "name": "Calculator", "description": "A working calculator in JavaScript with buttons, keyboard support and safe evaluation." },
+      { "@type": "ListItem", "position": 4, "name": "Quiz App", "description": "An interactive JavaScript quiz app with instant feedback, a running score and a restart option." },
+      { "@type": "ListItem", "position": 5, "name": "Portfolio Website", "description": "A personal portfolio website in HTML and CSS with About, Projects and Contact sections." },
+      { "@type": "ListItem", "position": 6, "name": "Rock-Paper-Scissors", "description": "A Python Rock-Paper-Scissors game against the computer, first to 3 wins." }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1>Guided Projects</h1>
+    <p>Learn by building. Each project has clear steps and real, complete, runnable code. Check off a step when you finish it — your progress is saved on this device, and a project is marked complete when all its steps are checked.</p>
+    <p id="done-banner" class="card" hidden></p>
+    <div id="project-list" class="grid" aria-live="polite"></div>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/app.js"></script>
+  <script src="data/projects-data.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

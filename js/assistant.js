@@ -8,7 +8,7 @@
    Live answers come from POST /api/ai (the platform's own server key —
    the user never provides a key). If the backend is unreachable or
    returns offline, it answers from the offline KB with the clear label
-   "Offline answer — live AI is resting". It never invents a live answer.
+   "Offline guide". It never invents a live answer.
    Loaded on every page via js/app.js (window.ACM_ASSISTANT.init). */
 (function () {
   'use strict';
@@ -28,16 +28,16 @@
       answer: 'Mock Tests (mock.html) are timed: 5 questions in 10 minutes, one test per level per path — 40 tests in total. Each test submits automatically at 0:00 and shows every answer with an explanation. Your results are saved and shown on your Dashboard. Passing a mock test (60% or more) unlocks the next level for that language.' },
     { keywords: ['exam', 'proctored', 'anti-cheat', 'certificate exam', 'take exam'],
       title: 'Exams',
-      answer: 'Exams (exam.html) are desktop-only, proctored tests. You must be logged in, and you must finish the path lessons and the practice set first. The exam needs fullscreen, blocks copy/paste and right-click, and watches for tab switches (3 strikes auto-submits as a fail). Basic needs 90% or more, Hard needs 95% or more. Results are never instant: after you submit, the backend reviews your attempt and emails your result within 2 hours.' },
+      answer: 'Exams (exam.html) are desktop-only, proctored, free tests with 20 hard questions. You must be logged in, and you must finish the path lessons and the practice set first. The exam needs fullscreen, blocks copy/paste and right-click, and watches for tab switches (3 strikes auto-submits as a fail). Basic needs 18/20 (90%) or more, Hard needs 19/20 (95%) or more. Results are never instant: after you submit, the backend reviews your attempt and emails your result within 2 hours.' },
     { keywords: ['certificate', 'certificates', 'certified', 'get certificate'],
       title: 'Certificates',
-      answer: 'Certificates (certificate.html) are earned, never bought: finish all 8 lessons of a path, complete its practice set, then pass the exam — Basic needs 90% or more, Hard needs 95% or more. After the backend review passes, your Software Engineer Certificate appears with a unique ID like AICM-2026-0001. Anyone can check it on the Verify page (verify.html?id=...).' },
+      answer: 'Certificates (certificate.html) are earned, never bought: finish all 8 lessons of a path, complete its practice set, then pass the 20-question exam — Basic needs 18/20 (90%) or more, Hard needs 19/20 (95%) or more. After the backend review passes, your Software Engineer Certificate appears with a unique ID like AICM-2026-0001. Anyone can check it on the Verify page (verify.html?id=...).' },
     { keywords: ['verify', 'check certificate', 'is this certificate real', 'certificate id'],
       title: 'Verify a Certificate',
       answer: 'Open verify.html?id=AICM-2026-0001 (replace the ID with the one on the certificate). The page asks the backend whether the certificate is real and shows the learner name, path, tier and date — or says honestly that it was not found or cannot be verified right now.' },
-    { keywords: ['pro', 'pricing', '149', 'pay', 'upgrade', 'premium', 'subscription'],
+    { keywords: ['pro', 'pricing', '89', 'pay', 'upgrade', 'premium', 'subscription'],
       title: 'Pro Plan',
-      answer: 'Pro costs Rs. 149 per month (pricing.html). It includes unlimited live AI, all exams, verified certificates and priority answers. If payments are not set up yet, the page says so honestly — "Pro payments start soon" — and never takes a fake payment.' },
+      answer: 'Pro costs Rs. 89 per month (pricing.html). It removes all ads — free users see a short ad after every 3rd lesson. Everything else (lessons, trainer, mock tests, exams, certificates) is free for everyone. If payments are not set up yet, the page says so honestly — "Pro payments start soon" — and never takes a fake payment.' },
     { keywords: ['playground', 'run code', 'write code', 'try code'],
       title: 'Playground',
       answer: 'The Playground (playground.html) lets you write and run code in the browser and see the output straight away. Use it to try the examples from any lesson, or to test your own ideas.' },
@@ -58,7 +58,7 @@
       answer: 'Log in or register on auth.html with email and password, or with a Gmail OTP. You can also keep learning as a guest — your progress is saved on this device. Exams need a login; everything else works as a guest.' },
     { keywords: ['interview', 'hr', 'job', 'interview questions'],
       title: 'Interviews',
-      answer: 'The Mock Tests page (mock.html) also has 20 interview questions with model answers — 10 HR/behavioural and 10 technical. The AI Interviewer is a Pro feature.' },
+      answer: 'The Mock Tests page (mock.html) also has 20 interview questions with model answers — 10 HR/behavioural and 10 technical.' },
     { keywords: ['community', 'leaderboard', 'other learners', 'tips'],
       title: 'Community',
       answer: 'The Community page (community.html) has practical coding tips and a leaderboard. The leaderboard comes from the backend; if the backend is resting it says so honestly instead of showing made-up names.' },
@@ -94,35 +94,96 @@
     document.head.appendChild(s);
   }
 
-  function scoreText(text, keywords) {
-    var t = String(text).toLowerCase();
+  // Offline scoring: whole words only, stopwords never score — the same
+  // rules as js/mentor.js and backend/src/ai.js (see the note there).
+  // The old substring scorer let the bare keyword "for" match inside
+  // "before"/"format" and let "how" match the phrase "how fast", so a
+  // getting-started question could come back as a for-loop answer.
+  var STOPWORDS = {
+    how: 1, what: 1, why: 1, when: 1, where: 1, who: 1, whom: 1, whose: 1, which: 1,
+    'do': 1, does: 1, did: 1, is: 1, are: 1, am: 1, was: 1, were: 1, be: 1, been: 1, being: 1,
+    can: 1, could: 1, should: 1, would: 1, will: 1, shall: 1, may: 1, might: 1, must: 1,
+    i: 1, me: 1, my: 1, mine: 1, we: 1, us: 1, our: 1, you: 1, your: 1, yours: 1,
+    he: 1, she: 1, it: 1, its: 1, they: 1, them: 1, their: 1, theirs: 1, this: 1, that: 1,
+    the: 1, a: 1, an: 1, to: 1, in: 1, on: 1, of: 1, 'for': 1, and: 1, or: 1, with: 1, by: 1,
+    about: 1, as: 1, at: 1, from: 1, into: 1, please: 1, explain: 1, tell: 1, show: 1,
+    give: 1, know: 1, means: 1, mean: 1, define: 1, describe: 1, help: 1
+  };
+
+  // hasOwnProperty on purpose: a plain-object lookup would treat words
+  // like "constructor" (a real KB keyword) as stopwords, because they
+  // exist on Object.prototype.
+  function isStopword(w) {
+    return Object.prototype.hasOwnProperty.call(STOPWORDS, w);
+  }
+
+  var MIN_MATCH_SCORE = 4;
+
+  function stem(w) {
+    if (w.length > 3 && w.slice(-3) === 'ies') return w.slice(0, -3) + 'y';
+    if (w.length > 3 && w.slice(-1) === 's' && w.slice(-2) !== 'ss' && w.slice(-3) !== 'ses') return w.slice(0, -1);
+    return w;
+  }
+
+  function tokenize(text) {
+    return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 0; });
+  }
+
+  // An exact multi-word phrase weighs most (+10), a shared content word
+  // +4, and a shared word with the entry title +2 so the most specific
+  // entry wins a tie. `qStems`/`qPadded` come from the question tokens.
+  function scoreKeywords(keywords, qStems, qPadded) {
     var score = 0;
-    keywords.forEach(function (kw) {
-      if (t.indexOf(kw) !== -1) score += kw.indexOf(' ') !== -1 ? 3 : 2;
+    var phrases = [];
+    var words = [];
+    (keywords || []).forEach(function (kw) {
+      var kTokens = tokenize(kw);
+      if (kTokens.length === 0) return;
+      var phrase = kTokens.join(' ');
+      if (phrases.indexOf(phrase) === -1) phrases.push(phrase);
+      kTokens.forEach(function (w) {
+        if (!isStopword(w)) {
+          var s = stem(w);
+          if (words.indexOf(s) === -1) words.push(s);
+        }
+      });
+    });
+    phrases.forEach(function (phrase) {
+      if (phrase.indexOf(' ') !== -1 && qPadded.indexOf(' ' + phrase + ' ') !== -1) score += 10;
+    });
+    words.forEach(function (w) {
+      if (qStems.indexOf(w) !== -1) score += 4;
+    });
+    return score;
+  }
+
+  function scoreTitle(title, qStems) {
+    var score = 0;
+    tokenize(title || '').forEach(function (w) {
+      if (!isStopword(w) && qStems.indexOf(stem(w)) !== -1) score += 2;
     });
     return score;
   }
 
   function offlineAnswer(question) {
+    var qTokens = tokenize(question);
+    var qStems = qTokens.map(stem);
+    var qPadded = ' ' + qTokens.join(' ') + ' ';
     var bestSite = null, bestSiteScore = 0;
     SITE_KNOWLEDGE.forEach(function (entry) {
-      var sc = scoreText(question, entry.keywords);
+      var sc = scoreKeywords(entry.keywords, qStems, qPadded) + scoreTitle(entry.title, qStems);
       if (sc > bestSiteScore) { bestSiteScore = sc; bestSite = entry; }
     });
     var kb = getKB();
     var bestKb = null, bestKbScore = 0;
     kb.forEach(function (entry) {
-      var sc = scoreText(question, entry.keywords || []);
-      var titleWords = String(entry.title || '').toLowerCase().split(/[^a-z]+/);
-      String(question).toLowerCase().split(/[^a-z]+/).forEach(function (w) {
-        if (w.length > 2 && titleWords.indexOf(w) !== -1) sc += 1;
-      });
+      var sc = scoreKeywords(entry.keywords || [], qStems, qPadded) + scoreTitle(entry.title, qStems);
       if (sc > bestKbScore) { bestKbScore = sc; bestKb = entry; }
     });
-    if (bestSite && bestSiteScore >= bestKbScore && bestSiteScore > 0) {
+    if (bestSite && bestSiteScore >= bestKbScore && bestSiteScore >= MIN_MATCH_SCORE) {
       return { title: bestSite.title, answer: bestSite.answer };
     }
-    if (bestKb && bestKbScore > 0) {
+    if (bestKb && bestKbScore >= MIN_MATCH_SCORE) {
       var text = bestKb.en || bestKb.hi || '';
       return { title: bestKb.title, answer: text };
     }
@@ -183,23 +244,28 @@
       : Promise.resolve({ offline: true });
     aiPromise.then(function (res) {
       done();
+      // The badge follows the response's own source field: "Live AI"
+      // only when the backend really answered live. A backend offline
+      // answer arrives as { text, source: 'offline' } (not
+      // { offline: true }), so checking only `!res.offline` used to
+      // label offline answers as "Live AI" — the 1 Dec 2026 audit finding.
       if (res && !res.offline && res.text) {
-        addMsg('assistant', esc(res.text).replace(/\n/g, '<br>'), 'Live AI');
+        addMsg('assistant', esc(res.text).replace(/\n/g, '<br>'), res.source === 'live' ? 'Live AI' : 'Offline guide');
         return;
       }
       var off = offlineAnswer(q);
       if (off) {
-        addMsg('assistant', '<strong>' + esc(off.title) + '</strong><br>' + esc(off.answer).replace(/\n/g, '<br>'), 'Offline answer — live AI is resting');
+        addMsg('assistant', '<strong>' + esc(off.title) + '</strong><br>' + esc(off.answer).replace(/\n/g, '<br>'), 'Offline guide');
       } else {
-        addMsg('assistant', 'I do not have an answer for that yet. Try asking about the level test, learning paths, the trainer, mock tests, exams, certificates, Pro, or the playground — or ask the AI Mentor page for coding doubts.', 'Offline answer — live AI is resting');
+        addMsg('assistant', 'I do not have an answer for that yet. Try asking about the level test, learning paths, the trainer, mock tests, exams, certificates, Pro, or the playground — or ask the AI Mentor page for coding doubts.', 'Offline guide');
       }
     }).catch(function () {
       done();
       var off = offlineAnswer(q);
       if (off) {
-        addMsg('assistant', '<strong>' + esc(off.title) + '</strong><br>' + esc(off.answer).replace(/\n/g, '<br>'), 'Offline answer — live AI is resting');
+        addMsg('assistant', '<strong>' + esc(off.title) + '</strong><br>' + esc(off.answer).replace(/\n/g, '<br>'), 'Offline guide');
       } else {
-        addMsg('assistant', 'The live AI is resting right now and I do not have an offline answer for that. Please try again in a little while, or ask about the level test, paths, trainer, mock tests, exams or certificates.', 'Offline answer — live AI is resting');
+        addMsg('assistant', 'The live AI is resting right now and I do not have an offline answer for that. Please try again in a little while, or ask about the level test, paths, trainer, mock tests, exams or certificates.', 'Offline guide');
       }
     });
   }

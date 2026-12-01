@@ -183,7 +183,7 @@
       '<p>Verified output: <code>' + esc(q.options[q.answer]) + '</code></p>' +
       '<p>' + esc(q.explain) + '</p>';
     nextBtn.disabled = false;
-    nextBtn.focus();
+    nextBtn.focus({ preventScroll: true });
     if (ACM.toast) ACM.toast(correct ? "Correct — streak " + streak : "Wrong answer — see the explanation");
   }
 

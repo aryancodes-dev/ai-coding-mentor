@@ -5,9 +5,9 @@
    records the level pass, which also counts towards the exam practice
    set. Auto-submit at 0:00, score screen with per-question review,
    results saved via ACM.progress.recordMock.
-   Interviews: 20 expandable Q&A cards. AI Interviewer is Pro-locked:
-   the card only shows a toast, there is no fake interviewer and no
-   payment flow. */
+   Interviews: 20 expandable Q&A cards. (v2.4.0: the AI Interviewer
+   button was removed — it only showed a toast and the feature did
+   not exist. Nothing is Pro-locked now; Pro only removes ads.) */
 (function () {
   "use strict";
 
@@ -134,6 +134,9 @@
     });
 
     testEl.appendChild(form);
+    /* The test renders below the picker cards, so bring it into view at
+       once — otherwise it sits hidden below the fold on Start. */
+    testEl.scrollIntoView();
 
     timerId = setInterval(function () {
       secondsLeft -= 1;
@@ -210,7 +213,7 @@
       var givenText = given === null ? "No answer given" : question.options[given];
       card.innerHTML =
         "<p><strong>Question " + (qi + 1) + ": " + ACM.esc(question.q) + "</strong></p>" +
-        "<p>Your answer: " + ACM.esc(givenText) + " — " + (correct ? "Correct" : "Wrong") + "</p>" +
+        "<p style=\"color: var(--" + (correct ? "success" : "danger") + ");\"><strong>" + (correct ? "Correct" : "Wrong") + "</strong> — Your answer: " + ACM.esc(givenText) + "</p>" +
         "<p>Correct answer: " + ACM.esc(question.options[question.answer]) + "</p>" +
         "<p>" + ACM.esc(question.explain) + "</p>";
       resultEl.appendChild(card);
@@ -246,7 +249,7 @@
       var details = document.createElement("details");
       details.className = "card";
       var summary = document.createElement("summary");
-      summary.innerHTML = ACM.esc(item.q) + " <span class=\"badge\">" + ACM.esc(item.tag) + "</span>";
+      summary.innerHTML = ACM.esc(item.q) + " <span class=\"badge\" style=\"margin-left: 0.5rem;\">" + ACM.esc(item.tag) + "</span>";
       details.appendChild(summary);
       var answer = document.createElement("p");
       answer.innerHTML = "<strong>Model answer:</strong> " + ACM.esc(item.answer);
@@ -262,10 +265,6 @@
 
     filterEl.addEventListener("change", function () {
       renderInterviews(filterEl.value);
-    });
-
-    document.getElementById("ai-interviewer-btn").addEventListener("click", function () {
-      ACM.toast("AI Interviewer is a Pro feature — see Pricing.");
     });
   });
 })();

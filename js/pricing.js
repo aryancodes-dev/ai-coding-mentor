@@ -1,5 +1,7 @@
-/* AI Coding Mentor — Pricing / Pro checkout (v2.0.0).
-   Pro is Rs. 149/month. The Pay button calls POST /api/pro/order,
+/* AI Coding Mentor — Pricing / Pro checkout (v2.4.0).
+   Pro is Rs. 89/month and removes ads. Everything else — lessons,
+   trainer, mock tests, exams, certificates — is free for everyone.
+   The Pay button calls POST /api/pro/order,
    which returns { orderId, amount, keyId } for a real Razorpay order.
    Razorpay Checkout (checkout.js, loaded from the CDN in pricing.html)
    opens with that keyId — no card details are ever typed into this site.
@@ -15,8 +17,16 @@
   var statusEl = document.getElementById('pay-status');
   if (!payBtn) return;
 
-  function setStatus(msg) {
-    if (statusEl) statusEl.textContent = msg || '';
+  function setStatus(msg, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = msg || '';
+    if (isError) {
+      statusEl.setAttribute('role', 'alert');
+      statusEl.style.cssText = 'display:block; border:2px solid var(--danger); background:var(--surface); color:var(--danger); font-weight:700; padding:12px 14px; border-radius:10px; margin-top:12px;';
+    } else {
+      statusEl.removeAttribute('role');
+      statusEl.style.cssText = '';
+    }
   }
 
   function refreshState() {
@@ -29,7 +39,7 @@
       return;
     }
     if (user.guest) {
-      payBtn.textContent = 'Log in to get Pro — ₹149/month';
+      payBtn.textContent = 'Log in to get Pro — ₹89/month';
       setStatus('Pro needs a logged-in account so the payment and your Pro status can be linked to you.');
     }
   }
@@ -44,21 +54,22 @@
     if (pro.active) return;
     payBtn.disabled = true;
     setStatus('Creating your secure payment order…');
-    ACM.api.post('/api/pro/order', { plan: 'pro-monthly' }).then(function (res) {
+    ACM.api.post('/api/pro/order', { plan: 'pro' }).then(function (res) {
       if (!res || res.offline) {
         payBtn.disabled = false;
-        setStatus('Pro payments cannot be started right now — the backend is resting. No money was taken. Please try again in a little while.');
+        setStatus('Pro payments cannot be started right now — the backend is resting. No money was taken. Please try again in a little while.', true);
         return;
       }
       if (res.ok === false && res.error === 'payments_not_configured') {
         payBtn.disabled = true;
         payBtn.textContent = 'Pro payments start soon';
-        setStatus('Pro payments are not set up yet. The Pro plan (₹149/month) will open for payment soon — nothing has been charged and no payment was taken.');
+        setStatus('Pro payments are not set up yet. The Pro plan (₹89/month) will open for payment soon — nothing has been charged and no payment was taken.');
         return;
       }
       if (res.ok === false || !res.orderId || !res.keyId) {
         payBtn.disabled = false;
-        setStatus('The payment order could not be created' + (res && res.error ? ': ' + res.error : '') + '. No money was taken. Please try again.');
+        var orderErr = res && res.error ? String(res.error).replace(/\.+$/, '') : '';
+        setStatus('The payment order could not be created' + (orderErr ? ': ' + orderErr : '') + '. No money was taken. Please try again.', true);
         return;
       }
       if (typeof Razorpay === 'undefined') {
@@ -71,7 +82,7 @@
         amount: res.amount,
         currency: 'INR',
         name: 'AI Coding Mentor',
-        description: 'Pro — ₹149/month',
+        description: 'Pro — ₹89/month',
         order_id: res.orderId,
         prefill: { name: user.name || '', email: user.email || '' },
         theme: { color: '#4f46e5' },
@@ -120,7 +131,7 @@
       rzp.open();
     }).catch(function () {
       payBtn.disabled = false;
-      setStatus('Pro payments cannot be started right now. No money was taken. Please try again in a little while.');
+      setStatus('Pro payments cannot be started right now. No money was taken. Please try again in a little while.', true);
     });
   });
 

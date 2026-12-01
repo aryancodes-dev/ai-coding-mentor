@@ -44,6 +44,25 @@
       advice: "You are ready for harder material. Data Structures and Algorithms prepares you for interviews, and Web Development turns your skills into portfolio projects." };
   }
 
+  /* Split a level-test question into its prompt and its code block.
+     Data format is "Prompt?\n\n<code…>" (questions without code, such as
+     the logic ones, have no blank line and no code block). */
+  function splitQuestion(text) {
+    var raw = String(text == null ? "" : text);
+    var idx = raw.indexOf("\n\n");
+    if (idx === -1) return { prompt: raw, code: "" };
+    return { prompt: raw.slice(0, idx), code: raw.slice(idx + 2) };
+  }
+  /* Every question renders the same way: prompt as a heading, code (when
+     the question has any) in a monospace <pre><code> block — never code
+     inline in a heading and never as a bold plain paragraph. */
+  function questionHtml(q, headingTag) {
+    var parts = splitQuestion(q.q);
+    var html = "<" + headingTag + ">" + esc(parts.prompt).replace(/\n/g, "<br>") + "</" + headingTag + ">";
+    if (parts.code) html += '<pre class="code-block"><code>' + esc(parts.code) + "</code></pre>";
+    return html;
+  }
+
   function renderIntro() {
     var p = getProgress();
     var prev = p.level ? "<p>Your saved level is <strong>" + esc(p.level) + "</strong>. You can retake the test any time to update it.</p>" : "";
@@ -61,11 +80,17 @@
 
   function renderQuestion() {
     var q = ACM_DATA_LEVEL[current];
-    var pct = Math.round((current / TOTAL) * 100);
+    /* Progress = questions answered, not questions viewed. answers[current]
+       is already set before this re-render on an option tap, so the bar
+       moves immediately on every tap instead of lagging one question
+       behind (the old current / TOTAL showed 0% on the first question
+       even after answering it). */
+    var answeredCount = answers.filter(function (a) { return a !== -1; }).length;
+    var pct = Math.round((answeredCount / TOTAL) * 100);
     var html = '<p>Question ' + (current + 1) + " of " + TOTAL + "</p>" +
       '<div class="progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Test progress ' + pct + ' percent"><div style="width:' + pct + '%"></div></div>' +
       '<p><span class="badge">' + esc(q.topic) + "</span></p>" +
-      '<h2>' + esc(q.q).replace(/\n/g, "<br>") + "</h2>" +
+      questionHtml(q, "h2") +
       '<div role="group" aria-label="Answer options">';
     q.options.forEach(function (opt, idx) {
       var sel = answers[current] === idx ? " btn-primary" : " btn-ghost";
@@ -92,7 +117,8 @@
       if (current === TOTAL - 1) renderResult();
       else { current++; renderQuestion(); }
     });
-    window.scrollTo(0, 0);
+    /* No scroll here: answering or moving between questions must not
+       jump the page (scrolling happens only in renderResult / retake). */
   }
 
   function renderResult() {
@@ -116,7 +142,7 @@
       var correct = answers[i] === q.answer;
       html += '<article class="card"><p><span class="badge">' + esc(q.topic) + "</span> " +
         (correct ? "<strong>Correct</strong>" : "<strong>Not correct</strong>") + "</p>" +
-        "<h3>" + esc(q.q).replace(/\n/g, "<br>") + "</h3>" +
+        questionHtml(q, "h3") +
         "<p>Your answer: " + esc(answers[i] === -1 ? "No answer" : q.options[answers[i]]) + "<br>Correct answer: " + esc(q.options[q.answer]) + "</p>" +
         "<p>" + esc(q.explain) + "</p></article>";
     });

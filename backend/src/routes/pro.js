@@ -14,7 +14,9 @@
 //                                     events are ignored honestly (200).
 //   GET  /api/pro/transactions (auth) -> the user's transactions, newest first.
 //
-// Plan: Pro, Rs 149/month — amount 14900 paise, currency INR.
+// Plan: Pro, Rs 89/month — amount 8900 paise, currency INR.
+// Pro removes ads. Everything else (lessons, trainer, mock tests,
+// exams, certificates) is free for everyone — no paywall.
 // No user-key handling anywhere: the Razorpay keys come only from the
 // server's environment variables.
 'use strict';
@@ -24,7 +26,7 @@ const crypto = require('crypto');
 const { requireAuth } = require('../middleware/auth');
 const { cleanStr } = require('../validate');
 
-const PRO_AMOUNT_PAISE = 14900;
+const PRO_AMOUNT_PAISE = 8900;
 const PRO_CURRENCY = 'INR';
 const PRO_DAYS = 30;
 

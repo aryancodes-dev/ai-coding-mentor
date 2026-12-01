@@ -38,8 +38,8 @@
   var NOTES = {
     JavaScript: "JavaScript runs in your browser.",
     Python: "Python runs in your browser via Skulpt (needs internet to load).",
-    C: "C does not run in the browser — editor and samples only.",
-    Java: "Java does not run in the browser — editor and samples only."
+    C: "C — view only, does not run here. Editor and samples only.",
+    Java: "Java — view only, does not run here. Editor and samples only."
   };
 
   var editor = document.getElementById("code-editor");
@@ -83,6 +83,13 @@
     return out;
   }
 
+  function autoSizeEditor() {
+    /* Grow/shrink the editor to fit the code instead of a fixed ~350px
+       box that is mostly empty for short samples. */
+    editor.style.height = "auto";
+    editor.style.height = Math.max(120, editor.scrollHeight + 4) + "px";
+  }
+
   function refreshPreview() {
     if (lang === "C" || lang === "Java") {
       highlightPreview.hidden = false;
@@ -95,6 +102,7 @@
 
   function loadSample() {
     editor.value = SAMPLES[lang][currentSample];
+    autoSizeEditor();
     refreshPreview();
   }
 
@@ -182,11 +190,12 @@
     currentSample = sampleSelect.value;
     loadSample();
   });
-  editor.addEventListener("input", refreshPreview);
+  editor.addEventListener("input", function () { autoSizeEditor(); refreshPreview(); });
   runBtn.addEventListener("click", run);
   clearBtn.addEventListener("click", function () {
     editor.value = "";
     outputPane.textContent = "Press Run to see the output here.";
+    autoSizeEditor();
     refreshPreview();
     editor.focus();
   });

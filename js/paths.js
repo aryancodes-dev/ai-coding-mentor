@@ -67,7 +67,9 @@
 
   function renderList() {
     state.view = "list";
-    var html = '<p>Pick a path and work through its lessons in order. Each lesson teaches one idea, shows a real working example, and ends with a quick check question. Your progress is saved on this device.</p><div class="grid">';
+    /* No intro paragraph here: paths.html already prints it above
+       #paths-root — rendering it again duplicated it word for word. */
+    var html = '<div class="grid">';
     ACM_DATA_PATHS.forEach(function (path) {
       var done = doneLessons(path.id).length;
       var total = path.lessons.length;
@@ -79,7 +81,7 @@
         levelLine = "<p>Practice level: <strong>" + esc(ACM.levelLabels[unlocked] || unlocked) + "</strong> unlocked (" + passedCount + " of 5 levels passed)</p>";
       }
       html += '<article class="card"><h2>' + esc(path.title) + '</h2>' +
-        '<p><span class="badge">' + esc(path.lang) + '</span> <span class="badge">' + esc(path.icon) + '</span></p>' +
+        '<p><span class="badge">' + esc(path.lang) + '</span></p>' +
         '<p>' + esc(path.desc) + '</p>' +
         '<p>' + total + ' lessons</p>' + progressBar(done, total) + levelLine +
         '<p style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-ghost" href="trainer.html">Trainer</a>' +
@@ -109,8 +111,10 @@
     html += '<ol>';
     path.lessons.forEach(function (lesson, i) {
       var d = isDone(path.id, lesson.id);
+      /* <ol> already numbers the items — no "(i + 1)." prefix here,
+         or every lesson shows two numbers ("1. 1. Variables"). */
       html += '<li><button type="button" class="btn btn-ghost" data-open-lesson="' + esc(lesson.id) + '">' +
-        (d ? "Done — " : "") + (i + 1) + ". " + esc(lesson.title) + "</button></li>";
+        (d ? "Done — " : "") + esc(lesson.title) + "</button></li>";
     });
     html += "</ol>";
     root.innerHTML = html;
@@ -136,6 +140,12 @@
     html += '</div><div id="check-feedback" aria-live="polite"></div>';
     html += '<p><button type="button" class="btn btn-primary" id="mark-done"' + (d ? " disabled" : "") + ">" +
       (d ? "Lesson done" : "Mark as done") + "</button></p>";
+    /* v2.4.0 ads: free users see an ad after every 3rd lesson
+       (lessons 3 and 6). js/ads.js fills or removes the slot;
+       Pro users never see it. */
+    if ((i + 1) % 3 === 0) {
+      html += '<div class="ad-slot" data-ad-slot="lesson"></div>';
+    }
     if (next) {
       html += '<p><button type="button" class="btn btn-ghost" data-open-lesson="' + esc(next.id) + '">Next lesson: ' + esc(next.title) + " &rarr;</button></p>";
     } else {
@@ -193,8 +203,13 @@
       var idx = parseInt(t.getAttribute("data-option"), 10);
       var fb = document.getElementById("check-feedback");
       var correct = idx === f.lesson.check.answer;
+      /* Highlight the option just picked: green if correct, red if wrong.
+         The inline message below is the ONLY feedback — no toast as well,
+         so the learner never sees the same result twice. */
+      var opts = document.querySelectorAll(".check-option");
+      for (var oi = 0; oi < opts.length; oi++) opts[oi].classList.remove("correct", "wrong");
+      t.classList.add(correct ? "correct" : "wrong");
       fb.innerHTML = "<p><strong>" + (correct ? "Correct." : "Not quite — try again.") + "</strong> " + esc(f.lesson.check.explain) + "</p>";
-      if (correct) toast("Correct — well done.");
     }
   });
 

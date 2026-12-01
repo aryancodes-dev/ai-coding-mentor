@@ -139,7 +139,7 @@ async function run() {
     r = await request(port, 'POST', '/api/exam/start', { path: 'python', tier: 'Basic' }, token);
     assert.strictEqual(r.status, 201, 'exam start status ' + r.raw);
     assert.ok(r.body.attemptId, 'start returns attemptId');
-    assert.strictEqual(r.body.questions.length, 10, '10 questions for python Basic');
+    assert.strictEqual(r.body.questions.length, 20, '20 questions for python Basic');
     for (const q of r.body.questions) {
       assert.ok(q.id && q.q && Array.isArray(q.options) && q.options.length === 4, 'question shape');
       assert.ok(!('answer' in q), 'answer index is NEVER sent to the client');
@@ -184,8 +184,8 @@ async function run() {
     r = await request(port, 'GET', '/api/exam/result/' + attemptId, undefined, token);
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.status, 'passed');
-    assert.strictEqual(r.body.score, 10);
-    assert.strictEqual(r.body.total, 10);
+    assert.strictEqual(r.body.score, 20);
+    assert.strictEqual(r.body.total, 20);
     assert.ok(r.body.certificateId && /^AICM-\d{4}-\d{4}$/.test(r.body.certificateId), 'certificate id format AICM-YYYY-NNNN');
     const certId = r.body.certificateId;
     r = await request(port, 'GET', '/api/exam/result/' + attemptId, undefined, token2);

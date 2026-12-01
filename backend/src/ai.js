@@ -11,7 +11,7 @@
 // - The chat now remembers context: POST /api/ai accepts an optional
 //   `history` array (last few { role, content } exchanges) and sends it
 //   to the live provider, so follow-up questions work ("and in C?").
-// - The offline fallback now answers from the real 28-topic mentor
+// - The offline fallback now answers from the real 29-topic mentor
 //   knowledge base (src/data/mentor-kb.js, same content as the site's
 //   data/mentor-kb.js) instead of only generic guidance — so even when
 //   the live AI is down, learners get a real explanation for covered
@@ -22,7 +22,7 @@
 const DAILY_LIVE_LIMIT = 20;
 
 // --- Mentor knowledge base (offline answers) -------------------------------
-// Same 28 entries as the site's data/mentor-kb.js. Two copies exist on
+// Same 29 entries as the site's data/mentor-kb.js. Two copies exist on
 // purpose: the site's own file (loaded first) and this backend copy
 // (fallback) — whichever loads wins; if both are missing, the fallback
 // below degrades to generic guidance, never a crash.
@@ -79,34 +79,104 @@ const LESSON_HINTS = [
   { re: /^\s*c\b|[^a-z]c\b/i, path: 'C', lesson: 'the C path' },
 ];
 
-// Score one KB entry against the question: exact keyword phrases weigh
-// most, single shared words weigh less.
-function scoreEntry(entry, qLower, qWords) {
-  let score = 0;
+// --- Offline scoring: whole words only, stopwords never score. ----------
+// Root cause of the 1 Dec 2026 wrong-topic bug: the old scorer matched
+// substrings, so the word "how" in "How do I start learning Python?"
+// matched the keyword phrase "how fast" and the answer came back as
+// Time complexity (the live site showed a for-loop answer the same way:
+// the bare keyword "for" matched inside other words). Now:
+// - keywords only match as whole words, in order, with word boundaries
+//   ("for" never matches inside "before" or "format");
+// - question words like how/what/do/is/a ("stopwords") never score, so a
+//   polite question frame cannot outvote the real topic words;
+// - a lone content word still scores, but a weak best match (below
+//   MIN_MATCH_SCORE) falls back to the getting-started guide, never to a
+//   wrong topic.
+const STOPWORDS = new Set([
+  'how', 'what', 'why', 'when', 'where', 'who', 'whom', 'whose', 'which',
+  'do', 'does', 'did', 'is', 'are', 'am', 'was', 'were', 'be', 'been', 'being',
+  'can', 'could', 'should', 'would', 'will', 'shall', 'may', 'might', 'must',
+  'i', 'me', 'my', 'mine', 'we', 'us', 'our', 'you', 'your', 'yours',
+  'he', 'she', 'it', 'its', 'they', 'them', 'their', 'theirs', 'this', 'that',
+  'the', 'a', 'an', 'to', 'in', 'on', 'of', 'for', 'and', 'or', 'with', 'by',
+  'about', 'as', 'at', 'from', 'into', 'please', 'explain', 'tell', 'show',
+  'give', 'know', 'means', 'mean', 'define', 'describe', 'help',
+]);
+
+// Small plural stem so "loops" matches the keyword/title word "loop"
+// and "variables" matches "variable" ("classes" keeps its ending so it
+// does not collapse into "class" by accident — "class" is its own word).
+function stem(w) {
+  if (w.length > 3 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('ses')) return w.slice(0, -1);
+  return w;
+}
+
+function tokenize(text) {
+  return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// Score one KB entry against the question: an exact multi-word phrase
+// weighs most (+10), a shared content word weighs +4, and a shared word
+// with the entry title adds +2 so the most specific entry wins a tie.
+function scoreEntry(entry, qStems, qPadded) {
+  const phrases = new Set();
+  const words = new Set();
   for (const kw of entry.keywords || []) {
-    const k = String(kw).toLowerCase();
-    if (!k) continue;
-    if (qLower.indexOf(k) !== -1) score += 10;
-    const kWords = k.split(/[^a-z]+/).filter((w) => w.length > 2);
-    for (const w of kWords) {
-      if (qWords.indexOf(w) !== -1) score += 2;
+    const kTokens = tokenize(kw);
+    if (kTokens.length === 0) continue;
+    phrases.add(kTokens.join(' '));
+    for (const w of kTokens) {
+      if (!STOPWORDS.has(w)) words.add(stem(w));
     }
+  }
+  let score = 0;
+  for (const phrase of phrases) {
+    if (phrase.indexOf(' ') !== -1 && qPadded.indexOf(' ' + phrase + ' ') !== -1) score += 10;
+  }
+  for (const w of words) {
+    if (qStems.has(w)) score += 4;
+  }
+  for (const w of tokenize(entry.title || '')) {
+    if (!STOPWORDS.has(w) && qStems.has(stem(w))) score += 2;
   }
   return score;
 }
 
+// A match below this is too weak to trust: answer with the
+// getting-started guide instead of the least-wrong topic.
+const MIN_MATCH_SCORE = 4;
+
+function gettingStartedEntry() {
+  return MENTOR_KB.find((e) => e.title === 'How to start learning') || null;
+}
+
 function offlineAnswer(question) {
   const q = String(question || '');
-  const qLower = q.toLowerCase();
-  const qWords = qLower.split(/[^a-z]+/).filter((w) => w.length > 0);
-  const ranked = MENTOR_KB.map((entry) => ({ entry, score: scoreEntry(entry, qLower, qWords) }))
+  const qTokens = tokenize(q);
+  const qStems = new Set(qTokens.map(stem));
+  const qPadded = ' ' + qTokens.join(' ') + ' ';
+  const ranked = MENTOR_KB.map((entry) => ({ entry, score: scoreEntry(entry, qStems, qPadded) }))
     .sort((a, b) => b.score - a.score);
   const intro = 'I am answering from the built-in offline guide right now, because the live AI mentor is not available at the moment.';
-  if (ranked.length > 0 && ranked[0].score > 0) {
+  if (ranked.length > 0 && ranked[0].score >= MIN_MATCH_SCORE) {
     const best = ranked[0].entry;
     const text = best.en || best.hi || '';
     return intro + '\n\n' + best.title + '\n\n' + text +
       '\n\nAsk again later when the live mentor is back for a deeper explanation — or try the Predict-the-Output trainer on this topic.';
+  }
+  // Weak or no match: never serve a wrong topic. The getting-started
+  // guide is the safe answer for "how do I start" questions and for
+  // anything the KB does not cover yet.
+  const guide = gettingStartedEntry();
+  if (guide) {
+    const lines = [intro, guide.title + '\n\n' + (guide.en || guide.hi || '')];
+    const hint = LESSON_HINTS.find((h) => h.re.test(q));
+    if (hint) {
+      lines.push('For this topic, work through ' + hint.lesson + ' in the app — each lesson explains the concept with a real runnable example, then checks you with a question.');
+    }
+    lines.push('Ask again later when the live mentor is back for a deeper explanation — or try the Predict-the-Output trainer on this topic.');
+    return lines.join('\n\n');
   }
   const hint = LESSON_HINTS.find((h) => h.re.test(q));
   const lines = [intro];

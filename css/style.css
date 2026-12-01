@@ -116,7 +116,13 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 60vh; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .nav { display: flex; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  /* Desktop nav: one row, never wrapped into 2-3 rows. The 15 links do
+     not fit the 1100px header in one row, so the row scrolls horizontally
+     instead of wrapping. The hamburger (below 960px, incl. under 768px)
+     is untouched. */
+  .site-header .header-inner { flex-wrap: nowrap; }
+  .nav { display: flex; width: auto; flex-direction: row; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; }
+  .nav a { flex: 0 0 auto; }
   .nav-toggle { display: none; }
   .header-actions { margin-left: auto; }
 }
@@ -128,8 +134,24 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 60vh; }
   border: 1px solid var(--border);
 }
 .badge-pro { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Keep adjacent badges (e.g. "Python" + "Beginner" on project cards) from
+   running together: a real gap, not just a whitespace text node. */
+.badge + .badge { margin-left: 6px; }
 
-/* Forms */
+/* Lesson-quiz option states (js/paths.js adds .correct / .wrong to the
+   option the learner picked). */
+.check-option.correct { background: var(--success); border-color: var(--success); color: #fff; }
+.check-option.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+/* Community tips: the <ol> markers sat outside the cards (and duplicated
+   the "Tip N:" text inside them). Markers off, cards carry the number. */
+#tips-list { list-style: none; padding: 0; margin: 0; }
+
+/* Dashboard: the "stored on this device only" notice, made prominent. */
+.device-notice { border: 2px solid var(--warning); border-radius: var(--radius); padding: 12px 16px; background: var(--surface); font-weight: 600; }
+
+/* Playground editor: JS auto-sizes it to the code; never a tall empty box. */
+#code-editor { min-height: 120px; }
 .input, .select, .textarea {
   width: 100%; padding: 11px 12px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
@@ -142,16 +164,24 @@ label { display: block; font-weight: 600; margin: 0 0 6px; font-size: 0.95rem; }
 .form-hint { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 .form-error { color: var(--danger); font-size: 0.92rem; margin-top: 8px; }
 
-/* Toast */
-#toast-root { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(92vw, 480px); }
+/* Toast: sits above the footer, never on top of it. The footer is ~130px
+   tall on desktop, so the toast clears it; on phones the footer stacks
+   much taller, so there the toast docks below the sticky header instead. */
+#toast-root { position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(92vw, 480px); }
+@media (max-width: 640px) {
+  #toast-root { top: 72px; bottom: auto; }
+}
 .toast {
   background: var(--surface); color: var(--text); border: 1px solid var(--border);
   border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); width: 100%; text-align: center;
 }
 
-/* Progress */
+/* Progress: the fill is a <div> in paths.js, dashboard.js and
+   level-test.js, and a <span> in trainer.html — the old selector only
+   matched `> span`, so the div fills had no background at all and the
+   bars looked like plain grey tracks. Match both, in the accent colour. */
 .progress-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-.progress-bar > span { display: block; height: 100%; background: var(--accent-2); border-radius: 999px; }
+.progress-bar > div, .progress-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
 
 /* Code */
 .code-block {
@@ -217,7 +247,10 @@ html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, ht
 }
 html[data-reduce-motion="true"] .reveal { opacity: 1; transform: none; }
 
-/* ---------- Floating AI assistant ---------- */
+/* ---------- Floating AI assistant: a small bottom sheet, not a
+   fullscreen centred dialog. Quick prompts (rendered by js/assistant.js)
+   stay visible at the top of the sheet; the chat list scrolls inside it.
+   No assistant.js change needed. ---------- */
 .assistant-fab {
   position: fixed; right: 18px; bottom: 18px; z-index: 200;
   width: 60px; height: 60px; border-radius: 50%;
@@ -231,14 +264,20 @@ html[data-reduce-motion="true"] .reveal { opacity: 1; transform: none; }
 .assistant-overlay {
   position: fixed; inset: 0; z-index: 300;
   background: rgba(0, 0, 0, 0.55);
-  display: flex; align-items: stretch; justify-content: center;
+  display: flex; align-items: flex-end; justify-content: center;
 }
 .assistant-overlay[hidden] { display: none; }
 .assistant-panel {
   background: var(--bg); color: var(--text);
-  width: 100%; max-width: 860px; height: 100%;
+  width: 100%; max-width: 480px; height: min(72vh, 600px);
   display: flex; flex-direction: column;
-  border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 640px) {
+  .assistant-overlay { justify-content: flex-end; }
+  .assistant-panel { margin: 0 18px 18px 0; border-radius: 16px; border-bottom: 1px solid var(--border); }
 }
 .assistant-header {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -368,3 +407,9 @@ body.exam-blurred main, body.exam-blurred #app-header, body.exam-blurred #app-fo
   .cert-detail-sep { display: none; }
   .cert-details { flex-direction: column; align-items: center; }
 }
+
+/* v2.4.0 — Ads: slot after every 3rd lesson + ad-blocker wall. */
+.ad-slot { border: 1px dashed var(--border); border-radius: 10px; padding: 14px; margin: 16px 0; text-align: center; background: var(--surface); }
+.ad-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+#adblock-wall { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+#adblock-wall .adblock-card { max-width: 480px; text-align: center; }

@@ -8,6 +8,26 @@
    it never invents an answer for a question with no matching entry. */
 const ACM_DATA_MENTOR_KB = [
   {
+    keywords: ["how to start learning", "how do i start learning", "how do i start", "how to start", "start learning", "how to learn", "how to learn programming", "how to learn python", "learn to code", "learn programming", "start coding", "start programming", "begin learning", "beginner", "new to programming", "where to start", "where do i start", "first steps"],
+    title: "How to start learning",
+    en: `1. Start with Python — it is the easiest first language, and the Python path in this app teaches it step by step.
+2. First take the Level Test on this site, so you know whether to start at Easy, Intermediate or Hard.
+3. Learn one small idea at a time, in this order: variables, input and output, if-else, loops, then functions.
+4. After each idea, type the example yourself in the Playground and run it — only reading it is not enough.
+5. Practise every day in the Predict-the-Output trainer. Even 15 minutes a day is enough.
+6. When you get stuck, ask the AI Mentor here, or search the exact error message.
+Example:
+print("Hello, world!")`,
+    hi: `1. Python se shuru karo — ye pehli language ke liye sabse aasan hai, aur is app ka Python path isko step by step sikhata hai.
+2. Pehle is site par Level Test do, taaki pata chale Easy, Intermediate ya Hard — kahan se shuru karna hai.
+3. Ek baar mein ek chhota idea seekho, is order mein: variables, input aur output, if-else, loops, phir functions.
+4. Har idea ke baad example ko Playground mein khud type karke run karo — sirf padhna kaafi nahi hai.
+5. Har din Predict-the-Output trainer mein practise karo. Roz 15 minute bhi kaafi hai.
+6. Kahin atak jao to yahin AI Mentor se poochho, ya exact error message search karo.
+Example:
+print("Hello, world!")`
+  },
+  {
     keywords: ["variable", "variables", "declare variable", "what is a variable", "var", "let", "assign value"],
     title: "Variables",
     en: `1. A variable is a named box in memory that stores one value.
@@ -588,3 +608,9 @@ for row in range(1, 4):
         print(row, col)`
   }
 ];
+
+// Node export (guarded so the browser <script> load is unaffected):
+// the backend also requires this file directly, so both copies of the
+// knowledge base stay in sync. Keep the 29 entries identical in
+// backend/src/data/mentor-kb.js, which is the backend's fallback copy.
+if (typeof module !== 'undefined' && module.exports) { module.exports = ACM_DATA_MENTOR_KB; }

@@ -62,6 +62,88 @@
     document.getElementById("local-mocks").textContent = String((progress.mocks || []).length);
   }
 
+  /* Local activity, for the signed-in learner's own row when the shared
+     board is unreachable: real counts only, never invented points.
+     The backend ranks by paths then lessons (see backend/src/routes/
+     data.js), so the table shows those two columns, not points.
+     A path counts as done only when all of its lessons are done. */
+  function getPathsData() {
+    try {
+      return (typeof ACM_DATA_PATHS !== "undefined") ? ACM_DATA_PATHS : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function localActivity() {
+    var progress = ACM.progress.get();
+    var totals = {};
+    getPathsData().forEach(function (p) { totals[p.id] = (p.lessons || []).length; });
+    var lessonsDone = 0, pathsDone = 0, projectsDone = 0;
+    if (progress.paths) {
+      Object.keys(progress.paths).forEach(function (pid) {
+        var entry = progress.paths[pid];
+        var n = (entry && Array.isArray(entry.lessons)) ? entry.lessons.length : 0;
+        lessonsDone += n;
+        var total = totals[pid] || 0;
+        if (total > 0 && n >= total) pathsDone += 1;
+      });
+    }
+    if (progress.projects) {
+      Object.keys(progress.projects).forEach(function (pid) {
+        if (progress.projects[pid] && progress.projects[pid].done) projectsDone += 1;
+      });
+    }
+    var mocksTaken = (progress.mocks || []).length;
+    var user = (ACM.auth && ACM.auth.currentUser) ? ACM.auth.currentUser() : { name: "Guest", guest: true };
+    var name = ACM.store.get("profile_name") || (user && user.name) || "Guest";
+    return {
+      name: name, guest: !!(user && user.guest),
+      lessonsDone: lessonsDone, pathsDone: pathsDone,
+      projectsDone: projectsDone, mocksTaken: mocksTaken,
+      hasActivity: lessonsDone > 0 || projectsDone > 0 || mocksTaken > 0
+    };
+  }
+
+  function renderLeaderboardTable(box, rows, note) {
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>Rank</th><th>Learner</th><th>Paths done</th><th>Lessons done</th></tr>";
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    rows.forEach(function (row, index) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + (index + 1) + "</td>" +
+        "<td>" + ACM.esc(String(row.name || "Learner")) + "</td>" +
+        "<td>" + ACM.esc(String(row.pathsDone !== undefined && row.pathsDone !== null ? row.pathsDone : "—")) + "</td>" +
+        "<td>" + ACM.esc(String(row.lessonsDone !== undefined && row.lessonsDone !== null ? row.lessonsDone : "—")) + "</td>";
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
+    if (note) {
+      var p = document.createElement("p");
+      p.className = "muted small";
+      p.textContent = note;
+      box.appendChild(p);
+    }
+  }
+
+  function showLocalLearner(box, offline) {
+    var me = localActivity();
+    if (!me.guest && me.hasActivity) {
+      /* Signed-in learner with real activity: show them on the board
+         instead of the empty state. */
+      renderLeaderboardTable(box, [{ name: me.name + " (you)", pathsDone: me.pathsDone, lessonsDone: me.lessonsDone }],
+        offline
+          ? "Showing only your progress on this device — the shared leaderboard needs the platform backend. Sign in with the backend connected to appear on it."
+          : "The shared leaderboard is empty, so here is your own progress on this device.");
+      return true;
+    }
+    return false;
+  }
+
   function renderLeaderboard() {
     var box = document.getElementById("leaderboard");
     box.innerHTML = "";
@@ -72,43 +154,34 @@
     ACM.api.get("/api/leaderboard").then(function (res) {
       box.innerHTML = "";
       if (!res || res.offline === true || res.ok === false) {
+        if (showLocalLearner(box, true)) return;
         var empty = document.createElement("p");
         empty.className = "empty-state";
         empty.textContent = "The leaderboard needs the platform backend — it will appear once the backend is reachable.";
         box.appendChild(empty);
         return;
       }
+      /* Backend shape is { leaders: [{ name, pathsDone, lessonsDone }] }
+         (backend/src/routes/data.js). Also accept the learners-array
+         shapes, in case the API ever returns those instead. */
       var learners = null;
-      if (Array.isArray(res)) learners = res;
+      if (Array.isArray(res.leaders)) learners = res.leaders;
+      else if (Array.isArray(res)) learners = res;
       else if (Array.isArray(res.learners)) learners = res.learners;
       else if (res.data && Array.isArray(res.data.learners)) learners = res.data.learners;
       else if (res.data && Array.isArray(res.data)) learners = res.data;
       if (!learners || learners.length === 0) {
+        if (showLocalLearner(box, false)) return;
         var none = document.createElement("p");
         none.className = "empty-state";
         none.textContent = "The leaderboard is empty — no learners have appeared on it yet.";
         box.appendChild(none);
         return;
       }
-      var table = document.createElement("table");
-      var thead = document.createElement("thead");
-      thead.innerHTML = "<tr><th>Rank</th><th>Learner</th><th>Points</th></tr>";
-      table.appendChild(thead);
-      var tbody = document.createElement("tbody");
-      learners.forEach(function (learner, index) {
-        var row = document.createElement("tr");
-        var name = learner.name || learner.username || "Learner";
-        var points = (learner.points !== undefined && learner.points !== null) ? learner.points : "—";
-        row.innerHTML =
-          "<td>" + (index + 1) + "</td>" +
-          "<td>" + ACM.esc(String(name)) + "</td>" +
-          "<td>" + ACM.esc(String(points)) + "</td>";
-        tbody.appendChild(row);
-      });
-      table.appendChild(tbody);
-      box.appendChild(table);
+      renderLeaderboardTable(box, learners, null);
     }).catch(function () {
       box.innerHTML = "";
+      if (showLocalLearner(box, true)) return;
       var empty = document.createElement("p");
       empty.className = "empty-state";
       empty.textContent = "The leaderboard needs the platform backend — it will appear once the backend is reachable.";

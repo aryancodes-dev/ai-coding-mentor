@@ -1,0 +1,196 @@
+/* AI Coding Mentor — Ads (v2.4.0).
+   Free users see an ad after every 3rd lesson; Pro users see none.
+   HOW TO CONNECT REAL ADS (Aryan): set provider to 'adsense' below
+   and fill in client + slot + probeUrl once you have an AdSense
+   account. Until then each slot shows an honest "Advertisement"
+   placeholder — never a fake ad for a fake product.
+   AD BLOCKERS: a free user with an ad blocker (browser extension or
+   DNS-based blocking) sees a full-screen wall and cannot use the
+   site until the blocker is off for this site. Pro users are never
+   checked and never see the wall. The wall does NOT run on exam,
+   certificate, verify or auth pages — the exam must never be
+   interrupted, certificates must always be verifiable, and a Pro
+   user with a blocker must still be able to log in. Honest limit:
+   client-side detection stops casual blocking; a determined user
+   can bypass any client-side check. */
+(function () {
+  'use strict';
+
+  /* ---- CONFIG: paste your ad network details here ---- */
+  var ADS_CONFIG = {
+    provider: null,   // null (placeholder) | 'adsense'
+    client: '',       // AdSense publisher ID, e.g. 'ca-pub-XXXXXXXXXXXXXXXX'
+    slot: '',         // AdSense ad slot ID, e.g. '1234567890'
+    /* probeUrl: only used when provider is set. A URL that loads only
+       when ads are NOT blocked. AdSense example:
+       'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' */
+    probeUrl: ''
+  };
+
+  /* Pages where the blocker wall never runs (see header). */
+  var WALL_EXCLUDED = ['exam.html', 'certificate.html', 'verify.html', 'auth.html'];
+
+  function currentPage() {
+    try {
+      var p = window.location.pathname || '';
+      return p.split('/').pop() || 'index.html';
+    } catch (e) { return 'index.html'; }
+  }
+
+  function getProgress() {
+    try {
+      if (window.ACM && ACM.progress) return ACM.progress.get() || {};
+    } catch (e) { /* fall through */ }
+    try { return JSON.parse(localStorage.getItem('acm_progress') || '{}'); } catch (e) { return {}; }
+  }
+
+  function isPro() {
+    var p = getProgress();
+    var pro = (p && p.pro) || {};
+    return !!(pro.active && pro.until);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* Fill one ad slot. Pro users: the slot is removed entirely. */
+  function fillSlot(el) {
+    if (!el || el.getAttribute('data-ad-filled')) return;
+    if (isPro()) { el.remove(); return; }
+    el.setAttribute('data-ad-filled', '1');
+    if (ADS_CONFIG.provider === 'adsense' && ADS_CONFIG.client && ADS_CONFIG.slot) {
+      el.innerHTML = '<span class="ad-label">Advertisement</span>' +
+        '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(ADS_CONFIG.client) +
+        '" data-ad-slot="' + esc(ADS_CONFIG.slot) +
+        '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ad failed to load; label stays */ }
+    } else {
+      el.innerHTML = '<span class="ad-label">Advertisement</span>' +
+        '<p class="muted small">Ad space — connect an ad account in js/ads.js to show real ads here.</p>';
+    }
+  }
+
+  function fillAllSlots() {
+    var slots = document.querySelectorAll('[data-ad-slot]');
+    for (var i = 0; i < slots.length; i++) fillSlot(slots[i]);
+  }
+
+  /* Ad-blocker detection: a bait element (catches extension blockers)
+     plus a network probe (catches DNS blocking, only when configured).
+     Always resolves; never hangs the page. */
+  function detectBlocker(done) {
+    var bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner pub_300x250 text-ad textAd ad-container';
+    bait.setAttribute('aria-hidden', 'true');
+    bait.style.cssText = 'position:absolute!important;left:-9999px!important;top:-9999px!important;width:300px!important;height:250px!important;';
+    document.body.appendChild(bait);
+    var finished = false;
+    var baitBlocked = false;
+    var probeBlocked = false;
+    var probePending = !!ADS_CONFIG.probeUrl;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      try { bait.remove(); } catch (e) { /* already gone */ }
+      done(baitBlocked || probeBlocked);
+    }
+
+    /* Bait check after the page has had a moment to hide it. */
+    setTimeout(function () {
+      try {
+        var cs = window.getComputedStyle ? window.getComputedStyle(bait) : null;
+        baitBlocked = !document.body.contains(bait) ||
+          bait.offsetHeight === 0 ||
+          bait.offsetParent === null ||
+          (cs && cs.display === 'none');
+      } catch (e) { baitBlocked = false; }
+      if (!probePending) finish();
+    }, 500);
+
+    /* Network probe: only when a provider URL is configured. */
+    if (probePending) {
+      var timedOut = false;
+      var timer = setTimeout(function () { timedOut = true; probeBlocked = true; finish(); }, 3000);
+      try {
+        fetch(ADS_CONFIG.probeUrl, { mode: 'no-cors', cache: 'no-store' }).then(function () {
+          if (!timedOut) { clearTimeout(timer); probeBlocked = false; }
+        }).catch(function () {
+          if (!timedOut) { clearTimeout(timer); probeBlocked = true; }
+        }).then(function () {
+          /* Wait for the bait check too; finish() is idempotent. */
+          setTimeout(finish, 600);
+        });
+      } catch (e) {
+        clearTimeout(timer);
+        probeBlocked = true;
+        setTimeout(finish, 600);
+      }
+    }
+
+    /* Hard fallback: never leave the check hanging. */
+    setTimeout(finish, 4000);
+  }
+
+  /* ---- Blocker wall ---- */
+  var wallEl = null;
+  var wallTimer = null;
+
+  function hideWall() {
+    if (wallTimer) { clearInterval(wallTimer); wallTimer = null; }
+    if (wallEl) { wallEl.remove(); wallEl = null; }
+  }
+
+  function showWall() {
+    if (wallEl || isPro()) return;
+    wallEl = document.createElement('div');
+    wallEl.id = 'adblock-wall';
+    wallEl.setAttribute('role', 'alertdialog');
+    wallEl.setAttribute('aria-label', 'Ad blocker detected');
+    wallEl.innerHTML = '<div class="adblock-card card"><h2>Ad blocker detected</h2>' +
+      '<p>AI Coding Mentor is free because of ads. Please turn off your ad blocker (or ad-blocking DNS) for this site to continue learning.</p>' +
+      '<p><button type="button" class="btn btn-primary" id="adblock-recheck">I turned it off — check again</button></p>' +
+      '<p class="muted small">Or go <a href="pricing.html">Pro — ₹89/month</a>: no ads, no blocker check.</p></div>';
+    document.body.appendChild(wallEl);
+    document.getElementById('adblock-recheck').addEventListener('click', function () {
+      hideWall();
+      setTimeout(runCheck, 300);
+    });
+    /* If the user becomes Pro (pays, or logs in as Pro), the wall goes away. */
+    wallTimer = setInterval(function () {
+      if (isPro()) hideWall();
+    }, 5000);
+  }
+
+  function runCheck() {
+    if (isPro()) { fillAllSlots(); return; }
+    detectBlocker(function (blocked) {
+      if (blocked && !isPro()) showWall();
+      else fillAllSlots();
+    });
+  }
+
+  function init() {
+    fillAllSlots();
+    /* Lesson slots are rendered dynamically (paths.js), so watch for
+       new slots and fill them as they appear. */
+    try {
+      var obs = new MutationObserver(function () { fillAllSlots(); });
+      if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    } catch (e) { /* observer unavailable; slots are filled on load */ }
+    if (WALL_EXCLUDED.indexOf(currentPage()) !== -1) return;
+    setTimeout(runCheck, 600);
+  }
+
+  if (typeof window.ACM === 'undefined') window.ACM = {};
+  window.ACM.ads = { isPro: isPro, fillSlots: fillAllSlots, check: runCheck };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

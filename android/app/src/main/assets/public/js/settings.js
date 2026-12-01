@@ -50,9 +50,26 @@
 
     /* ---------- Theme ---------- */
     var themeSelect = $('theme-select');
-    if (themeSelect) {
+    function syncThemeSelect() {
+      if (!themeSelect) return;
       themeSelect.value = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     }
+    syncThemeSelect();
+    /* The header Theme toggle (js/app.js) dispatches 'acm:theme' with
+       detail { theme: 'dark' | 'light' } — keep this dropdown in sync
+       when the theme changes anywhere else on the site. */
+    document.addEventListener('acm:theme', function (e) {
+      if (!themeSelect) return;
+      var t = e && e.detail && e.detail.theme;
+      if (t === 'light' || t === 'dark') themeSelect.value = t;
+      else syncThemeSelect();
+    });
+    /* Re-sync whenever the settings page becomes visible again
+       (tab switch, back navigation, bfcache restore). */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) syncThemeSelect();
+    });
+    window.addEventListener('pageshow', syncThemeSelect);
     var tApply = $('theme-apply');
     if (tApply) tApply.addEventListener('click', function () {
       var want = themeSelect ? themeSelect.value : 'dark';
@@ -88,11 +105,21 @@
     var proStatus = $('pro-status');
     var txList = $('transactions-list');
     var txEmpty = $('transactions-empty');
+    var txIntro = $('transactions-intro');
+    /* "Log in to see them" is shown only when logged out. When logged
+       in, the empty state is just "No transactions yet". */
+    if (user && !user.guest) {
+      setText(txEmpty, 'No transactions yet');
+      setText(txIntro, 'Your Pro payments, from the platform backend.');
+    } else {
+      setText(txEmpty, 'No transactions yet — or log in to see your Pro payments.');
+      setText(txIntro, 'Your Pro payments, from the platform backend. Log in to see them.');
+    }
     var pro = ACM.progress.get().pro || {};
     if (pro.active && pro.until) {
-      setText(proStatus, 'Pro is active until ' + pro.until + '. Unlimited live AI, all exams, verified certificates and priority answers.');
+      setText(proStatus, 'Pro is active until ' + pro.until + '. No ads — Pro removes all ads.');
     } else {
-      setText(proStatus, 'Pro — ₹149/month. Unlimited live AI, all exams, verified certificates and priority answers.');
+      setText(proStatus, 'Pro — ₹89/month. No ads — Pro removes all ads. Everything else is free.');
     }
     function renderTransactions(items) {
       if (!txList) return;

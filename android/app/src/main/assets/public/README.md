@@ -7,7 +7,7 @@
 ![Version](https://img.shields.io/badge/version-2.0.0-indigo)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PWA](https://img.shields.io/badge/PWA-installable-blue)
-![Pro](https://img.shields.io/badge/Pro-%E2%82%B9149%2Fmonth-orange)
+![Pro](https://img.shields.io/badge/Pro-%E2%82%B989%2Fmonth-orange)
 ![Platform](https://img.shields.io/badge/platform-web%20%7C%20PWA%20%7C%20Android-lightgrey)
 ![Backend](https://img.shields.io/badge/backend-Node.js%20%7C%20Express%20%7C%20SQLite-339933)
 
@@ -41,7 +41,7 @@ Everything works **on your device** — guest mode needs no account at all. Log 
 | 4 | **Strict certificate exams** | New **Exam** page: login required, fullscreen required, **3-strike** tab-switch / blur / resize rule, copy / paste / right-click / PrintScreen blocked, email watermark, **desktop-only**, **2-hour backend review**, no instant result. Pass marks: **Basic 90%, Hard 95%**. |
 | 5 | **Two certificate tiers** | **Basic + Hard** certificates per path, issued only after lessons + practice + a passed, reviewed exam. Public **Verify** page for every certificate. |
 | 6 | **Server-side AI mentor** | Users **never provide API keys** (the Coursera model). The platform's own Groq / Gemini key sits on the backend, hidden. **20 live questions per user per day**, then an honest offline fallback. No key boxes anywhere in the app. |
-| 7 | **Pro payments that really work** | **Pro ₹149/month** via **Razorpay Checkout** (UPI / cards / netbanking / wallets), with order, verify and webhook on the backend. Payments go live only when Aryan's Razorpay keys are set in Render. |
+| 7 | **Pro payments that really work** | **Pro ₹89/month** via **Razorpay Checkout** (UPI / cards / netbanking / wallets), with order, verify and webhook on the backend. Payments go live only when Aryan's Razorpay keys are set in Render. |
 | 8 | **40 mock tests** | v1 had 5 tests × 10 questions. v2 has **40 tests × 5 questions** — 8 paths × 5 levels, 10 minutes each. |
 | 9 | **Floating AI assistant** | A floating assistant button (bottom-right) on **every page** opens a fullscreen AI chat, anywhere in the platform. |
 | 10 | **Android app (APK project)** | New `android/` project (Capacitor 7, appId `dev.aryancodes.aicodingmentor`, version 2.0.0). The APK is built on Aryan's own computer — see [APK build](#apk-build-android). |
@@ -66,7 +66,7 @@ Everything works **on your device** — guest mode needs no account at all. Log 
 | 10 | **Floating AI assistant** | Bottom-right button on **every page** — fullscreen AI chat, anywhere in the platform. |
 | 11 | **Dashboard** | Streak, per-path progress, mock history, exam and certificate status. |
 | 12 | **Community** | Coding tips and a real leaderboard (backend only — no fake users). |
-| 13 | **Free + Pro ₹149/month** | Everything free stays free. **Pro ₹149/month** adds unlimited live AI, all exams, verified certificates and priority answers. Paid securely with **Razorpay Checkout** (UPI / cards / netbanking / wallets). Pro goes live only when Aryan's Razorpay keys are set in Render — until then the pricing page says so honestly, and no fake checkout is shown. |
+| 13 | **Free + Pro ₹89/month** | Everything is free. **Pro ₹89/month** removes all ads. Paid securely with **Razorpay Checkout** (UPI / cards / netbanking / wallets). Pro goes live only when Aryan's Razorpay keys are set in Render — until then the pricing page says so honestly, and no fake checkout is shown. |
 | 14 | **PWA** | Installable app: `manifest.webmanifest`, service worker (`sw.js`), offline page. Works offline for lessons and pages already loaded. |
 
 ### New-user onboarding
@@ -133,9 +133,9 @@ Browser (static site on GitHub Pages)
 - Every certificate can be checked on the public **Verify** page — no login needed.
 - **Note:** the certificate prints the real live verify page, `https://aryancodes-dev.github.io/ai-coding-mentor/verify.html`. It never prints a domain Aryan does not own (the sample shows `aicodingmentor.in`, but that domain is not registered). When he picks his own domain, update the one value in `data/certificate-design.js`.
 
-### Payments (Pro ₹149/month)
+### Payments (Pro ₹89/month)
 
-- Pro is **₹149/month**, paid through **Razorpay Checkout** (UPI / cards / netbanking / wallets).
+- Pro is **₹89/month**, paid through **Razorpay Checkout** (UPI / cards / netbanking / wallets).
 - Flow: frontend asks the backend for an order → Razorpay Checkout opens → payment is verified on the backend → the webhook confirms it → Pro is activated on the account.
 - **If Razorpay keys are not set, `/api/pro/order` answers `payments_not_configured`** — never a fake order. The pricing page says Pro is not live yet.
 
@@ -161,7 +161,7 @@ Browser (static site on GitHub Pages)
 | Backend | Node.js 22.5+, Express 4, better-sqlite3, jsonwebtoken, bcryptjs, nodemailer, dotenv, razorpay |
 | Auth | Gmail 6-digit OTP + password, JWT (30 days) |
 | AI | Groq + Gemini, server-side only (no user keys) |
-| Payments | Razorpay Checkout (₹149/month) |
+| Payments | Razorpay Checkout (₹89/month) |
 | Hosting | GitHub Pages (frontend) + Render free tier (backend) |
 | Android | Capacitor 7 (appId `dev.aryancodes.aicodingmentor`, version 2.0.0) |
 | PWA | manifest.webmanifest, service worker, offline page, installable |
@@ -190,7 +190,7 @@ ai-coding-mentor/                          (repo root = GitHub Pages site)
 ├── community.html        Coding tips + real leaderboard
 ├── certificate.html      Certificates for finished paths
 ├── verify.html           Public certificate verification
-├── pricing.html          Pro ₹149/month
+├── pricing.html          Pro ₹89/month
 ├── help.html             How it works + real FAQ (AEO)
 ├── offline.html          Offline fallback page
 ├── css/
@@ -325,7 +325,7 @@ All values below are **placeholders** — put your own real values in. Never com
 | `/api/exam/event` | POST | Bearer | Reports an anti-cheat event (tab / blur / resize) |
 | `/api/exam/submit` | POST | Bearer | Submits the exam → goes to the 2-hour review queue |
 | `/api/cert/verify` | GET | — | Public certificate verification by ID |
-| `/api/pro/order` | POST | Bearer | Creates a Razorpay order (₹149/month) — `payments_not_configured` if keys are empty |
+| `/api/pro/order` | POST | Bearer | Creates a Razorpay order (₹89/month) — `payments_not_configured` if keys are empty |
 | `/api/pro/verify` | POST | Bearer | Verifies a Razorpay payment |
 | `/api/pro/webhook` | POST | — | Razorpay webhook (raw-body signature check) |
 | `/api/admin/*` | GET / POST | Bearer + admin email | Admin routes (incl. `POST /api/admin/review-now` to run the review worker on demand) |

@@ -45,8 +45,8 @@
       <div class="tabs" role="tablist" aria-label="Programming language" id="lang-tabs">
         <button type="button" class="btn btn-ghost" role="tab" aria-selected="true" data-lang="JavaScript">JavaScript</button>
         <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Python">Python</button>
-        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="C">C</button>
-        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Java">Java</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="C">C · view only</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Java">Java · view only</button>
       </div>
 
       <p id="run-note" class="badge" aria-live="polite" style="margin-top: 1rem;">JavaScript runs in your browser.</p>
@@ -58,15 +58,15 @@
 
       <div style="margin-top: 1rem;">
         <label for="code-editor">Code editor</label>
-        <textarea class="textarea code-block" id="code-editor" rows="14" spellcheck="false" aria-label="Code editor"></textarea>
+        <textarea class="textarea code-block" id="code-editor" rows="6" spellcheck="false" aria-label="Code editor"></textarea>
       </div>
-
-      <div id="highlight-preview" class="code-block" aria-label="Syntax-highlighted preview" hidden></div>
 
       <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
         <button type="button" class="btn btn-primary" id="run-btn">Run</button>
         <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
       </div>
+
+      <div id="highlight-preview" class="code-block" aria-label="Syntax-highlighted preview" hidden></div>
 
       <div style="margin-top: 1rem;">
         <label for="output-pane">Output</label>

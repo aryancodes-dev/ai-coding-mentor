@@ -179,18 +179,22 @@
   };
 
   var theme = {
+    /* Every theme apply/change dispatches 'acm:theme' so other UI
+       (e.g. the Settings theme dropdown) can stay in sync. */
+    apply: function (t) {
+      var next = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      store.set('theme', next);
+      try { document.dispatchEvent(new CustomEvent('acm:theme', { detail: { theme: next } })); } catch (e) { /* very old browsers: theme still applied */ }
+      return next;
+    },
     init: function () {
       var saved = store.get('theme', 'dark');
-      var t = saved === 'light' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-      return t;
+      return theme.apply(saved === 'light' ? 'light' : 'dark');
     },
     toggle: function () {
       var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      store.set('theme', next);
-      return next;
+      return theme.apply(current === 'dark' ? 'light' : 'dark');
     }
   };
 
@@ -233,15 +237,19 @@
   /* Server-side AI: the platform's own key lives on the backend.
      Guests may ask too (rate-limited server-side). Never invents a live
      answer: when the backend is unreachable it resolves { offline: true }
-     and callers fall back to the offline knowledge base with a label. */
+     and callers fall back to the offline knowledge base with a label.
+     v2.1: callers may pass `history` (recent { role, content } turns) so
+     the mentor remembers the conversation; it is sent to /api/ai as-is. */
   var ai = {
-    ask: function (question) {
+    ask: function (question, history) {
       if (!BACKEND_URL) return Promise.resolve({ offline: true });
       var headers = { 'Content-Type': 'application/json' };
       var token = store.get('token', '');
       if (token) headers.Authorization = 'Bearer ' + token;
+      var body = { question: String(question || '') };
+      if (Array.isArray(history) && history.length > 0) body.history = history;
       return fetch(BACKEND_URL + '/api/ai', {
-        method: 'POST', headers: headers, body: JSON.stringify({ question: String(question || '') })
+        method: 'POST', headers: headers, body: JSON.stringify(body)
       })
         .then(function (r) { return r.json().catch(function () { return { offline: true }; }); })
         .then(function (d) {
@@ -251,10 +259,12 @@
         })
         .catch(function () { return { offline: true }; });
     },
-    /* Backwards-compatible name used by older page code: same server call. */
+    /* Backwards-compatible name used by older page code: same server call.
+       v2.1: the messages are also sent as conversation history. */
     callAI: function (messages) {
-      var text = (messages || []).map(function (m) { return (m.content || ''); }).join('\n');
-      return ai.ask(text).then(function (res) {
+      var list = Array.isArray(messages) ? messages : [];
+      var text = list.map(function (m) { return (m.content || ''); }).join('\n');
+      return ai.ask(text, list.slice(-6)).then(function (res) {
         if (!res || res.offline || !res.text) return null;
         return { text: res.text, source: res.source || 'live' };
       });
@@ -344,7 +354,7 @@
           '<footer class="site-footer"><div class="footer-inner">' +
           '<div><strong>AI Coding Mentor</strong><br><span>Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, proctored exams and certificates.</span></div>' +
           '<nav aria-label="Footer navigation">' + footLinks + '</nav>' +
-          '<div>Free plan available. Pro &#8377;149/month — see <a href="pricing.html">Pricing</a>.</div>' +
+          '<div>Everything is free. Pro &#8377;89/month removes all ads — see <a href="pricing.html">Pricing</a>.</div>' +
           '<div><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="refund.html">Refund Policy</a><br>Contact: <a href="mailto:aryankumarshah05@gmail.com">aryankumarshah05@gmail.com</a></div>' +
           '</div></footer>';
       }
@@ -370,10 +380,30 @@
   document.addEventListener('DOMContentLoaded', function () {
     theme.init();
     nav.render();
+    /* PWA: register the service worker so the site is genuinely
+       installable (manifest + icons alone are not enough — Chrome needs
+       a registered worker with a fetch handler, which sw.js has).
+       Silent no-op on file:// or other non-service-worker contexts. */
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function () { /* install stays unavailable; site still works */ });
+      }
+    } catch (e) { /* service workers unavailable */ }
     /* Floating AI assistant on every page (js/assistant.js). */
     if (typeof window.ACM_ASSISTANT !== 'undefined' && window.ACM_ASSISTANT.init) {
       window.ACM_ASSISTANT.init();
     }
+    /* Ads (v2.4.0): free users see an ad after every 3rd lesson and
+       a blocker wall when an ad blocker is on; Pro users see none.
+       Loaded here so every page gets it without editing each HTML
+       file. js/ads.js does the work; ads are optional — the site
+       works fine if it fails to load. */
+    try {
+      var adsScript = document.createElement('script');
+      adsScript.src = 'js/ads.js';
+      adsScript.defer = true;
+      document.head.appendChild(adsScript);
+    } catch (e) { /* ads unavailable; site still works */ }
     /* Reveal-on-scroll: elements with .reveal fade in as they enter view. */
     try {
       var revealEls = document.querySelectorAll('.reveal');

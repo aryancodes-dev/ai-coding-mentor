@@ -1,6 +1,8 @@
-/* AI Coding Mentor — Strict anti-cheat exam page (v2.0.0).
+/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.0).
    Login REQUIRED (redirects to auth.html when not logged in).
    Practice set must be completed before the exam unlocks.
+   v2.4.0: exams are FREE — no Pro plan needed. 20 questions per
+   exam (was 10): Basic needs 18/20 (90%), Hard needs 19/20 (95%).
    Rules, all enforced here:
    - DESKTOP-ONLY: on mobile (touch / small screen) the page shows
      "This exam needs a desktop or laptop." Practice and learning
@@ -115,7 +117,6 @@
     return need.filter(function (lv) { return !ACM.progress.passedLevel(lang, lv); })
       .map(function (lv) { return ACM.levelLabels[lv]; });
   }
-
   /* ---------------- Screens ---------------- */
   function renderPicker() {
     var user = ACM.auth.currentUser();
@@ -132,8 +133,7 @@
       return;
     }
     var html = '<section class="card"><h2>Choose your exam</h2>' +
-      '<p>Finish all 8 lessons of a path and complete its practice set first. Basic needs 90% or more; Hard needs 95% or more.</p>' +
-      '<p>No website can block a second phone camera — this exam is protected by monitoring and review instead.</p></section>' +
+      '<p>Finish all lessons of a path and complete its practice set first. The exam is free. 20 hard questions — Basic needs 18 right (90%) or more; Hard needs 19 right (95%) or more.</p></section>' +
       '<div class="grid">';
     getPaths().forEach(function (path) {
       var done = lessonsDone(path);
@@ -155,6 +155,14 @@
         } else if (unlocked) {
           html += '<button type="button" class="btn btn-primary" data-start-exam="' + esc(path.id) + '" data-tier="' + tier + '">Start ' + (tier === 'basic' ? 'Basic' : 'Hard') + ' exam</button>';
         } else {
+          /* Locked state: name exactly what is still missing, so the
+             user never sees a page with no Start button and no reason. */
+          var reasons = [];
+          if (done < path.lessons.length) reasons.push('finish all ' + path.lessons.length + ' lessons of ' + path.title + ' (' + done + ' of ' + path.lessons.length + ' done)');
+          if (missing.length > 0) reasons.push('complete the practice set — still needs: ' + missing.join(', '));
+          html += '<button type="button" class="btn btn-primary" disabled>Start ' + (tier === 'basic' ? 'Basic' : 'Hard') + ' exam — locked</button>';
+          html += '<p><strong>Locked — still needed:</strong></p><ul><li>' +
+            reasons.map(function (r) { return esc(r); }).join('</li><li>') + '</li></ul>';
           html += '<p><a class="btn btn-ghost" href="paths.html">Continue learning</a></p>';
         }
         html += '</article>';
@@ -172,11 +180,10 @@
       '<li><strong>No tab switching.</strong> Switching tabs or windows is logged. 3 strikes auto-submit your exam as a fail.</li>' +
       '<li><strong>No copying.</strong> Copy, paste, cut and right-click are blocked. The PrintScreen key is blocked and the screen blurs if the page is hidden.</li>' +
       '<li><strong>Per-question timer:</strong> ' + PER_QUESTION_SECONDS + ' seconds per question. When it runs out, the exam moves to the next question.</li>' +
-      '<li><strong>One attempt only</strong> per tier. Questions and options are shuffled. There is no back button.</li>' +
+      '<li><strong>20 hard questions.</strong> One attempt only per tier. Questions and options are shuffled. There is no back button.</li>' +
       '<li><strong>Your email is watermarked</strong> across the exam screen.</li>' +
       '<li><strong>Result:</strong> never instant. Your attempt is reviewed and your result arrives by email within 2 hours.</li>' +
       '</ul>' +
-      '<p>No website can block a second phone camera — this exam is protected by monitoring and review instead.</p>' +
       '<p><button type="button" class="btn btn-primary" id="rules-agree">I understand — enter fullscreen and start</button> ' +
       '<button type="button" class="btn btn-ghost" id="rules-cancel">Cancel</button></p></section>';
     document.getElementById('rules-cancel').addEventListener('click', renderPicker);

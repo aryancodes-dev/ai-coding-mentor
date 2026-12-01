@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mentor &amp; Doubt Solver — Learn Coding with Live AI or Offline Answers | AI Coding Mentor</title>
+  <meta name="description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish. Answers live from the platform's own AI when it is available, and from a curated offline mentor when it is not. No key needed, ever. Save answers to your notes.">
+  <meta name="keywords" content="coding mentor, doubt solver, learn programming, Python mentor, C programming help, recursion, data structures, AI coding mentor">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html">
+  <meta property="og:title" content="AI Mentor &amp; Doubt Solver | AI Coding Mentor">
+  <meta property="og:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when it is available, curated offline answers when it is not.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Mentor &amp; Doubt Solver | AI Coding Mentor">
+  <meta name="twitter:description" content="Ask coding doubts and get simple, step-by-step answers in English or Hinglish — live AI when it is available, curated offline answers when it is not.">
+<meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a variable in programming?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A variable is a named box in memory that stores one value. Give it a clear name, assign a value with =, and the value can change later in the program."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is recursion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Recursion is when a function calls itself to solve a smaller part of the same problem. Every recursive function needs a base case that stops the calls, or it will run forever."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between a list and a tuple in Python?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Python list can change after it is made — you can add, remove or change its items. A tuple cannot change after it is made."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is time complexity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Time complexity says how the running time of an algorithm grows when the input grows. O(1) means constant time, O(n) means time grows with n, and O(log n), like binary search, grows very slowly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between break and continue?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "break stops the whole loop at once and jumps to the code after the loop. continue skips only the current round and starts the next round of the loop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between return and print?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "print() shows a value on the screen but does not give it back to the program. return gives a value back to the caller, so the program can store it or use it in a calculation."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <section class="card" aria-labelledby="mentor-title">
+      <h1 id="mentor-title">AI Mentor &amp; Doubt Solver</h1>
+      <p>Ask any coding doubt and get a simple, step-by-step answer with a small example. Choose English or Hinglish. The mentor answers live from the platform's own AI when it is available — you never need a key, and you never enter one anywhere. When the live AI is resting, it answers from a curated offline knowledge base — and it says so honestly on every answer. It never invents an answer it does not have.</p>
+      <div role="group" aria-label="Answer language">
+        <button type="button" class="btn btn-primary" id="lang-en" aria-pressed="true">English</button>
+        <button type="button" class="btn btn-ghost" id="lang-hi" aria-pressed="false">Hinglish</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">Ask the mentor</h2>
+      <div id="chat-list" role="log" aria-live="polite" aria-label="Mentor chat"></div>
+      <p class="empty-state" id="chat-empty">No questions yet — ask your first doubt below, or tap a quick question.</p>
+      <div aria-label="Quick questions">
+        <button type="button" class="btn btn-ghost" data-question="What is a loop?">What is a loop?</button>
+        <button type="button" class="btn btn-ghost" data-question="Explain recursion">Explain recursion</button>
+        <button type="button" class="btn btn-ghost" data-question="Difference between list and tuple?">Difference between list and tuple?</button>
+      </div>
+      <form id="mentor-form">
+        <label for="mentor-input">Your coding doubt</label>
+        <input class="input" type="text" id="mentor-input" name="question" placeholder="Type your doubt here, for example: What is a variable?" autocomplete="off" required>
+        <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+        <button type="button" class="btn btn-ghost" id="clear-chat">Clear chat</button>
+      </form>
+      <p>Tip: chat history is only for this session. To keep an answer, tap &ldquo;Save to my notes&rdquo; under it.</p>
+    </section>
+
+    <section class="card" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">My saved doubts</h2>
+      <div id="saved-list"></div>
+      <p class="empty-state" id="saved-empty">No saved doubts yet — ask the mentor and save the answer.</p>
+    </section>
+
+    <section class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Common coding doubts</h2>
+      <p>Short answers from the offline mentor knowledge base. Ask the mentor above for the full step-by-step version.</p>
+      <article>
+        <h3>What is a variable in programming?</h3>
+        <p>A variable is a named box in memory that stores one value. Give it a clear name, assign a value with =, and the value can change later in the program.</p>
+      </article>
+      <article>
+        <h3>What is recursion?</h3>
+        <p>Recursion is when a function calls itself to solve a smaller part of the same problem. Every recursive function needs a base case that stops the calls, or it will run forever.</p>
+      </article>
+      <article>
+        <h3>What is the difference between a list and a tuple in Python?</h3>
+        <p>A Python list can change after it is made — you can add, remove or change its items. A tuple cannot change after it is made.</p>
+      </article>
+      <article>
+        <h3>What is time complexity?</h3>
+        <p>Time complexity says how the running time of an algorithm grows when the input grows. O(1) means constant time, O(n) means time grows with n, and O(log n), like binary search, grows very slowly.</p>
+      </article>
+      <article>
+        <h3>What is the difference between break and continue?</h3>
+        <p>break stops the whole loop at once and jumps to the code after the loop. continue skips only the current round and starts the next round of the loop.</p>
+      </article>
+      <article>
+        <h3>What is the difference between return and print?</h3>
+        <p>print() shows a value on the screen but does not give it back to the program. return gives a value back to the caller, so the program can store it or use it in a calculation.</p>
+      </article>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="data/mentor-kb.js"></script>
+  <script src="js/mentor.js"></script>
+</body>
+</html>

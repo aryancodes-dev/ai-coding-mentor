@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Tests &amp; Interviews — AI Coding Mentor Platform</title>
+  <meta name="description" content="Timed coding mock tests in Python, C, Java, JavaScript and DSA — 10 questions in 10 minutes each, with answers and explanations — plus 20 interview questions and model answers for HR and technical rounds.">
+  <meta name="keywords" content="coding mock test, Python mock test, C mock test, Java mock test, JavaScript mock test, DSA mock test, coding interview questions, HR interview questions, technical interview preparation">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/mock.html">
+  <meta property="og:title" content="Mock Tests &amp; Interviews — AI Coding Mentor Platform">
+  <meta property="og:description" content="Timed mock tests in Python, C, Java, JavaScript and DSA with explanations, plus 20 interview questions with model answers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/mock.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mock Tests &amp; Interviews — AI Coding Mentor Platform">
+  <meta name="twitter:description" content="Timed mock tests in Python, C, Java, JavaScript and DSA with explanations, plus 20 interview questions with model answers.">
+<meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    "name": "Coding Mock Tests",
+    "description": "Timed coding mock tests on the AI Coding Mentor Platform: Python, C, Java, JavaScript and Data Structures and Algorithms. Each test has 10 multiple-choice questions and a 10-minute timer.",
+    "hasPart": [
+      { "@type": "Quiz", "name": "Python Mock Test", "description": "10 Python multiple-choice questions in 10 minutes." },
+      { "@type": "Quiz", "name": "C Mock Test", "description": "10 C programming multiple-choice questions in 10 minutes." },
+      { "@type": "Quiz", "name": "Java Mock Test", "description": "10 Java multiple-choice questions in 10 minutes." },
+      { "@type": "Quiz", "name": "JavaScript Mock Test", "description": "10 JavaScript multiple-choice questions in 10 minutes." },
+      { "@type": "Quiz", "name": "DSA Mock Test", "description": "10 data structures and algorithms multiple-choice questions in 10 minutes." }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1>Mock Tests &amp; Interviews</h1>
+    <p>Test yourself under time pressure, then review every answer with an explanation. Your results are saved on this device and shown on your dashboard.</p>
+
+    <section id="mock-tests" aria-labelledby="mock-tests-heading">
+      <h2 id="mock-tests-heading">Timed Mock Tests</h2>
+      <p>Each test has 10 questions and a 10-minute timer. The test submits automatically when the timer reaches 0:00.</p>
+      <div id="test-picker" class="grid" aria-live="polite"></div>
+      <div id="test-area" hidden></div>
+      <div id="result-area" hidden></div>
+    </section>
+
+    <section id="interviews" aria-labelledby="interviews-heading">
+      <h2 id="interviews-heading">Interview Questions &amp; Answers</h2>
+      <p>20 common interview questions with model answers — 10 HR and behavioural, 10 technical. Open a question to read its model answer.</p>
+      <label for="interview-filter">Filter by type</label>
+      <select id="interview-filter" class="select">
+        <option value="All">All questions</option>
+        <option value="HR">HR / Behavioural</option>
+        <option value="Technical">Technical</option>
+      </select>
+      <div id="interview-list" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="ai-interviewer" aria-labelledby="ai-interviewer-heading">
+      <h2 id="ai-interviewer-heading">AI Interviewer <span class="badge badge-pro">Pro</span></h2>
+      <p>Practice live mock interviews with an AI interviewer that asks follow-up questions and gives feedback on your answers.</p>
+      <button type="button" id="ai-interviewer-btn" class="btn btn-primary" aria-label="Try AI Interviewer, a Pro feature">Try AI Interviewer</button>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="data/mock-data.js"></script>
+  <script src="js/mock.js"></script>
+</body>
+</html>

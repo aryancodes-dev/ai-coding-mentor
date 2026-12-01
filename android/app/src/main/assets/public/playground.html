@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Playground — AI Coding Mentor</title>
+  <meta name="description" content="Write and run JavaScript and Python code right in your browser, and edit C and Java sample programs with syntax highlighting. Free code playground for BCA and beginner programmers.">
+  <meta name="keywords" content="code playground, run JavaScript online, run Python online, C code editor, Java code editor, online compiler, AI Coding Mentor">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/playground.html">
+  <meta property="og:title" content="Code Playground — AI Coding Mentor">
+  <meta property="og:description" content="Write and run JavaScript and Python code right in your browser. C and Java are editor and samples only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/playground.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Code Playground — AI Coding Mentor">
+  <meta name="twitter:description" content="Write and run JavaScript and Python code right in your browser. C and Java are editor and samples only.">
+<meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to run code in the AI Coding Mentor playground",
+    "description": "Run JavaScript or Python code in the browser, or edit C and Java sample programs.",
+    "step": [
+      { "@type": "HowToStep", "name": "Pick a language", "text": "Choose JavaScript, Python, C or Java from the language tabs." },
+      { "@type": "HowToStep", "name": "Type code or pick a sample", "text": "Type your own code in the editor, or load a sample program from the dropdown." },
+      { "@type": "HowToStep", "name": "Press Run", "text": "Press the Run button to execute JavaScript or Python code in the browser." },
+      { "@type": "HowToStep", "name": "Read the output", "text": "Read the program output, or any error message, in the output pane below the editor." }
+    ]
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1>Code Playground</h1>
+    <p>Write code and run it right here. JavaScript and Python run in your browser. C and Java are editor and samples only — they do not run in the browser.</p>
+
+    <section class="card" aria-label="Playground">
+      <div class="tabs" role="tablist" aria-label="Programming language" id="lang-tabs">
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="true" data-lang="JavaScript">JavaScript</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Python">Python</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="C">C</button>
+        <button type="button" class="btn btn-ghost" role="tab" aria-selected="false" data-lang="Java">Java</button>
+      </div>
+
+      <p id="run-note" class="badge" aria-live="polite" style="margin-top: 1rem;">JavaScript runs in your browser.</p>
+
+      <div style="margin-top: 1rem;">
+        <label for="sample-select">Sample program</label>
+        <select class="select" id="sample-select" aria-label="Sample program"></select>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <label for="code-editor">Code editor</label>
+        <textarea class="textarea code-block" id="code-editor" rows="14" spellcheck="false" aria-label="Code editor"></textarea>
+      </div>
+
+      <div id="highlight-preview" class="code-block" aria-label="Syntax-highlighted preview" hidden></div>
+
+      <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" id="run-btn">Run</button>
+        <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <label for="output-pane">Output</label>
+        <pre class="code-block" id="output-pane" aria-live="polite">Press Run to see the output here.</pre>
+      </div>
+    </section>
+
+    <section class="card" aria-label="About this playground">
+      <h2>What runs here, and what does not</h2>
+      <p>JavaScript runs natively in your browser. Python runs in your browser through Skulpt, which is loaded from a CDN — so Python needs an internet connection. C and Java cannot run in a browser page, so those tabs give you an editor with sample programs and syntax highlighting only. Nothing here pretends to run code that it does not run.</p>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

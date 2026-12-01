@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Your Certificates — AI Coding Mentor Platform</title>
+  <meta name="description" content="Your Software Engineer Certificates from AI Coding Mentor. Certificates are issued only after you finish a learning path, complete its practice set, and pass its proctored exam. Each one is verifiable by its unique ID.">
+  <meta name="keywords" content="software engineer certificate, coding certificate, certificate of completion, Python certificate, AI Coding Mentor certificate">
+  <link rel="canonical" href="https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html">
+  <meta property="og:title" content="Your Certificates — AI Coding Mentor Platform">
+  <meta property="og:description" content="Software Engineer Certificates earned by finishing a path, completing practice, and passing the proctored exam.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html">
+  <meta property="og:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Your Certificates — AI Coding Mentor Platform">
+  <meta name="twitter:description" content="Software Engineer Certificates earned by finishing a path, completing practice, and passing the proctored exam.">
+  <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    @media print {
+      body { background: #fff !important; }
+      #app-header, #app-footer, #toast-root, .cert-actions, .no-print { display: none !important; }
+      main.container { max-width: none; padding: 0; }
+      .cert { box-shadow: none !important; margin: 0 !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Coding Mentor — Certificates",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "Software Engineer Certificates from AI Coding Mentor, issued only after finishing a learning path, completing its practice set and passing its proctored exam. Each certificate has a unique ID (AICM-YYYY-NNNN) verifiable on the Verify page."
+  }
+  </script>
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="container">
+    <h1 class="no-print">Your Certificates</h1>
+    <p class="no-print">A Software Engineer Certificate is earned, never bought: finish all 8 lessons of a path, complete its practice set, then pass the proctored exam — Basic needs 90% or more, Hard needs 95% or more. After the backend review passes, your certificate appears here with its unique ID, and anyone can verify it.</p>
+
+    <section class="card no-print" id="claim-card" aria-labelledby="name-heading">
+      <h2 id="name-heading">Claim your certificate</h2>
+      <p>Log in is required to claim a certificate. Enter the name exactly as you want it printed, and we fill in the course you passed — Basic needs 90% or more, Hard needs 95% or more. Then download your certificate as an image (PNG) or a PDF.</p>
+      <p id="claim-course"></p>
+      <label for="learner-name">Your name</label>
+      <input id="learner-name" class="input" type="text" autocomplete="name" placeholder="Enter your name for the certificate">
+      <button type="button" id="save-name-btn" class="btn btn-primary">Save name</button>
+      <p>If you leave the name blank, certificates use your logged-in name.</p>
+    </section>
+
+    <div id="certificate-list" aria-live="polite"></div>
+    <div id="certificate-empty" class="card empty-state no-print">
+      <p>No certificates yet. Finish a learning path, complete its practice set, and pass its exam to earn your first Software Engineer Certificate.</p>
+      <p><a class="btn btn-primary" href="paths.html">Go to Learning Paths</a></p>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <div id="toast-root"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="data/paths-data.js"></script>
+  <script src="data/certificate-design.js"></script>
+  <script src="js/certificate.js"></script>
+</body>
+</html>

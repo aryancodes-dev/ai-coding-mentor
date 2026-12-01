@@ -1,0 +1,9 @@
+{
+  "appId": "dev.aryancodes.aicodingmentor",
+  "appName": "AI Coding Mentor",
+  "backgroundColor": "#0f172a",
+  "server": {
+    "androidScheme": "https"
+  },
+  "webDir": "."
+}

@@ -1,0 +1,41 @@
+# AI Coding Mentor (v2.0.0)
+
+> Learn to code with your AI mentor — level test, 8 guided paths across 5 levels, real practice, mock tests, proctored exams and verified certificates. Free plan available; Pro at Rs. 149/month adds unlimited live AI, all exams, verified certificates and priority answers (the Pricing page shows the current payment state honestly).
+
+## Pages
+
+- [Home](https://aryancodes-dev.github.io/ai-coding-mentor/index.html): Overview, features, learning paths, how to use the platform, common questions.
+- [Help — How it works](https://aryancodes-dev.github.io/ai-coding-mentor/help.html): 5-step onboarding guide and answers to common questions about learning Python, DSA, certificates, the AI mentor and the playground.
+- [Log in / Register](https://aryancodes-dev.github.io/ai-coding-mentor/auth.html): Email + password login, registration, and Gmail OTP sign-in. Guest mode available.
+- [Level Test](https://aryancodes-dev.github.io/ai-coding-mentor/level-test.html): Short test that places the learner at beginner, intermediate or advanced level and sets their practice starting level.
+- [Learning Paths](https://aryancodes-dev.github.io/ai-coding-mentor/paths.html): Guided paths in Python, C, C++, Java, JavaScript, DSA, SQL and Web Development.
+- [AI Mentor](https://aryancodes-dev.github.io/ai-coding-mentor/mentor.html): Ask coding questions in English or Hinglish. The mentor answers live from the platform's own AI when available, and from a curated offline knowledge base when it is not. No AI key is ever needed or entered.
+- [Predict-the-Output Trainer](https://aryancodes-dev.github.io/ai-coding-mentor/trainer.html): Predict what short programs print, then check. 525 questions: 15 per language per level (Easy, Intermediate, Hard, Pro, Extraordinary).
+- [Playground](https://aryancodes-dev.github.io/ai-coding-mentor/playground.html): Write and run code in the browser.
+- [Project Builder](https://aryancodes-dev.github.io/ai-coding-mentor/projects.html): Guided real projects, step by step.
+- [Mock Tests & Interviews](https://aryancodes-dev.github.io/ai-coding-mentor/mock.html): 40 timed mock tests (8 paths x 5 levels, 5 questions in 10 minutes each) and interview-style questions.
+- [Exam](https://aryancodes-dev.github.io/ai-coding-mentor/exam.html): Proctored, desktop-only exams with anti-cheat monitoring. Login required. Basic tier needs 90% or more, Hard needs 95% or more. Results arrive after a backend review (within about 2 hours) — never an instant pass.
+- [Certificate](https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html): Software Engineer Certificates earned by finishing a path's lessons, completing its practice sets and passing the proctored exam. Each certificate has a unique ID (AICM-YYYY-NNNN).
+- [Verify a Certificate](https://aryancodes-dev.github.io/ai-coding-mentor/verify.html): Public page to check whether a certificate ID is real, by calling the platform backend.
+- [Pricing](https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html): Free vs Pro (Rs. 149/month). Payments start only when the platform's payment setup is live — the page says so honestly until then.
+- [Dashboard](https://aryancodes-dev.github.io/ai-coding-mentor/dashboard.html): Lessons done, streak, mock scores, level progress and certificates.
+- [Settings](https://aryancodes-dev.github.io/ai-coding-mentor/settings.html): Profile, theme, language, notifications, Pro plan and transactions, learning data, exam preferences. No backend URL and no AI key inputs anywhere.
+- [Community](https://aryancodes-dev.github.io/ai-coding-mentor/community.html): Learn with other learners.
+- [Terms & Conditions](https://aryancodes-dev.github.io/ai-coding-mentor/terms.html): The rules for using the platform, including accounts, Pro payments, exams and certificates.
+- [Privacy Policy](https://aryancodes-dev.github.io/ai-coding-mentor/privacy.html): What data is collected, how it is used, where it is stored, and how to ask for it to be deleted.
+- [Refund & Cancellation Policy](https://aryancodes-dev.github.io/ai-coding-mentor/refund.html): 7-day refund on your first Pro purchase, cancel anytime, duplicate payments refunded in full.
+- [Floating AI Assistant](https://aryancodes-dev.github.io/ai-coding-mentor/index.html): A round button at the bottom-right of every page opens a fullscreen chat that knows the whole site and answers questions about it.
+
+## How to use
+
+1. Take the level test.
+2. Pick a learning path.
+3. Learn lessons in order.
+4. Practise in the playground and trainer, level by level.
+5. Take mock tests, pass the proctored exam and earn a verified certificate.
+
+## Notes
+
+- Built by Aryan Kumar Shah, BCA student.
+- Progress is saved in the browser on the learner's device, and synced to the backend when signed in and a backend is connected.
+- The platform's own AI runs server-side. Learners never provide, store or pay for an AI key.

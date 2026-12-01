@@ -204,7 +204,10 @@
           ? 'Hinglish (Hindi written in Roman letters)'
           : 'English';
         var prompt = 'You are a friendly coding mentor for beginners. Explain simply, with a short example. Answer in ' + langName + '.\n\nQuestion: ' + q;
-        result = await ACM.ai.ask(prompt);
+        // v2.1: send the conversation so far (without this question, which
+        // is already in `prompt`) so the mentor remembers the context.
+        var prior = history.slice(0, -1).slice(-6);
+        result = await ACM.ai.ask(prompt, prior);
       }
     } catch (e) {
       result = null;

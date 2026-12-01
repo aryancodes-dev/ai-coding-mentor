@@ -1,84 +1,150 @@
-// src/mailer.js — sends the Gmail OTP, honestly.
-// - If SMTP is configured (SMTP_HOST + SMTP_USER + SMTP_PASS in .env),
-//   the OTP is sent as a real Gmail email.
-// - If SMTP is NOT configured, nothing is sent and nothing is faked:
-//   sendOtpEmail() returns { sent: false, reason: 'not-configured' }.
+// src/mailer.js — sends the Gmail OTP + certificate result emails, honestly.
+//
+// HOW EMAIL LEAVES THIS SERVER (v2.1.0):
+// 1. BREVO HTTPS API first (BREVO_API_KEY + BREVO_SENDER_EMAIL).
+//    Brevo sends over HTTPS (port 443), which Render's free tier does NOT
+//    block. Free tier: 300 emails/day. The sender email must be verified
+//    in Brevo (Brevo dashboard -> add a Sender, click the confirmation
+//    link) — no custom domain needed, any verified Gmail works, and the
+//    mail can go to ANY user, not just the account owner.
+// 2. SMTP (Gmail app password) as fallback, for local dev and paid hosts.
+//    WARNING: Render's FREE tier blocks outbound SMTP ports 25/465/587 —
+//    a Gmail SMTP connection from Render free HANGS (never fails fast),
+//    which used to hang the whole OTP request. So the SMTP transport now
+//    has short timeouts (10s connect / 15s socket): on Render free it
+//    fails fast instead of hanging forever. Use Brevo on Render free.
+// - If NO email transport is configured, nothing is sent and nothing is
+//   faked: sendOtpEmail() returns { sent: false, reason: 'not-configured' }.
 // - The OTP code is NEVER returned in an API response and NEVER logged.
 const nodemailer = require('nodemailer');
 
-function emailConfigured() {
+// --- Brevo (HTTPS API, works on Render free) -------------------------------
+function brevoConfigured() {
+  return !!(process.env.BREVO_API_KEY && process.env.BREVO_SENDER_EMAIL);
+}
+
+function fetchWithTimeout(url, options, ms) {
+  const ctrl = new AbortController();
+  // 30s: Brevo's email endpoint can take several seconds to answer from
+  // a free Render service; 15s proved too tight in testing (a valid send
+  // must never be cut off). A dead Brevo still fails here, never hangs.
+  const timer = setTimeout(() => ctrl.abort(), ms || 30000);
+  return fetch(url, { ...options, signal: ctrl.signal })
+    .finally(() => clearTimeout(timer));
+}
+
+// Sends one email through Brevo's HTTPS API. Returns true on success.
+async function sendViaBrevo(to, subject, text, html) {
+  if (!brevoConfigured()) return false;
+  try {
+    const res = await fetchWithTimeout('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'api-key': process.env.BREVO_API_KEY,
+      },
+      body: JSON.stringify({
+        sender: { name: 'AI Coding Mentor', email: process.env.BREVO_SENDER_EMAIL },
+        to: [{ email: to }],
+        subject: subject,
+        textContent: text,
+        htmlContent: html,
+      }),
+    }, 30000);
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.error('[mailer] Brevo rejected the email:', res.status, body.slice(0, 200));
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('[mailer] Brevo send failed:', err.message);
+    return false;
+  }
+}
+
+// --- SMTP (Gmail app password) — fallback only -----------------------------
+function smtpConfigured() {
   return !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
+
+function emailConfigured() {
+  return brevoConfigured() || smtpConfigured();
 }
 
 let transporter = null;
 function getTransporter() {
-  if (!emailConfigured()) return null;
+  if (!smtpConfigured()) return null;
   if (!transporter) {
     transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT || 465),
       secure: Number(process.env.SMTP_PORT || 465) === 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      // Fail fast instead of hanging forever when the port is blocked
+      // (Render free tier): 10s to connect, 15s for the whole send.
+      connectionTimeout: 10000,
+      socketTimeout: 15000,
     });
   }
   return transporter;
 }
 
-// Sends the OTP email. Returns { sent: true } or { sent: false, reason }.
-// A failure to send is reported — never silently pretended.
-async function sendOtpEmail(to, code) {
+// One send path for every email: Brevo first, SMTP fallback.
+// Returns { sent: true } or { sent: false, reason }.
+async function sendMail(to, subject, text, html, logTag) {
+  if (brevoConfigured()) {
+    if (await sendViaBrevo(to, subject, text, html)) return { sent: true };
+    console.error('[mailer] Brevo failed for ' + logTag + ' — trying SMTP fallback.');
+    if (!smtpConfigured()) return { sent: false, reason: 'send-failed' };
+  }
   const transport = getTransporter();
   if (!transport) return { sent: false, reason: 'not-configured' };
   try {
     await transport.sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
       to,
-      subject: 'Your AI Coding Mentor login code: ' + code,
-      text:
-        'Hello,\n\n' +
-        'Your AI Coding Mentor login code is: ' + code + '\n\n' +
-        'It is valid for 10 minutes and can be used only once. ' +
-        'If you did not ask for this code, ignore this email.\n\n' +
-        '— AI Coding Mentor',
-      html:
-        '<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;">' +
-        '<h2 style="color:#4f46e5;">Your AI Coding Mentor login code</h2>' +
-        '<p style="font-size:28px;font-weight:bold;letter-spacing:6px;">' + code + '</p>' +
-        '<p>It is valid for <b>10 minutes</b> and can be used only once. If you did not ask for this code, ignore this email.</p>' +
-        '<p style="color:#667085;font-size:13px;">— AI Coding Mentor</p></div>',
+      subject,
+      text,
+      html,
     });
     return { sent: true };
   } catch (err) {
-    console.error('[mailer] failed to send OTP email:', err.message);
+    console.error('[mailer] failed to send ' + logTag + ' email:', err.message);
     return { sent: false, reason: 'send-failed' };
   }
+}
+
+// Sends the OTP email. Returns { sent: true } or { sent: false, reason }.
+// A failure to send is reported — never silently pretended.
+async function sendOtpEmail(to, code) {
+  const text =
+    'Hello,\n\n' +
+    'Your AI Coding Mentor login code is: ' + code + '\n\n' +
+    'It is valid for 10 minutes and can be used only once. ' +
+    'If you did not ask for this code, ignore this email.\n\n' +
+    '— AI Coding Mentor';
+  const html =
+    '<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;">' +
+    '<h2 style="color:#4f46e5;">Your AI Coding Mentor login code</h2>' +
+    '<p style="font-size:28px;font-weight:bold;letter-spacing:6px;">' + code + '</p>' +
+    '<p>It is valid for <b>10 minutes</b> and can be used only once. If you did not ask for this code, ignore this email.</p>' +
+    '<p style="color:#667085;font-size:13px;">— AI Coding Mentor</p></div>';
+  return sendMail(to, 'Your AI Coding Mentor login code: ' + code, text, html, 'OTP');
 }
 
 module.exports = { emailConfigured, sendOtpEmail, sendResultEmail };
 
 // Sends the certificate exam result email (v2.0.0). Uses the beautiful
 // HTML template in email-templates.js. Returns { sent: true } or
-// { sent: false, reason } — if SMTP is not configured nothing is sent
-// and nothing is claimed as sent.
+// { sent: false, reason } — if no email transport is configured nothing
+// is sent and nothing is claimed as sent.
 async function sendResultEmail(to, data) {
-  const transport = getTransporter();
-  if (!transport) {
-    console.log('[mailer] result email NOT sent — SMTP not configured (to ' + to + ', ' + data.path + ' ' + data.tier + ')');
+  if (!emailConfigured()) {
+    console.log('[mailer] result email NOT sent — no email transport configured (to ' + to + ', ' + data.path + ' ' + data.tier + ')');
     return { sent: false, reason: 'not-configured' };
   }
   const { resultEmail } = require('./email-templates');
   const tpl = resultEmail(data);
-  try {
-    await transport.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to,
-      subject: tpl.subject,
-      text: tpl.text,
-      html: tpl.html,
-    });
-    return { sent: true };
-  } catch (err) {
-    console.error('[mailer] failed to send result email:', err.message);
-    return { sent: false, reason: 'send-failed' };
-  }
+  return sendMail(to, tpl.subject, tpl.text, tpl.html, 'result');
 }

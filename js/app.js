@@ -233,15 +233,19 @@
   /* Server-side AI: the platform's own key lives on the backend.
      Guests may ask too (rate-limited server-side). Never invents a live
      answer: when the backend is unreachable it resolves { offline: true }
-     and callers fall back to the offline knowledge base with a label. */
+     and callers fall back to the offline knowledge base with a label.
+     v2.1: callers may pass `history` (recent { role, content } turns) so
+     the mentor remembers the conversation; it is sent to /api/ai as-is. */
   var ai = {
-    ask: function (question) {
+    ask: function (question, history) {
       if (!BACKEND_URL) return Promise.resolve({ offline: true });
       var headers = { 'Content-Type': 'application/json' };
       var token = store.get('token', '');
       if (token) headers.Authorization = 'Bearer ' + token;
+      var body = { question: String(question || '') };
+      if (Array.isArray(history) && history.length > 0) body.history = history;
       return fetch(BACKEND_URL + '/api/ai', {
-        method: 'POST', headers: headers, body: JSON.stringify({ question: String(question || '') })
+        method: 'POST', headers: headers, body: JSON.stringify(body)
       })
         .then(function (r) { return r.json().catch(function () { return { offline: true }; }); })
         .then(function (d) {
@@ -251,10 +255,12 @@
         })
         .catch(function () { return { offline: true }; });
     },
-    /* Backwards-compatible name used by older page code: same server call. */
+    /* Backwards-compatible name used by older page code: same server call.
+       v2.1: the messages are also sent as conversation history. */
     callAI: function (messages) {
-      var text = (messages || []).map(function (m) { return (m.content || ''); }).join('\n');
-      return ai.ask(text).then(function (res) {
+      var list = Array.isArray(messages) ? messages : [];
+      var text = list.map(function (m) { return (m.content || ''); }).join('\n');
+      return ai.ask(text, list.slice(-6)).then(function (res) {
         if (!res || res.offline || !res.text) return null;
         return { text: res.text, source: res.source || 'live' };
       });

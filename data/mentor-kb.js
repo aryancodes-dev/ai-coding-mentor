@@ -588,3 +588,9 @@ for row in range(1, 4):
         print(row, col)`
   }
 ];
+
+// Node export (guarded so the browser <script> load is unaffected):
+// the backend also requires this file directly, so both copies of the
+// knowledge base stay in sync. Keep the 28 entries identical in
+// backend/src/data/mentor-kb.js, which is the backend's fallback copy.
+if (typeof module !== 'undefined' && module.exports) { module.exports = ACM_DATA_MENTOR_KB; }

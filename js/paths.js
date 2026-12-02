@@ -76,8 +76,12 @@
       var pct = total ? Math.round((done / total) * 100) : 0;
       var levelLine = "";
       if (hasACM && ACM.progress) {
-        var unlocked = ACM.progress.unlockedLevel(path.lang);
-        var passedCount = (ACM.levels || []).filter(function (lv) { return ACM.progress.passedLevel(path.lang, lv); }).length;
+        /* v2.4.2: the Web path's lang is 'Web Development', which the
+           trainer has no questions for — its practice level never moved.
+           The Web path is JavaScript at heart, so use that for levels. */
+        var levelLang = path.lang === 'Web Development' ? 'JavaScript' : path.lang;
+        var unlocked = ACM.progress.unlockedLevel(levelLang);
+        var passedCount = (ACM.levels || []).filter(function (lv) { return ACM.progress.passedLevel(levelLang, lv); }).length;
         levelLine = "<p>Practice level: <strong>" + esc(ACM.levelLabels[unlocked] || unlocked) + "</strong> unlocked (" + passedCount + " of 5 levels passed)</p>";
       }
       html += '<article class="card"><h2>' + esc(path.title) + '</h2>' +

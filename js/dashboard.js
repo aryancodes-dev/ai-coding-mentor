@@ -64,6 +64,17 @@
     document.getElementById("greeting").textContent = "Welcome back, " + getLearnerName() + ".";
     document.getElementById("stat-streak").textContent = String(ACM.progress.getStreak());
     document.getElementById("stat-level").textContent = progress.level || "Beginner";
+    /* v2.4.2: say plainly whether this progress is synced or only on
+       this device, so the two are never confused. */
+    var syncEl = document.getElementById("sync-status");
+    if (syncEl) {
+      var user = (ACM.auth && ACM.auth.currentUser) ? ACM.auth.currentUser() : null;
+      if (user && !user.guest) {
+        syncEl.textContent = "Synced: you are signed in as " + (user.name || user.email || "learner") + " — your progress is saved to your account and follows you to any device.";
+      } else {
+        syncEl.textContent = "Not synced: you are using a guest account on this device only. Sign in to keep your progress on every device.";
+      }
+    }
 
     var projectsDone = 0;
     if (progress.projects) {

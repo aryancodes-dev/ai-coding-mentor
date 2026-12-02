@@ -217,7 +217,10 @@ const SYSTEM_PROMPT = 'You are the AI Coding Mentor, a friendly coding tutor for
 const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 
 async function askGroq(question, history) {
-  const key = process.env.GROQ_API_KEY;
+  /* v2.4.2: trim the key — a key pasted with a space or newline at the
+     ends is rejected by Groq, and copy-paste often adds one. A space in
+     the MIDDLE of the key cannot be fixed here; the key itself is wrong. */
+  const key = (process.env.GROQ_API_KEY || '').trim();
   if (!key) return null;
   const messages = [{ role: 'system', content: SYSTEM_PROMPT }];
   for (const h of cleanHistory(history)) messages.push({ role: h.role, content: h.content });
@@ -250,7 +253,8 @@ async function askGroq(question, history) {
 }
 
 async function askGemini(question, history) {
-  const key = process.env.GEMINI_API_KEY;
+  /* v2.4.2: trim the key — see askGroq above. */
+  const key = (process.env.GEMINI_API_KEY || '').trim();
   if (!key) return null;
   const contents = [];
   for (const h of cleanHistory(history)) {

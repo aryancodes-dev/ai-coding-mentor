@@ -20,6 +20,29 @@ const { cleanStr } = require('../validate');
 function aiRoutes(db) {
   const router = express.Router();
 
+  /* v2.4.2 — GET /api/ai/status: key health check WITHOUT ever showing
+     a key value. Anyone can open this URL to see which provider key is
+     broken: set or missing, its length, whether it has a space inside
+     (a pasted key with a space in the middle is always rejected), and
+     whether it starts with the right prefix (Groq gsk_, Gemini AIza).
+     No key value, prefix characters or full key ever leaves the server. */
+  router.get('/ai/status', (req, res) => {
+    function shape(raw, prefix) {
+      const key = (raw || '').trim();
+      return {
+        set: key.length > 0,
+        length: key.length,
+        hasSpaceInside: /\s/.test(key),
+        startsWithPrefix: prefix ? key.indexOf(prefix) === 0 : false,
+      };
+    }
+    return res.json({
+      ok: true,
+      groq: shape(process.env.GROQ_API_KEY, 'gsk_'),
+      gemini: shape(process.env.GEMINI_API_KEY, 'AIza'),
+    });
+  });
+
   router.post('/ai', aiLimiter, optionalAuth, async (req, res) => {
     const question = cleanStr(req.body && req.body.question, 4000);
     if (!question) return res.status(400).json({ ok: false, error: 'A question is required.' });

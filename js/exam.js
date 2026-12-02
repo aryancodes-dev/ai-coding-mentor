@@ -1,4 +1,4 @@
-/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.1).
+/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.2).
    Login REQUIRED (redirects to auth.html when not logged in).
    Practice set must be completed before the exam unlocks.
    v2.4.1: exams are FREE — no Pro plan needed. 20 questions per
@@ -34,7 +34,14 @@
 
   var PATH_LANG = {
     python: 'Python', c: 'C', cpp: 'C++', java: 'Java',
-    javascript: 'JavaScript', dsa: 'DSA', sql: 'SQL', web: 'Web Development'
+    javascript: 'JavaScript', dsa: 'DSA', sql: 'SQL',
+    /* v2.4.2: the Web path used to map to 'Web Development', a language
+       the trainer has no questions for — so its exam could never be
+       unlocked and its certificate could never be earned. The Web path
+       is HTML/CSS/JavaScript, so its practice set is JavaScript. */
+    web: 'JavaScript',
+    typescript: 'TypeScript', nodejs: 'Node.js', git: 'Git', html: 'HTML',
+    css: 'CSS', react: 'React', dbms: 'DBMS', os: 'Operating Systems'
   };
   var PER_QUESTION_SECONDS = 90;
   var MAX_TAB_STRIKES = 3;

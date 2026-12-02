@@ -63,6 +63,16 @@
       <p>No certificates yet. Finish a learning path, complete its practice set, and pass its exam to earn your first Software Engineer Certificate.</p>
       <p><a class="btn btn-primary" href="paths.html">Go to Learning Paths</a></p>
     </div>
+
+    <section class="no-print" aria-labelledby="catalogue-heading" style="margin-top: 2rem;">
+      <h2 id="catalogue-heading">All certificates you can earn</h2>
+      <p>Every certificate below is real and earnable — finish the path, complete the practice set, pass the proctored exam. Search instead of scrolling.</p>
+      <label for="cert-search">Search certificates</label>
+      <input id="cert-search" class="input" type="search" autocomplete="off" placeholder="Search — try Python, React, Hard, SQL…">
+      <p id="cert-count" aria-live="polite"></p>
+      <div id="cert-catalogue" class="grid" aria-live="polite"></div>
+      <p><button type="button" id="cert-show-more" class="btn btn-primary">Show more</button></p>
+    </section>
   </main>
   <div id="app-footer"></div>
   <div id="toast-root"></div>

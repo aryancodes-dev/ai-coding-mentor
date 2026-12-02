@@ -40,7 +40,12 @@
 
   var PATH_LANG = {
     python: 'Python', c: 'C', cpp: 'C++', java: 'Java',
-    javascript: 'JavaScript', dsa: 'DSA', sql: 'SQL', web: 'Web Development'
+    javascript: 'JavaScript', dsa: 'DSA', sql: 'SQL',
+    /* v2.4.2: web used to map to 'Web Development', a language the
+       trainer has no questions for — its exam could never be unlocked.
+       The Web path is JavaScript at heart, so use that for levels. */
+    web: 'JavaScript', typescript: 'TypeScript', nodejs: 'Node.js', git: 'Git', html: 'HTML',
+    css: 'CSS', react: 'React', dbms: 'DBMS', os: 'Operating Systems'
   };
 
   function practiceDone(pathId, tier) {
@@ -399,6 +404,75 @@
     }
   }
 
+  /* v2.4.2 — catalogue of every earnable certificate, with search and
+     "Show more". The list is built from the real path data, so a new
+     path appears here automatically. Only 10 show at first; each tap
+     on Show more reveals 10 more. Status is honest: earned, under
+     review, in progress (lessons done), or not started. */
+  var catalogueShown = 10;
+  var catalogueQuery = '';
+  function catalogueEntries() {
+    var progress = ACM.progress.get();
+    var out = [];
+    getPathsData().forEach(function (path) {
+      var lessonIds = (path.lessons || []).map(function (l) { return l.id; });
+      var entry = (progress.paths && progress.paths[path.id]) || {};
+      var done = entry.lessons || [];
+      var allLessons = lessonIds.length > 0 && lessonIds.every(function (id) { return done.indexOf(id) !== -1; });
+      ['basic', 'hard'].forEach(function (tier) {
+        var rec = examRecord(path.id, tier);
+        var tierLabel = D.tiers[tier].label;
+        var status, action, actionHref;
+        if (rec && rec.status === 'passed' && rec.certificateId) {
+          status = 'Earned — see your certificate above.';
+          action = 'View certificate'; actionHref = 'certificate.html?id=' + encodeURIComponent(rec.certificateId);
+        } else if (rec && rec.status === 'under_review') {
+          status = 'Exam under review — the certificate appears here once the review passes.';
+          action = 'Open path'; actionHref = 'paths.html';
+        } else if (allLessons && practiceDone(path.id, tier)) {
+          status = 'Ready for the exam — all 8 lessons and the practice set are done.';
+          action = 'Take the exam'; actionHref = 'exam.html';
+        } else if (done.length > 0) {
+          status = done.length + ' of 8 lessons done.';
+          action = 'Continue learning'; actionHref = 'paths.html';
+        } else {
+          status = 'Not started.';
+          action = 'Start learning'; actionHref = 'paths.html';
+        }
+        out.push({
+          title: path.title + ' — ' + tierLabel,
+          search: (path.title + ' ' + tierLabel + ' ' + path.lang).toLowerCase(),
+          pass: tier === 'hard' ? 'Pass: 95% or more (19/20).' : 'Pass: 90% or more (18/20).',
+          status: status, action: action, actionHref: actionHref
+        });
+      });
+    });
+    return out;
+  }
+  function renderCatalogue() {
+    var wrap = document.getElementById('cert-catalogue');
+    var countEl = document.getElementById('cert-count');
+    var moreBtn = document.getElementById('cert-show-more');
+    if (!wrap) return;
+    var all = catalogueEntries();
+    var q = catalogueQuery.trim().toLowerCase();
+    var filtered = q ? all.filter(function (e) { return e.search.indexOf(q) !== -1; }) : all;
+    var visible = filtered.slice(0, catalogueShown);
+    var html = '';
+    visible.forEach(function (e) {
+      html += '<article class="card"><h3>' + ACM.esc(e.title) + '</h3>' +
+        '<p>' + ACM.esc(e.pass) + '</p>' +
+        '<p>' + ACM.esc(e.status) + '</p>' +
+        '<p><a class="btn btn-primary" href="' + ACM.esc(e.actionHref) + '">' + ACM.esc(e.action) + '</a></p></article>';
+    });
+    if (filtered.length === 0) {
+      html = '<p class="empty-state">No certificate matches "' + ACM.esc(catalogueQuery.trim()) + '". Try another word, for example Python, React or Hard.</p>';
+    }
+    wrap.innerHTML = html;
+    if (countEl) countEl.textContent = 'Showing ' + visible.length + ' of ' + filtered.length + ' certificates' + (q ? ' matching your search' : '') + ' (' + all.length + ' in total).';
+    if (moreBtn) moreBtn.hidden = filtered.length <= catalogueShown;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     ACM.nav.render();
     var claimCard = document.getElementById('claim-card');
@@ -434,6 +508,22 @@
       listEl.appendChild(note2);
     }
     renderCertificates();
+    renderCatalogue();
+    var searchInput = document.getElementById('cert-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        catalogueQuery = searchInput.value;
+        catalogueShown = 10;
+        renderCatalogue();
+      });
+    }
+    var moreBtn = document.getElementById('cert-show-more');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        catalogueShown += 10;
+        renderCatalogue();
+      });
+    }
     var params = new URLSearchParams(window.location.search);
     linkedId = params.get('id');
     if (linkedId) renderLinkedCertificate(linkedId);

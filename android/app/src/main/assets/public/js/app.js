@@ -354,6 +354,20 @@
         var logoutBtn = header.querySelector('[data-acm-logout]');
         if (logoutBtn) logoutBtn.addEventListener('click', function () { auth.logout(); });
       }
+      /* v2.4.2: the home page Pro card is a payment card too — tapping
+         ANYWHERE on it opens the pricing/payment page, just like the
+         Pro card on pricing.html. Clicks on the link inside still work. */
+      var homePro = document.getElementById('home-pro-card');
+      if (homePro) {
+        homePro.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.closest && t.closest('a, button')) return;
+          window.location.href = 'pricing.html';
+        });
+        homePro.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = 'pricing.html'; }
+        });
+      }
       if (footer) {
         var footLinks = PAGES.map(function (p) { return '<a href="' + p.href + '">' + esc(p.label) + '</a>'; }).join('');
         footer.innerHTML =

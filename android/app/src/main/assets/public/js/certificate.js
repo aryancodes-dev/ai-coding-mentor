@@ -18,6 +18,10 @@
   var D = (typeof ACM_CERT_DESIGN !== 'undefined') ? ACM_CERT_DESIGN : null;
   var shownIds = {};
   var linkedId = null;
+  /* v2.5.0 — ids of the certificates earned on this device, so the
+     typed claim name can be synced to the backend (see the save
+     handler below). The Verify page then shows the printed name. */
+  var earnedIds = [];
 
   function getLearnerName() {
     var saved = ACM.store.get('profile_name');
@@ -331,9 +335,13 @@
         return;
       }
       var tierKey = String(res.tier || '').toLowerCase() === 'hard' ? 'hard' : 'basic';
-      var name = getLearnerName();
+      /* v2.5.0 — the stored name is the truth: it is the name the
+         learner claimed (synced by the save handler below), or the
+         account name when nothing was claimed. The local name is only
+         a fallback for a certificate whose stored name is empty. */
+      var name = res.name || getLearnerName();
       var cert = {
-        name: name === 'Guest' ? (res.name || 'Learner') : name,
+        name: name === 'Guest' ? 'Learner' : name,
         pathTitle: res.path || '', tier: tierKey, tierLabel: D.tiers[tierKey].label,
         date: res.date || '', id: id
       };
@@ -352,6 +360,7 @@
     listEl.innerHTML = '';
     var shown = 0;
     shownIds = {};
+    earnedIds = [];
     var earned = [];
     var pending = [];
 
@@ -369,6 +378,7 @@
             date: rec.date || new Date().toISOString().slice(0, 10), id: rec.certificateId
           };
           shownIds[cert.id] = true;
+          earnedIds.push(cert.id);
           earned.push(cert.pathTitle + ' \u2014 ' + tierLabel);
           var card = document.createElement('div');
           card.className = 'cert-block';
@@ -490,7 +500,36 @@
         return;
       }
       ACM.store.set('profile_name', name);
-      ACM.toast('Name saved. Your certificates will use this name.');
+      /* v2.5.0 — sync the claimed name to the backend for every
+         certificate earned on this device, so the Verify page and the
+         email link show this name too (not the account name). The
+         local save already happened, so the printed certificate is
+         right even if the server cannot be reached right now. */
+      if (earnedIds.length > 0 && ACM.api && ACM.api.post) {
+        var pending = earnedIds.length;
+        var failed = 0;
+        earnedIds.forEach(function (id) {
+          ACM.api.post('/api/cert/' + encodeURIComponent(id) + '/name', { name: name })
+            .then(function (res) {
+              if (!res || res.ok !== true) failed += 1;
+              pending -= 1;
+              if (pending === 0) {
+                ACM.toast(failed === 0
+                  ? 'Name saved. Your certificates will use this name.'
+                  : 'Name saved on this device. The server could not be reached, so the name on already-issued certificates will update the next time you save it while online.');
+              }
+            })
+            .catch(function () {
+              failed += 1;
+              pending -= 1;
+              if (pending === 0) {
+                ACM.toast('Name saved on this device. The server could not be reached, so the name on already-issued certificates will update the next time you save it while online.');
+              }
+            });
+        });
+      } else {
+        ACM.toast('Name saved. Your certificates will use this name.');
+      }
       renderCertificates();
       if (linkedId) renderLinkedCertificate(linkedId);
     });

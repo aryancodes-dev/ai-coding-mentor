@@ -1,4 +1,4 @@
-/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.2).
+/* AI Coding Mentor — Strict anti-cheat exam page (v2.5.0).
    Login REQUIRED (redirects to auth.html when not logged in).
    Practice set must be completed before the exam unlocks.
    v2.4.1: exams are FREE — no Pro plan needed. 20 questions per

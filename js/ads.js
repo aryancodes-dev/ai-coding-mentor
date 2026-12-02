@@ -1,9 +1,15 @@
-/* AI Coding Mentor — Ads (v2.4.1).
+/* AI Coding Mentor — Ads (v2.5.0).
    Free users see an ad after every 3rd lesson; Pro users see none.
-   HOW TO CONNECT REAL ADS (Aryan): set provider to 'adsense' below
-   and fill in client + slot + probeUrl once you have an AdSense
-   account. Until then each slot shows an honest "Advertisement"
-   placeholder — never a fake ad for a fake product.
+   HOW TO CONNECT REAL ADS (Aryan): set the three ACM_ADS_* env vars
+   on the backend in Render (ACM_ADS_PROVIDER=adsense,
+   ACM_ADS_CLIENT=ca-pub-..., ACM_ADS_SLOT=1234567890) and the site
+   picks them up by itself — no new upload needed. The built-in
+   ADS_CONFIG below is only the fallback for when the backend has
+   nothing configured (or cannot be reached): until then each slot
+   shows an honest "Advertisement" placeholder — never a fake ad for
+   a fake product. The publisher ID and slot ID are public values
+   (they appear in page HTML on every AdSense site); no secret ever
+   lives in this file.
    AD BLOCKERS: a free user with an ad blocker (browser extension or
    DNS-based blocking) sees a full-screen wall and cannot use the
    site until the blocker is off for this site. Pro users are never
@@ -22,7 +28,10 @@
 (function () {
   'use strict';
 
-  /* ---- CONFIG: paste your ad network details here ---- */
+  /* ---- CONFIG: built-in fallback (used when the backend has no ad
+     settings, or cannot be reached). Aryan: do NOT paste AdSense IDs
+     here — set ACM_ADS_PROVIDER / ACM_ADS_CLIENT / ACM_ADS_SLOT in
+     Render instead, and the backend serves them to this file. ---- */
   var ADS_CONFIG = {
     provider: null,   // null (placeholder) | 'adsense'
     client: '',       // AdSense publisher ID, e.g. 'ca-pub-XXXXXXXXXXXXXXXX'
@@ -32,6 +41,71 @@
        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' */
     probeUrl: ''
   };
+
+  /* v2.5.0 — remote config: the backend's /api/ads-config wins over
+     the built-in config above, so real ads can be switched on from
+     Render with no new upload. The fetch has a 2.5-second deadline:
+     a sleeping free backend must never hold the ad slots hostage.
+     Until the config settles, no slot is filled — the page content
+     is unaffected, the slots are just empty boxes for a moment. */
+  var activeConfig = ADS_CONFIG;
+  var configReady = false;
+  var readyQueue = [];
+  var REMOTE_TIMEOUT_MS = 2500;
+
+  function whenReady(fn) {
+    if (configReady) { try { fn(); } catch (e) { /* ignore */ } return; }
+    readyQueue.push(fn);
+  }
+
+  function resolveConfig(cfg) {
+    if (cfg && cfg.provider === 'adsense' && cfg.client && cfg.slot) {
+      activeConfig = {
+        provider: 'adsense',
+        client: String(cfg.client),
+        slot: String(cfg.slot),
+        probeUrl: cfg.probeUrl || 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+      };
+    }
+    configReady = true;
+    var queue = readyQueue;
+    readyQueue = [];
+    queue.forEach(function (fn) { try { fn(); } catch (e) { /* ignore */ } });
+  }
+
+  function loadRemoteConfig() {
+    var done = false;
+    function finish(cfg) { if (!done) { done = true; resolveConfig(cfg); } }
+    setTimeout(function () { finish(null); }, REMOTE_TIMEOUT_MS);
+    try {
+      if (window.ACM && ACM.api && ACM.api.get) {
+        ACM.api.get('/api/ads-config').then(function (res) {
+          finish(res && res.ok ? res : null);
+        }).catch(function () { finish(null); });
+      } else {
+        finish(null);
+      }
+    } catch (e) {
+      finish(null);
+    }
+  }
+
+  /* v2.5.0 — load the AdSense library once, only when real ads are
+     configured. Without this script the <ins> tag below renders
+     nothing: earlier versions created the tag but never loaded the
+     library, so no real ad could ever have shown. */
+  var adsenseScriptLoaded = false;
+  function ensureAdsenseScript(client) {
+    if (adsenseScriptLoaded) return;
+    adsenseScriptLoaded = true;
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      s.setAttribute('crossorigin', 'anonymous');
+      document.head.appendChild(s);
+    } catch (e) { /* ad failed to load; the label stays */ }
+  }
 
   /* Pages where the blocker wall never runs (see header). */
   var WALL_EXCLUDED = ['exam.html', 'certificate.html', 'verify.html', 'auth.html'];
@@ -74,10 +148,11 @@
     if (isPro()) { el.remove(); return; }
     el.setAttribute('data-ad-filled', '1');
     schedulePopupAfterAd(el);
-    if (ADS_CONFIG.provider === 'adsense' && ADS_CONFIG.client && ADS_CONFIG.slot) {
+    if (activeConfig.provider === 'adsense' && activeConfig.client && activeConfig.slot) {
+      ensureAdsenseScript(activeConfig.client);
       el.innerHTML = '<span class="ad-label">Advertisement</span>' +
-        '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(ADS_CONFIG.client) +
-        '" data-ad-slot="' + esc(ADS_CONFIG.slot) +
+        '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(activeConfig.client) +
+        '" data-ad-slot="' + esc(activeConfig.slot) +
         '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ad failed to load; label stays */ }
     } else {
@@ -87,6 +162,9 @@
   }
 
   function fillAllSlots() {
+    /* v2.5.0: never fill before the config settles — a slot filled
+       with the placeholder cannot be re-filled with a real ad. */
+    if (!configReady) return;
     var slots = document.querySelectorAll('[data-ad-slot]');
     for (var i = 0; i < slots.length; i++) fillSlot(slots[i]);
   }
@@ -103,7 +181,7 @@
     var finished = false;
     var baitBlocked = false;
     var probeBlocked = false;
-    var probePending = !!ADS_CONFIG.probeUrl;
+    var probePending = !!activeConfig.probeUrl;
 
     function finish() {
       if (finished) return;
@@ -129,7 +207,7 @@
       var timedOut = false;
       var timer = setTimeout(function () { timedOut = true; probeBlocked = true; finish(); }, 3000);
       try {
-        fetch(ADS_CONFIG.probeUrl, { mode: 'no-cors', cache: 'no-store' }).then(function () {
+        fetch(activeConfig.probeUrl, { mode: 'no-cors', cache: 'no-store' }).then(function () {
           if (!timedOut) { clearTimeout(timer); probeBlocked = false; }
         }).catch(function () {
           if (!timedOut) { clearTimeout(timer); probeBlocked = true; }
@@ -263,7 +341,12 @@
   }
 
   function init() {
-    fillAllSlots();
+    /* v2.5.0: fetch the remote ad config first (2.5s deadline), then
+       fill the slots with whichever config won. The popup timer and
+       the lesson-slot observer run as before; the blocker wall waits
+       for the config too, so its probe URL is the real one. */
+    loadRemoteConfig();
+    whenReady(fillAllSlots);
     /* Lesson slots are rendered dynamically (paths.js), so watch for
        new slots and fill them as they appear. */
     try {
@@ -275,7 +358,7 @@
       setTimeout(maybeShowPopup, POPUP_DELAY_MS);
     }
     if (WALL_EXCLUDED.indexOf(currentPage()) !== -1) return;
-    setTimeout(runCheck, 600);
+    whenReady(function () { setTimeout(runCheck, 600); });
   }
 
   if (typeof window.ACM === 'undefined') window.ACM = {};

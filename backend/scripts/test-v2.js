@@ -1,7 +1,7 @@
-// scripts/test-v2.js — smoke tests for the v2.0.0 backend additions.
+// scripts/test-v2.js — smoke tests for the v2.1.0 backend additions.
 // Uses only node built-ins (http, assert, crypto). Starts the real
 // server on a test port with an in-memory SQLite database, then checks:
-//   1. GET /api/health returns version 2.0.0
+//   1. GET /api/health returns version 2.1.0
 //   2. POST /api/ai with no server key answers offline (guest + authed),
 //      never leaks a key, and never invents a fake live answer
 //   3. Exam start returns questions WITHOUT the answer field; a second
@@ -26,6 +26,11 @@
 //  10. Admin endpoints: 403 for a normal user, 200 with real counts
 //      for the admin (ADMIN_EMAIL); /api/admin/attempts lists the
 //      attempts with cheat flags
+//  11. (v2.5.0) POST /api/cert/:id/name: owner only — 401 without auth,
+//      403 for another user, 404 for a made-up id, 400 for a bad name;
+//      after a rename, GET /api/cert/verify/:id shows the claimed name
+//  12. (v2.5.0) GET /api/ads-config: unconfigured -> provider null;
+//      with ACM_ADS_* env vars set -> the public AdSense ids
 // The review delay is 100 ms here (ACM_REVIEW_DELAY_MS), so the
 // review worker can run immediately. The tests read the server's own
 // in-memory database to get the shuffled correct answers and to move
@@ -111,12 +116,12 @@ async function run() {
   const ok = (name) => { passed += 1; console.log('[test-v2] PASS ' + name); };
 
   try {
-    // 1. Health v2.0.0
+    // 1. Health v2.1.0
     let r = await request(port, 'GET', '/api/health');
     assert.strictEqual(r.status, 200);
-    assert.strictEqual(r.body.version, '2.0.0');
+    assert.strictEqual(r.body.version, '2.1.0');
     assert.deepStrictEqual(r.body.apps, ['ai-coding-mentor']);
-    ok('health v2.0.0');
+    ok('health v2.1.0');
 
     const adminToken = await register(port, 'Admin User', 'admin@example.com');
     const token = await register(port, 'Test User', 'test@example.com');
@@ -203,6 +208,25 @@ async function run() {
     r = await request(port, 'GET', '/api/cert/verify/AICM-2099-9999');
     assert.strictEqual(r.body.valid, false, 'made-up certificate id is invalid');
     ok('cert verify valid + invalid');
+
+    // 6b. Claimed certificate name (v2.5.0): the owner can set the
+    // printed name; anyone else cannot; verify then shows it.
+    r = await request(port, 'POST', '/api/cert/' + certId + '/name', { name: 'Test Learner' });
+    assert.strictEqual(r.status, 401, 'name change without auth is 401');
+    r = await request(port, 'POST', '/api/cert/' + certId + '/name', { name: 'Test Learner' }, token2);
+    assert.strictEqual(r.status, 403, 'another user cannot rename this certificate');
+    r = await request(port, 'POST', '/api/cert/AICM-2099-9999/name', { name: 'Test Learner' }, token);
+    assert.strictEqual(r.status, 404, 'made-up certificate id is 404');
+    r = await request(port, 'POST', '/api/cert/' + certId + '/name', { name: 'X' }, token);
+    assert.strictEqual(r.status, 400, 'a 1-character name is 400');
+    r = await request(port, 'POST', '/api/cert/' + certId + '/name', { name: 'Test Learner' }, token);
+    assert.strictEqual(r.status, 200, 'owner rename status ' + r.raw);
+    assert.strictEqual(r.body.ok, true);
+    assert.strictEqual(r.body.name, 'Test Learner');
+    r = await request(port, 'GET', '/api/cert/verify/' + certId);
+    assert.strictEqual(r.body.valid, true);
+    assert.strictEqual(r.body.name, 'Test Learner', 'verify shows the claimed name');
+    ok('cert claimed name (owner only, verify shows it)');
 
     // 7a. Wrong-but-varied answers -> failed, 'score below pass mark'
     r = await request(port, 'POST', '/api/exam/start', { path: 'python', tier: 'Hard' }, token);
@@ -294,6 +318,27 @@ async function run() {
     assert.strictEqual(r.body.certificates.length, 1);
     assert.strictEqual(r.body.certificates[0].id, certId);
     ok('admin overview/attempts/certificates');
+
+    // 11. Ads config (v2.5.0): unconfigured -> placeholder; configured
+    // via env vars -> the public AdSense ids (never a secret).
+    r = await request(port, 'GET', '/api/ads-config');
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.body.ok, true);
+    assert.strictEqual(r.body.provider, null, 'no ads configured yet');
+    process.env.ACM_ADS_PROVIDER = 'adsense';
+    process.env.ACM_ADS_CLIENT = 'ca-pub-1234567890123456';
+    process.env.ACM_ADS_SLOT = '1234567890';
+    r = await request(port, 'GET', '/api/ads-config');
+    assert.strictEqual(r.body.provider, 'adsense');
+    assert.strictEqual(r.body.client, 'ca-pub-1234567890123456');
+    assert.strictEqual(r.body.slot, '1234567890');
+    assert.ok(r.body.probeUrl.indexOf('pagead2.googlesyndication.com') !== -1, 'probe url is the AdSense library');
+    delete process.env.ACM_ADS_PROVIDER;
+    delete process.env.ACM_ADS_CLIENT;
+    delete process.env.ACM_ADS_SLOT;
+    r = await request(port, 'GET', '/api/ads-config');
+    assert.strictEqual(r.body.provider, null, 'config is off again after the env vars are removed');
+    ok('ads config (unconfigured + configured via env)');
 
     console.log('[test-v2] ALL ' + passed + ' SMOKE TESTS PASSED');
   } finally {

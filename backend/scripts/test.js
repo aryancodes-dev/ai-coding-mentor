@@ -67,7 +67,7 @@ async function run() {
     assert.strictEqual(r.status, 200, 'health status');
     assert.strictEqual(r.body.ok, true, 'health ok');
     assert.strictEqual(r.body.status, 'alive', 'health status field');
-    assert.strictEqual(r.body.version, '2.0.0', 'health version');
+    assert.strictEqual(r.body.version, '2.1.0', 'health version');
     assert.deepStrictEqual(r.body.apps, ['ai-coding-mentor'], 'health apps');
     console.log('[test] PASS health');
 

@@ -22,7 +22,7 @@ function escapeHtml(s) {
 // link is shown — never a guessed or fake URL.
 function resultEmail({ name, path, tier, score, total, passed, reason, certificateId }) {
   const siteUrl = (process.env.ACM_SITE_URL || '').replace(/\/$/, '');
-  const verifyUrl = (process.env.ACM_PUBLIC_URL || 'https://ai-coding-mentor-backend.onrender.com')
+  const verifyUrl = (process.env.ACM_PUBLIC_URL || 'https://ai-coding-mentor-backend-2w8r.onrender.com')
     .replace(/\/$/, '') + '/api/cert/verify/' + encodeURIComponent(certificateId || '');
   const downloadUrl = certificateId && siteUrl
     ? siteUrl + '/certificate.html?id=' + encodeURIComponent(certificateId) : null;

@@ -4,7 +4,7 @@
 
 ### Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, and certificates you actually earn.
 
-![Version](https://img.shields.io/badge/version-2.0.0-indigo)
+![Version](https://img.shields.io/badge/version-2.5.0-indigo)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![PWA](https://img.shields.io/badge/PWA-installable-blue)
 ![Pro](https://img.shields.io/badge/Pro-%E2%82%B989%2Fmonth-orange)
@@ -13,7 +13,7 @@
 
 **Live site:** https://aryancodes-dev.github.io/ai-coding-mentor/
 
-**Backend:** own Node.js + Express + SQLite backend (Render free tier) — `https://ai-coding-mentor-backend.onrender.com`
+**Backend:** own Node.js + Express + SQLite backend (Render free tier) — `https://ai-coding-mentor-backend-2w8r.onrender.com`
 
 </div>
 
@@ -50,17 +50,32 @@ Everything works **on your device** — guest mode needs no account at all. Log 
 
 ---
 
+## ✨ What is NEW in v2.5.0 (final release)
+
+| # | New in v2.5.0 | What changed |
+|---|-----------|--------------|
+| 1 | **16 learning paths, 128 lessons** | 8 new paths added: **TypeScript, Node.js, Git & GitHub, HTML, CSS, React, DBMS, Operating Systems** — 16 paths × 8 lessons = 128 lessons. |
+| 2 | **Trainer grown to 765 questions** | 30 new predict-the-output questions per new path (10 per level × 3 levels). Every code answer verified by running the code. |
+| 3 | **640 exam questions** | 40 per new path (20 Basic + 20 Hard), all verified by running the code where runnable. |
+| 4 | **80 mock tests, 400 questions** | Every path now has all 5 levels (Easy → Extraordinary), 5 questions in 10 minutes each. |
+| 5 | **32 real certificates** | 16 paths × Basic + Hard. No certificate is ever faked or invented. |
+| 6 | **Certificate name sync** | The name you type when claiming a certificate is now stored on the certificate itself — the **Verify** page and the email link show the printed name, not just the account name. |
+| 7 | **Ads switch on without a re-upload** | Set `ACM_ADS_PROVIDER=adsense`, `ACM_ADS_CLIENT` and `ACM_ADS_SLOT` in Render and real AdSense ads start showing — the site reads them from the backend (`GET /api/ads-config`). Until then the honest placeholder stays. |
+| 8 | **Backend 2.1.0** | 13 smoke tests pass (`npm test` in `backend/`), including the new certificate-name and ads-config endpoints. |
+
+---
+
 ## Features
 
 | # | Feature | What you get |
 |---|---------|--------------|
 | 1 | **Level Test** | 15 real questions (Python, C, Java, JavaScript, DSA / logic). Places you as **Beginner / Intermediate / Advanced** and recommends your starting practice level. |
-| 2 | **Learning Paths** | **8 paths — Python, C, C++, Java, JavaScript, DSA, SQL, Web Development** — 64 lessons total (8 per path). Each lesson: concept + real example code + a check question. Progress saved. |
+| 2 | **Learning Paths** | **16 paths — Python, C, C++, Java, JavaScript, DSA, SQL, Web Development, TypeScript, Node.js, Git & GitHub, HTML, CSS, React, DBMS, Operating Systems** — 128 lessons total (8 per path). Each lesson: concept + real example code + a check question. Progress saved. |
 | 3 | **AI Mentor** | Ask any coding doubt in **English or Hinglish**. The backend calls Groq first, then Gemini, using the platform's own keys. No key, or both fail? An honest **offline mentor** answers from a curated knowledge base — and says so. It never invents answers. |
-| 4 | **Predict-the-Output Trainer** | **525 real snippets** — 15 per language per level, 7 languages (Python, C, C++, Java, JavaScript, DSA, SQL) × 5 levels (Easy / Intermediate / Hard / Pro / Extraordinary). Guess the output, then see the verified answer and why. |
+| 4 | **Predict-the-Output Trainer** | **765 real snippets** — 30 per path (10 per level × 3 levels: Easy / Intermediate / Hard) across 16 paths. Guess the output, then see the verified answer and why. |
 | 5 | **Code Playground** | Run real code in the browser: **JavaScript natively**, **Python via Skulpt**. **C / Java / C++ are editor-only, labelled honestly** (no fake execution). SQL runs via SQLite inside the lessons. |
 | 6 | **Project Builder** | **6 guided, completable projects** — steps + starter code + checklist. |
-| 7 | **Mock Tests** | **40 timed tests × 5 questions** — 8 paths × 5 levels, **10 minutes each**, score + review. |
+| 7 | **Mock Tests** | **80 timed tests × 5 questions** — 16 paths × 5 levels, **10 minutes each**, score + review. |
 | 8 | **Certificate Exam (anti-cheat)** | Login required, fullscreen required, **3 strikes** for tab-switch / blur / resize, copy / paste / right-click / PrintScreen blocked, email watermark, **desktop-only**, **2-hour backend review**, no instant result. Pass: **Basic 90%, Hard 95%**. |
 | 9 | **Certificates + Verify** | **Basic + Hard certificates per path**, issued only after lessons + practice + a passed, reviewed exam. Design matches Aryan's sample template: white + royal blue + black, **"Software Engineer Certificate"**, his chosen style-10 signature image on the left, gold seal on the right. ID format `AICM-YYYY-NNNN` (e.g. `AICM-2026-0001`). Anyone can check a certificate on the public **Verify** page. |
 | 10 | **Floating AI assistant** | Bottom-right button on **every page** — fullscreen AI chat, anywhere in the platform. |
@@ -178,12 +193,12 @@ ai-coding-mentor/                          (repo root = GitHub Pages site)
 ├── index.html            Home + onboarding + FAQ
 ├── auth.html             Login / Register / Gmail OTP
 ├── level-test.html       15-question placement test
-├── paths.html            8 learning paths, 64 lessons
+├── paths.html            16 learning paths, 128 lessons
 ├── mentor.html           AI mentor chat
-├── trainer.html          Predict-the-output trainer (525 questions)
+├── trainer.html          Predict-the-output trainer (765 questions)
 ├── playground.html       Code playground (JS / Python / C / Java / C++ / SQL)
 ├── projects.html         6 guided projects
-├── mock.html             40 timed mock tests
+├── mock.html             80 timed mock tests
 ├── exam.html             Strict anti-cheat certificate exam
 ├── dashboard.html        Streak, progress, mock + exam history
 ├── settings.html         Profile, theme, data, Pro (no backend URL, no AI keys)
@@ -204,12 +219,12 @@ ai-coding-mentor/                          (repo root = GitHub Pages site)
 │   ├── community.js      certificate.js, verify.js, pricing.js
 │   └── (17 js files, one per page/feature — see listing above)
 ├── data/
-│   ├── paths-data.js     8 paths × 8 lessons
+│   ├── paths-data.js     16 paths × 8 lessons
 │   ├── level-data.js     15 level-test questions
 │   ├── mentor-kb.js      Offline mentor knowledge base
-│   ├── trainer-data.js   525 verified output-prediction questions
+│   ├── trainer-data.js   765 verified output-prediction questions
 │   ├── projects-data.js  6 projects
-│   ├── mock-data.js      40 mock tests × 5 questions
+│   ├── mock-data.js      80 mock tests × 5 questions
 │   └── certificate-design.js   THE one file for certificate design
 ├── assets/               icon.svg, icon-192.png, icon-512.png, signature-aryan.png
 ├── manifest.webmanifest  PWA manifest
@@ -300,10 +315,13 @@ All values below are **placeholders** — put your own real values in. Never com
 | `GEMINI_API_KEY` | Platform's own Gemini key (fallback after Groq) | From https://aistudio.google.com/app/apikey — leave empty for offline-only AI. |
 | `RAZORPAY_KEY_ID` | Razorpay Key ID (Pro payments) | From your Razorpay dashboard → Settings → API Keys. Leave empty and payments answer `payments_not_configured`. |
 | `RAZORPAY_KEY_SECRET` | Razorpay Key Secret (Pro payments) | Same place as above. **Never** put it in frontend code. |
+| `ACM_ADS_PROVIDER` | Ad provider: `adsense` to switch real ads on, empty for the placeholder | `adsense` (v2.5.0, optional). |
+| `ACM_ADS_CLIENT` | AdSense publisher ID (public value) | `ca-pub-XXXXXXXXXXXXXXXX` (v2.5.0, optional). |
+| `ACM_ADS_SLOT` | AdSense ad slot ID (public value) | `1234567890` (v2.5.0, optional). |
 | `ADMIN_EMAIL` | Email of the admin user — only this user can call `/api/admin/*` | `your-email@gmail.com` (leave empty = nobody is admin). |
 | `ACM_REVIEW_DELAY_MS` | How long an exam waits in review after submit, in ms | `7200000` (2 hours). Shorter values are for testing only. |
 | `ACM_SITE_URL` | Frontend origin, used for the certificate link in the result email | `https://aryancodes-dev.github.io/ai-coding-mentor` |
-| `ACM_PUBLIC_URL` | Public backend origin, used for the certificate verify link in the result email | `https://ai-coding-mentor-backend.onrender.com` |
+| `ACM_PUBLIC_URL` | Public backend origin, used for the certificate verify link in the result email | `https://ai-coding-mentor-backend-2w8r.onrender.com` |
 | `NODE_ENV` | `production` on Render | `production` |
 
 > **Free Render disks are ephemeral:** the SQLite file resets when the service redeploys or restarts. That is expected on the free tier and is fine for testing — but do not treat free-tier data as permanent. Real users need a permanent database later (a paid Render persistent disk, or an external database). The free service also **sleeps after ~15 minutes idle** — the first tap after a break takes 30–60 seconds to wake up.
@@ -312,7 +330,7 @@ All values below are **placeholders** — put your own real values in. Never com
 
 | Endpoint | Method | Auth | What it does |
 |----------|--------|------|--------------|
-| `/api/health` | GET | — | `{ok:true, status:'alive', version:'2.0.0', apps:['ai-coding-mentor']}` |
+| `/api/health` | GET | — | `{ok:true, status:'alive', version:'2.1.0', apps:['ai-coding-mentor']}` |
 | `/api/auth/request-otp` | POST | — | Sends a 6-digit OTP by email (10-min expiry). Answers `Email not configured` if SMTP is empty. |
 | `/api/auth/verify-otp` | POST | — | Verifies OTP → `{token, user}` |
 | `/api/auth/register` | POST | — | Name + email + password → `{token, user}` |
@@ -320,11 +338,14 @@ All values below are **placeholders** — put your own real values in. Never com
 | `/api/progress` | GET / POST | Bearer | Get / save progress JSON |
 | `/api/leaderboard` | GET | — | Top learners from real stored progress |
 | `/api/notes` | GET / POST | Bearer | Saved doubts / notes |
-| `/api/ai/ask` | POST | Bearer | Live AI mentor (Groq → Gemini → offline fallback, 20 live/day) |
+| `/api/ai` | POST | Bearer | Live AI mentor (Groq → Gemini → offline fallback, 20 live/day) |
+| `/api/ai/status` | GET | — | Key health check — set/length/space/prefix only, never a key value |
+| `/api/ads-config` | GET | — | Public ad settings from env vars (v2.5.0) |
 | `/api/exam/start` | POST | Bearer | Starts a certificate exam attempt |
 | `/api/exam/event` | POST | Bearer | Reports an anti-cheat event (tab / blur / resize) |
 | `/api/exam/submit` | POST | Bearer | Submits the exam → goes to the 2-hour review queue |
 | `/api/cert/verify` | GET | — | Public certificate verification by ID |
+| `/api/cert/:id/name` | POST | Bearer | Store the learner's claimed name on their own certificate (v2.5.0) |
 | `/api/pro/order` | POST | Bearer | Creates a Razorpay order (₹89/month) — `payments_not_configured` if keys are empty |
 | `/api/pro/verify` | POST | Bearer | Verifies a Razorpay payment |
 | `/api/pro/webhook` | POST | — | Razorpay webhook (raw-body signature check) |
@@ -348,7 +369,7 @@ Full step-by-step: see **`ai-coding-mentor-v2-deploy.md`** (next to the zip).
 
 ## Render deploy
 
-`backend/render.yaml` is a one-click Blueprint: New → Web Service → pick the repo → Render reads this file. It sets the service name `ai-coding-mentor-backend`, plan `free`, build `npm install`, start `node server.js`, generates `JWT_SECRET`, and sets `NODE_ENV=production`, SMTP host/port, `ACM_REVIEW_DELAY_MS=7200000` and `ACM_PUBLIC_URL`. Add the remaining env vars (`SMTP_USER`, `SMTP_PASS`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_EMAIL`) in the Render dashboard — never in this file.
+`backend/render.yaml` is a one-click Blueprint: New → Web Service → pick the repo → Render reads this file. It sets the service name `ai-coding-mentor-backend`, plan `free`, build `npm install`, start `node server.js`, generates `JWT_SECRET`, and sets `NODE_ENV=production`, SMTP host/port, `ACM_REVIEW_DELAY_MS=7200000` and `ACM_PUBLIC_URL`. Add the remaining env vars (`SMTP_USER`, `SMTP_PASS`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_EMAIL`, and optionally `ACM_ADS_PROVIDER` / `ACM_ADS_CLIENT` / `ACM_ADS_SLOT` for real ads) in the Render dashboard — never in this file.
 
 ---
 

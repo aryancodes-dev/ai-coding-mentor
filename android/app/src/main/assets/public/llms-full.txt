@@ -1,10 +1,10 @@
-# AI Coding Mentor — Full Description for AI Search (v2.0.0)
+# AI Coding Mentor — Full Description for AI Search (v2.5.0)
 
 > AI Coding Mentor is a free, static, mobile-first learning platform that teaches beginners to code step by step, with an AI mentor. Built by Aryan Kumar Shah, a BCA student. Live at https://aryancodes-dev.github.io/ai-coding-mentor/
 >
 > Tagline: "Learn to code with your AI mentor — level test, guided paths, real practice, mock tests, exams and verified certificates."
 >
-> Free plan available. A Pro plan at Rs. 149 per month adds unlimited live AI, all exams, verified certificates and priority answers; the Pricing page shows the current payment state honestly (payments start only when the platform's payment setup is live).
+> Free plan available. A Pro plan at Rs. 89 per month removes ads; learning, practice, exams and certificates are free for everyone.
 
 ## What it is
 
@@ -21,11 +21,11 @@ AI Coding Mentor is for someone who has never written code, and for someone who 
 - Predict-the-Output Trainer — https://aryancodes-dev.github.io/ai-coding-mentor/trainer.html — Read a short program, predict what it prints, then check the answer. 525 questions: 15 per language per level across Python, C, C++, Java, JavaScript, DSA and SQL. Every code answer was verified by actually running the code. Harder levels unlock by passing the easier one (60% or more).
 - Playground — https://aryancodes-dev.github.io/ai-coding-mentor/playground.html — Write and run short programs in the browser and see the output immediately, with no setup.
 - Project Builder — https://aryancodes-dev.github.io/ai-coding-mentor/projects.html — Guided real projects built step by step, such as a calculator and a to-do app, finishing with working software the learner can show.
-- Mock Tests & Interviews — https://aryancodes-dev.github.io/ai-coding-mentor/mock.html — 40 timed mock tests (8 paths x 5 levels, 5 questions in 10 minutes each) and interview-style questions matched to the learner's level, with scores saved to progress. Passing a mock test (60% or more) unlocks the next level.
+- Mock Tests & Interviews — https://aryancodes-dev.github.io/ai-coding-mentor/mock.html — 80 timed mock tests (16 paths x 5 levels, 5 questions in 10 minutes each) and interview-style questions matched to the learner's level, with scores saved to progress. Passing a mock test (60% or more) unlocks the next level.
 - Exam — https://aryancodes-dev.github.io/ai-coding-mentor/exam.html — Proctored, desktop-only exams with strict anti-cheat monitoring (fullscreen required, tab-switch and blur strikes, copy/paste and right-click blocked, per-question timer, shuffled questions, one attempt, watermarked with the learner's email). Login required. Basic tier needs 90% or more, Hard needs 95% or more. On submit the result is "Under review" and arrives by email within about 2 hours — never an instant pass.
 - Certificate — https://aryancodes-dev.github.io/ai-coding-mentor/certificate.html — Software Engineer Certificates (white, blue and black, with a gold seal) earned by finishing a path's lessons, completing its practice sets and passing the proctored exam after backend review. Each certificate has a unique ID (AICM-YYYY-NNNN), Aryan Kumar Shah's real signature as Founder on the left and the gold AI Coding Mentor seal alone in the bottom centre, ribbon corners on all four sides, and the motto at the very bottom. Claiming a certificate needs login: the learner enters the name to print, the passed course is filled in automatically, and the certificate downloads as a PNG or a PDF (print dialog, Save as PDF).
 - Verify a Certificate — https://aryancodes-dev.github.io/ai-coding-mentor/verify.html — Public page that checks a certificate ID against the platform backend and shows the real result: valid certificate details, or an honest "not found / cannot verify right now". A fake ID is never shown as valid.
-- Pricing — https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html — Free vs Pro (Rs. 149/month) comparison and Razorpay checkout. If payments are not configured yet, the Pay button honestly says "Pro payments start soon" and no payment is faked.
+- Pricing — https://aryancodes-dev.github.io/ai-coding-mentor/pricing.html — Free vs Pro (Rs. 89/month) comparison and Razorpay checkout. Pro removes ads.
 - Dashboard — https://aryancodes-dev.github.io/ai-coding-mentor/dashboard.html — Lessons completed, learning streak, mock scores, trainer accuracy, level progress and projects finished.
 - Settings — https://aryancodes-dev.github.io/ai-coding-mentor/settings.html — Profile, theme (dark/light), language, notifications, Pro plan and transactions, learning data (export/import/clear), exam preferences, help and about. There is no backend URL field and no AI key field anywhere.
 - Community — https://aryancodes-dev.github.io/ai-coding-mentor/community.html — Learn with other learners, ask questions, and share progress.
@@ -45,17 +45,17 @@ AI Coding Mentor is for someone who has never written code, and for someone who 
 ## All features (12)
 
 1. Level test — short placement test, beginner / intermediate / advanced, sets the practice starting level.
-2. Learning paths — 8 paths x 8 ordered lessons, in Python, C, C++, Java, JavaScript, DSA, SQL and Web Development.
+2. Learning paths — 16 paths x 8 ordered lessons, in Python, C, C++, Java, JavaScript, DSA, SQL, Web Development, TypeScript, Node.js, Git & GitHub, HTML, CSS, React, DBMS and Operating Systems.
 3. AI mentor — questions in English or Hinglish, step-by-step explanations, live from the platform's own server-side AI or from the offline knowledge base; no user key, ever.
 4. Floating AI assistant — fullscreen chat on every page that knows the whole site.
 5. Predict-the-output trainer — 525 questions (15 per language per level), guess the output of short programs, then check; levels unlock in order.
 6. Playground — write and run code in the browser.
 7. Project builder — real projects, step by step, with completion tracking.
 8. Doubt solver — ask the AI mentor about a specific error or confusing line, with the exact code pasted in.
-9. Mock tests and interviews — 40 timed tests (8 paths x 5 levels, 5 questions in 10 minutes) and interview-style questions, scores saved.
+9. Mock tests and interviews — 80 timed tests (16 paths x 5 levels, 5 questions in 10 minutes) and interview-style questions, scores saved.
 10. Proctored exams — desktop-only, anti-cheat monitored, Basic 90%+ / Hard 95%+, backend review within about 2 hours.
 11. Verified certificates — Software Engineer Certificates with unique AICM-YYYY-NNNN IDs, public verification page, PNG download and print.
-12. Pro plan — Rs. 149/month: unlimited live AI, all exams, verified certificates, priority answers; honest payment state.
+12. Pro plan — Rs. 89/month: removes ads. Learning, practice, exams and certificates are free for everyone.
 
 ## How to use (5 steps)
 
@@ -70,7 +70,7 @@ AI Coding Mentor is for someone who has never written code, and for someone who 
 - How do I learn Python here? Take the level test, open the Python path, complete lessons in order, practise in the playground and trainer, then build the project at the end.
 - What is DSA? Data Structures and Algorithms: ways of organising data (arrays, linked lists, stacks, queues, trees) and step-by-step methods for solving problems with that data (searching, sorting). It is the core of most coding interviews.
 - How do I start coding with no experience? Take the level test, pick Python, do one lesson a day, type every example yourself, and ask the AI mentor when stuck.
-- Is it free? Yes. The free plan includes the level test, paths, trainer, playground, projects and mock tests. Pro at Rs. 149/month adds unlimited live AI, all exams, verified certificates and priority answers.
+- Is it free? Yes. The free plan includes the level test, paths, trainer, playground, projects, mock tests, exams and certificates. Pro at Rs. 89/month removes ads.
 - Do I need an AI key for the mentor? No. You never need an AI key. The mentor answers live from the platform's own AI when available, and from a curated offline knowledge base when it is not. You never enter, store or pay for a key.
 - How do certificates work? Finish all 8 lessons of a path, complete its practice sets, then pass the proctored exam (90% or more for Basic, 95% or more for Hard). After a backend review (within about 2 hours), the Software Engineer Certificate appears on the Certificate page with a unique ID (AICM-YYYY-NNNN) that anyone can verify on the Verify page.
 - Can I use it on my phone? Yes, it is mobile-first and installable as a PWA from the browser menu. Learning and practice work fully on mobile; only the proctored exams need a desktop or laptop.
@@ -84,7 +84,7 @@ AI Coding Mentor is for someone who has never written code, and for someone who 
 
 - Static site: plain HTML, CSS and vanilla JavaScript. No framework, no build step.
 - Shared shell: css/style.css, js/config.js and js/app.js expose a global `ACM` object (store, theme, nav, auth, api, toast, progress, ai, esc). Storage keys use the `acm_` prefix. Theme defaults to dark and can be toggled to light.
-- Backend API (base URL `https://ai-coding-mentor-backend.onrender.com`, in js/config.js — never a user input): GET /api/health, POST /api/ai, POST /api/exam/start, POST /api/exam/event, POST /api/exam/submit, GET /api/exam/result/:attemptId, GET /api/cert/verify/:id, POST /api/pro/order, POST /api/pro/verify, GET /api/pro/transactions, plus POST /api/auth/request-otp, POST /api/auth/verify-otp, POST /api/auth/register, POST /api/auth/login, GET /api/progress, POST /api/progress, GET /api/leaderboard, GET/POST /api/notes. All API calls fail gracefully offline; the app keeps working on-device in guest mode.
+- Backend API (base URL `https://ai-coding-mentor-backend-2w8r.onrender.com`, in js/config.js — never a user input): GET /api/health, POST /api/ai, GET /api/ai/status, POST /api/exam/start, POST /api/exam/event, POST /api/exam/submit, GET /api/exam/result/:attemptId, GET /api/cert/verify/:id, POST /api/cert/:id/name, GET /api/ads-config, POST /api/pro/order, POST /api/pro/verify, GET /api/pro/transactions, plus POST /api/auth/request-otp, POST /api/auth/verify-otp, POST /api/auth/register, POST /api/auth/login, GET /api/progress, POST /api/progress, GET /api/leaderboard, GET/POST /api/notes. All API calls fail gracefully offline; the app keeps working on-device in guest mode.
 - AI: server-side only. The platform's own key lives on the backend and is never in the frontend. Learners never provide, store or pay for an AI key.
 - Certificates: all certificate text, colours, fonts and layout live in one file, data/certificate-design.js (Aryan's sample template: white paper, blue + black + gold seal, "Software Engineer Certificate" in blackletter, blue script name, IDs AICM-YYYY-NNNN, printed verify URL https://aryancodes-dev.github.io/ai-coding-mentor/verify.html).
 - PWA: manifest.webmanifest, service worker sw.js (cache acm-v2, cache-first for static assets, network-first for /api, offline fallback to offline.html).

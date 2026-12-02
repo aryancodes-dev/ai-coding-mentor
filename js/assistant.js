@@ -25,7 +25,7 @@
       answer: 'The Trainer (trainer.html) shows real code and asks you to predict what it prints. There are 15 questions per language per level — Easy, Intermediate, Hard, Pro and Extraordinary — for Python, C, C++, Java, JavaScript, DSA and SQL. Every answer was verified by actually running the code. Harder levels unlock after you pass the easier one (60% or more).' },
     { keywords: ['mock test', 'mock', 'test myself', 'timed test'],
       title: 'Mock Tests',
-      answer: 'Mock Tests (mock.html) are timed: 5 questions in 10 minutes, one test per level per path — 40 tests in total. Each test submits automatically at 0:00 and shows every answer with an explanation. Your results are saved and shown on your Dashboard. Passing a mock test (60% or more) unlocks the next level for that language.' },
+      answer: 'Mock Tests (mock.html) are timed: 5 questions in 10 minutes, one test per level per path — 80 tests in total. Each test submits automatically at 0:00 and shows every answer with an explanation. Your results are saved and shown on your Dashboard. Passing a mock test (60% or more) unlocks the next level for that language.' },
     { keywords: ['exam', 'proctored', 'anti-cheat', 'certificate exam', 'take exam'],
       title: 'Exams',
       answer: 'Exams (exam.html) are desktop-only, proctored, free tests with 20 hard questions. You must be logged in, and you must finish the path lessons and the practice set first. The exam needs fullscreen, blocks copy/paste and right-click, and watches for tab switches (3 strikes auto-submits as a fail). Basic needs 18/20 (90%) or more, Hard needs 19/20 (95%) or more. Results are never instant: after you submit, the backend reviews your attempt and emails your result within 2 hours.' },

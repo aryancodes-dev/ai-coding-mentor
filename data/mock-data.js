@@ -1,4 +1,4 @@
-/* ACM_DATA_MOCK — v2: 8 paths x 5 levels x 5 MCQs = 200 questions.
+/* ACM_DATA_MOCK — v2.5.0: 16 paths x 5 levels x 5 MCQs = 400 questions.
    Each test: 5 questions, 10 minutes. Levels unlock in order:
    pass Easy to unlock Intermediate, and so on (see js/mock.js).
    Conceptual questions — every answer was checked against the
@@ -563,6 +563,567 @@ var ACM_DATA_MOCK = [
       { q: "What is a Content Security Policy (CSP)?", options: ["A CSS file", "A header that tells the browser which sources may load scripts, styles and images", "A database policy", "A cookie setting"], answer: 1, explain: "CSP is a response header listing trusted sources; the browser blocks anything else, which limits XSS damage." },
       { q: "Why is HTTPS important for a login page?", options: ["It makes the page prettier", "It encrypts the traffic so passwords cannot be read on the network", "It is faster", "It is required for CSS"], answer: 1, explain: "HTTPS (TLS) encrypts the connection between browser and server, protecting passwords and tokens in transit." },
       { q: "What is the critical rendering path?", options: ["The database query path", "The sequence of steps the browser takes to turn HTML/CSS/JS into pixels on screen", "The server startup path", "The CSS file order"], answer: 1, explain: "The critical rendering path is: parse HTML, build the DOM/CSSOM, run scripts, layout, paint. Fewer blocking resources means faster first paint." },
+    ]
+  },
+
+  {
+    id: "typescript",
+    lang: "TypeScript",
+    level: "easy",
+    title: "TypeScript Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "Which keyword defines an interface in TypeScript?", options: ["interface", "type", "class", "struct"], answer: 0, explain: "The interface keyword defines an interface, for example interface Student { name: string; }." },
+      { q: "What happens to type annotations when TypeScript compiles to JavaScript?", options: ["They are removed — types exist only at compile time", "They are kept as runtime checks", "They become comments in the output", "Compilation fails"], answer: 0, explain: "TypeScript erases types when it compiles, so annotations cost nothing at runtime." },
+      { q: "What happens? const n: number = 10; n = 20;", options: ["n becomes 20", "Compile error: cannot assign to a const variable", "n stays 10", "Runtime TypeError"], answer: 1, explain: "const bindings cannot be reassigned, so assigning 20 to n is a compile error." },
+      { q: "What type does TypeScript infer for let x = [1, 2, 3];?", options: ["number[]", "number", "any[]", "string[]"], answer: 0, explain: "TypeScript infers the type from the value: an array of numbers is number[]." },
+      { q: "What does : void mean in function log(msg: string): void { ... }?", options: ["The function returns no value", "The function returns a string", "The function returns null", "The function never returns"], answer: 0, explain: "void means the function returns no value." },
+    ]
+  },
+  {
+    id: "typescript",
+    lang: "TypeScript",
+    level: "intermediate",
+    title: "TypeScript Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What happens? let x: string | number = \"hi\"; x = 5;", options: ["It compiles: both string and number are allowed", "Compile error on the second line", "x becomes \"5\"", "Runtime TypeError"], answer: 0, explain: "A union type allows any of its members, so assigning 5 after \"hi\" is fine." },
+      { q: "What is the value of Direction.Up? enum Direction { Up = \"UP\", Down = \"DOWN\" }", options: ["\"UP\"", "\"Up\"", "0", "1"], answer: 0, explain: "String enums store the exact string given, so Direction.Up is \"UP\"." },
+      { q: "What must a Dog have? interface Animal { name: string; } interface Dog extends Animal { breed: string; }", options: ["Both name and breed", "Only breed", "Only name", "Neither — extends copies nothing"], answer: 0, explain: "extends inherits the parent's properties, so a Dog needs name from Animal plus its own breed." },
+      { q: "What happens when you call log(\"hi\")? function log(msg: string, code?: number) { ... }", options: ["It compiles: code is optional", "Compile error: an argument is missing", "code becomes 0", "Runtime TypeError"], answer: 0, explain: "The ? makes code optional, so calling with only msg is allowed and code is undefined." },
+      { q: "What happens? type User = { name: string }; const u: User = { name: \"A\" }; u.name = \"B\";", options: ["It compiles, and u.name is now \"B\"", "Compile error: object properties cannot change", "u.name stays \"A\"", "Runtime TypeError"], answer: 0, explain: "Object properties are mutable by default; only readonly stops reassignment." },
+    ]
+  },
+  {
+    id: "typescript",
+    lang: "TypeScript",
+    level: "hard",
+    title: "TypeScript Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "What does Partial<User> do to the User type?", options: ["Makes every property optional", "Makes every property required", "Makes every property readonly", "Removes every property"], answer: 0, explain: "Partial<T> wraps each property in ?, so all of them become optional." },
+      { q: "What is the type of Name? type User = { name: string; age: number }; type Name = User[\"name\"];", options: ["string", "User", "\"name\"", "any"], answer: 0, explain: "An indexed access type User[\"name\"] looks up the type of that property, which is string." },
+      { q: "What does f([\"a\", \"b\"]) return? function f(x: string | string[]): string { return Array.isArray(x) ? x.join(\",\") : x; }", options: ["\"a,b\"", "\"ab\"", "[\"a\", \"b\"]", "Compile error"], answer: 0, explain: "Array.isArray narrows x to string[] in the true branch, so join(\",\") gives \"a,b\"." },
+      { q: "What does : never mean? function fail(msg: string): never { throw new Error(msg); }", options: ["It never returns — it always throws", "It returns null", "It returns nothing, like void", "It returns undefined"], answer: 0, explain: "never means the function never returns normally; here it always throws an error." },
+      { q: "Which can describe a union type like string | number?", options: ["A type alias", "An interface", "Both an interface and a type alias", "Neither"], answer: 0, explain: "Only a type alias can describe a union; an interface can only describe an object shape." },
+    ]
+  },
+  {
+    id: "typescript",
+    lang: "TypeScript",
+    level: "pro",
+    title: "TypeScript Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "What is Omit<User, \"age\">? type User = { name: string; age: number };", options: ["The User type without the age property", "Only the age property", "User with age made required", "An empty type"], answer: 0, explain: "Omit<T, K> builds a type from T with the listed keys removed, so age is gone." },
+      { q: "What must an object of type Record<\"a\" | \"b\", number> have?", options: ["Both a and b, each a number", "Only a, as a number", "Either a or b, but not both", "Any string keys"], answer: 0, explain: "Record<K, V> requires every key in K to be present, each with type V." },
+      { q: "With strict mode on, what does the ! do in x!.length when x is string | undefined?", options: ["It asserts x is not null or undefined, so the access compiles", "It makes x a number", "It checks at runtime and throws if x is undefined", "It is a compile error"], answer: 0, explain: "The non-null assertion tells the compiler x is defined here; it adds no runtime check." },
+      { q: "What does public do in the constructor? class Animal { constructor(public name: string) {} }", options: ["It creates a public name property and assigns the argument to it", "It only types the parameter and creates nothing", "It makes name private", "It is a compile error"], answer: 0, explain: "A constructor parameter with an access modifier becomes a class property, set from the argument." },
+      { q: "What is the type T? type T = string & number;", options: ["never", "string", "number", "any"], answer: 0, explain: "No value can be both a string and a number, so the intersection collapses to never." },
+    ]
+  },
+  {
+    id: "typescript",
+    lang: "TypeScript",
+    level: "extraordinary",
+    title: "TypeScript Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "What is type U? type T = \"a\" | \"b\"; type U = T extends \"a\" ? 1 : 2;", options: ["1", "2", "1 | 2", "never"], answer: 1, explain: "T is not a naked type parameter, so the conditional does not distribute; the whole union \"a\" | \"b\" does not extend \"a\", so U is 2." },
+      { q: "What does keyof string[] include?", options: ["Only number", "number, \"length\" and array methods such as \"push\"", "Only string", "never"], answer: 1, explain: "keyof an array type gives its index type number plus its properties and methods, including \"length\" and \"push\"." },
+      { q: "What is type B? type A = [1, 2, 3]; type B = A[number];", options: ["1 | 2 | 3", "number", "[1, 2, 3]", "never"], answer: 0, explain: "Indexing a tuple type with number gives the union of all its element types: 1 | 2 | 3." },
+      { q: "What is type U? const user = { name: \"Aryan\", age: 18 }; type U = typeof user;", options: ["{ name: string; age: number }", "{ name: \"Aryan\"; age: 18 }", "typeof user is a value, not a type", "any"], answer: 0, explain: "typeof in a type position queries the variable's type, and mutable object properties widen to string and number." },
+      { q: "With strict mode on, what happens? type F = (x: string) => void; const g: F = (x: \"hi\") => {};", options: ["Compile error: (x: \"hi\") => void is not assignable to (x: string) => void", "It compiles: function parameters are checked loosely", "It compiles: \"hi\" is a string", "Runtime TypeError"], answer: 0, explain: "Function parameters are contravariant under strictFunctionTypes: a handler accepting only \"hi\" cannot stand in for one accepting any string." },
+    ]
+  },
+  {
+    id: "nodejs",
+    lang: "Node.js",
+    level: "easy",
+    title: "Node.js Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "Which built-in Node.js module works with files?", options: ["http", "fs", "os", "events"], answer: 1, explain: "The fs module provides file functions such as readFileSync and writeFileSync." },
+      { q: "What is the first character of process.version?", options: ["\"v\"", "\"n\"", "\"2\"", "\"N\""], answer: 0, explain: "process.version is a string like \"v24.22.1\", so its first character is \"v\"." },
+      { q: "What is __filename inside a CommonJS file?", options: ["The full path of the current file", "Only the file name, without folders", "The current working directory", "undefined"], answer: 0, explain: "__filename holds the absolute path of the file being executed." },
+      { q: "What does setTimeout(() => console.log(\"hi\"), 100) do?", options: ["Prints \"hi\" after about 100 milliseconds", "Prints \"hi\" at once", "Never prints \"hi\"", "Throws an error"], answer: 0, explain: "setTimeout schedules the callback on the event loop after roughly the given delay." },
+      { q: "What is the type of process.cwd()?", options: ["string", "object", "function", "undefined"], answer: 0, explain: "process.cwd() returns the current working directory as a string." },
+    ]
+  },
+  {
+    id: "nodejs",
+    lang: "Node.js",
+    level: "intermediate",
+    title: "Node.js Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What does fs.readdirSync(\"/tmp/mydir\") return?", options: ["An array of file names in the folder", "A single string of all file contents", "A Buffer", "An object of file sizes"], answer: 0, explain: "readdirSync lists the directory and returns the entry names as an array of strings." },
+      { q: "What does path.basename(\"/a/b/photo.png\") return?", options: ["\"photo.png\"", "\".png\"", "\"/a/b/photo.png\"", "\"photo\""], answer: 0, explain: "path.basename returns the last part of a path, which is \"photo.png\"." },
+      { q: "What does Buffer.from(\"hello\").toString(\"base64\") return?", options: ["\"aGVsbG8=\"", "\"68656c6c6f\"", "\"hello\"", "\"5\""], answer: 0, explain: "The base64 encoding of \"hello\" is \"aGVsbG8=\"." },
+      { q: "What does new URL(\"https://example.com/a?x=1\").searchParams.get(\"x\") return?", options: ["\"1\"", "1", "null", "\"?x=1\""], answer: 0, explain: "searchParams.get reads a query value, and query values are always strings, so it is \"1\"." },
+      { q: "Running node app.js with no extra arguments, what is process.argv.length?", options: ["0", "1", "2", "3"], answer: 2, explain: "argv always holds the node path and the script path, so with no extra arguments its length is 2." },
+    ]
+  },
+  {
+    id: "nodejs",
+    lang: "Node.js",
+    level: "hard",
+    title: "Node.js Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "What does path.parse(\"/a/b/c.txt\").name return?", options: ["\"c\"", "\"c.txt\"", "\".txt\"", "\"/a/b/c\""], answer: 0, explain: "path.parse splits a path; name is the file name without its extension, so it is \"c\"." },
+      { q: "What does Buffer.concat([Buffer.from(\"a\"), Buffer.from(\"b\")]).toString() return?", options: ["\"ab\"", "\"a, b\"", "\"a b\"", "\"ba\""], answer: 0, explain: "Buffer.concat joins the buffers in order, giving the bytes of \"a\" then \"b\"." },
+      { q: "In what order does this print? console.log(\"a\"); queueMicrotask(() => console.log(\"b\")); console.log(\"c\");", options: ["a, c, b", "a, b, c", "b, a, c", "c, a, b"], answer: 0, explain: "queueMicrotask runs after the current synchronous code, so a and c print first, then b." },
+      { q: "What are the first 8 hex characters of the SHA-256 hash of \"abc\"? require(\"crypto\").createHash(\"sha256\").update(\"abc\").digest(\"hex\")", options: ["\"ba7816bf\"", "\"e3b0c442\"", "\"a665a459\"", "\"098f6bcd\""], answer: 0, explain: "The SHA-256 of \"abc\" begins ba7816bf8f01cfea414140de5dae2223, so the first 8 characters are \"ba7816bf\"." },
+      { q: "What is process.env.NODE_ENV when it has not been set?", options: ["undefined", "\"development\"", "\"production\"", "It throws an error"], answer: 0, explain: "Environment variables that are not set read as undefined on process.env." },
+    ]
+  },
+  {
+    id: "nodejs",
+    lang: "Node.js",
+    level: "pro",
+    title: "Node.js Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "What is typeof require(\"fs\").promises.readFile?", options: ["\"function\"", "\"object\"", "\"string\"", "\"undefined\""], answer: 0, explain: "fs.promises.readFile is the promise version of readFile, and it is a function." },
+      { q: "What does Buffer.from([0x41, 0x42]).toString() return?", options: ["\"AB\"", "\"4142\"", "\"0x41, 0x42\"", "\"65, 66\""], answer: 0, explain: "0x41 is the byte for \"A\" and 0x42 is the byte for \"B\", so the buffer decodes to \"AB\"." },
+      { q: "What does emitter.emit(\"nope\") return when nothing listens for \"nope\"?", options: ["false", "true", "undefined", "null"], answer: 0, explain: "emit returns true only when at least one listener ran; with no listeners it returns false." },
+      { q: "What does path.normalize(\"a//b/./c/../d\") return on Linux?", options: ["\"a/b/d\"", "\"a//b/./c/../d\"", "\"a/b/c/d\"", "\"a/d\""], answer: 0, explain: "normalize collapses double slashes and resolves . and .., giving \"a/b/d\"." },
+      { q: "What does require(\"util\").format(\"%d + %d = %d\", 1, 2, 3) return?", options: ["\"1 + 2 = 3\"", "\"%d + %d = %d\"", "\"1 2 3\"", "\"6\""], answer: 0, explain: "util.format replaces each %d with the matching number, giving \"1 + 2 = 3\"." },
+    ]
+  },
+  {
+    id: "nodejs",
+    lang: "Node.js",
+    level: "extraordinary",
+    title: "Node.js Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "In what order does this print? console.log(\"a\"); setImmediate(() => console.log(\"b\")); process.nextTick(() => console.log(\"c\")); Promise.resolve().then(() => console.log(\"d\")); console.log(\"e\");", options: ["a, e, c, d, b", "a, e, b, c, d", "a, e, d, c, b", "a, c, d, e, b"], answer: 0, explain: "Synchronous code prints a then e; nextTick callbacks run before promise callbacks, and setImmediate runs after both." },
+      { q: "What is e.code here? try { fs.readFileSync(\"/tmp/does-not-exist-xyz\"); } catch (e) { console.log(e.code); }", options: ["\"ENOENT\"", "\"EACCES\"", "\"EEXIST\"", "undefined"], answer: 0, explain: "Reading a missing file throws an error whose code is ENOENT (no such file or directory)." },
+      { q: "What is typeof setTimeout(() => {}, 0) in Node.js?", options: ["\"object\"", "\"number\"", "\"function\"", "\"undefined\""], answer: 0, explain: "In Node.js setTimeout returns a Timeout object, unlike in browsers where it returns a number." },
+      { q: "What does 1n + 2n evaluate to in Node.js?", options: ["3n", "3", "\"3\"", "TypeError"], answer: 0, explain: "Adding two BigInt values gives a BigInt, so 1n + 2n is 3n." },
+      { q: "What does JSON.stringify({ a: undefined, b: 1 }) return?", options: ["\"{\\\"b\\\":1}\"", "\"{\\\"a\\\":null,\\\"b\\\":1}\"", "\"{\\\"a\\\":undefined,\\\"b\\\":1}\"", "undefined"], answer: 0, explain: "JSON.stringify drops object properties whose value is undefined, leaving only b." },
+    ]
+  },
+  {
+    id: "git",
+    lang: "Git",
+    level: "easy",
+    title: "Git Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "What is a Git commit?", options: ["A snapshot of your staged files, with a message and a unique hash", "A backup of your files on GitHub", "A copy of your repository", "A list of your branches"], answer: 0, explain: "A commit saves a snapshot of the staged files, with a message, an author and a unique hash." },
+      { q: "What does git add . do?", options: ["Stages every changed and new file in the current folder", "Commits all your files", "Pushes your files to GitHub", "Deletes all untracked files"], answer: 0, explain: "The dot means the current folder: git add . stages all new and changed files under it." },
+      { q: "Which file lists the files Git should ignore?", options: [".gitignore", ".gitconfig", "README.md", ".git"], answer: 0, explain: ".gitignore lists patterns Git should never track, such as node_modules/ and *.log." },
+      { q: "What is origin in Git?", options: ["The default name Git gives the remote when you clone a repository", "The first commit in a repository", "The main branch", "The folder where Git stores history"], answer: 0, explain: "When you clone, Git names the remote you cloned from origin." },
+      { q: "What does git config --global user.name \"Aryan\" do?", options: ["Sets the name shown on every commit you make", "Creates a GitHub account called Aryan", "Renames your current branch to Aryan", "Changes your computer username"], answer: 0, explain: "user.name is the name Git stamps on each commit you make." },
+    ]
+  },
+  {
+    id: "git",
+    lang: "Git",
+    level: "intermediate",
+    title: "Git Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What is a branch in Git?", options: ["A copy of your files", "A lightweight pointer to a commit", "A backup on GitHub", "A folder inside .git"], answer: 1, explain: "A branch is just a movable pointer to a commit, so creating one does not copy your files." },
+      { q: "What does HEAD point to?", options: ["The tip of the branch you are currently on", "The first commit ever made", "The remote repository", "The stash"], answer: 0, explain: "HEAD points to the tip of the current branch, so git show HEAD shows your latest commit." },
+      { q: "What does git commit -a do?", options: ["Stages and commits all tracked files you changed", "Adds new untracked files and commits them", "Commits only the staged files", "Deletes untracked files then commits"], answer: 0, explain: "-a stages changes to files Git already tracks, but it never adds brand-new untracked files." },
+      { q: "What does git stash -u do?", options: ["Stashes your changes and your untracked files too", "Deletes your untracked files", "Stashes only ignored files", "Shows the stash list"], answer: 0, explain: "-u (or --include-untracked) stashes new untracked files along with your tracked changes." },
+      { q: "What is a Git tag used for?", options: ["To mark a point in history, usually a release like v1.0", "To label a file you want to ignore", "To name a remote", "To delete a branch"], answer: 0, explain: "A tag is a fixed marker on a commit, commonly used to mark releases such as v1.0." },
+    ]
+  },
+  {
+    id: "git",
+    lang: "Git",
+    level: "hard",
+    title: "Git Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "When does a merge conflict happen?", options: ["When both branches changed the same lines", "When a branch has no commits", "When you push without pulling", "When a file is too large"], answer: 0, explain: "Git cannot choose between two different changes to the same lines, so it stops and asks you to decide." },
+      { q: "What is the difference between git checkout and git switch?", options: ["checkout can also restore files, while switch only switches branches", "switch can restore files, checkout cannot", "They are identical", "checkout works only on remote branches"], answer: 0, explain: "git switch only moves between branches; git checkout can also restore files, so switch is the safer command for moving." },
+      { q: "What does git branch -r show?", options: ["Your local branches", "Your remote-tracking branches, like origin/main", "Branches on GitHub only", "Deleted branches"], answer: 1, explain: "-r lists remote-tracking branches, which record where the remote's branches were when you last fetched." },
+      { q: "What does git rm notes.txt do?", options: ["Deletes notes.txt from your disk and stages the deletion", "Deletes notes.txt from the disk only", "Untracks notes.txt but keeps it on disk", "Adds notes.txt to .gitignore"], answer: 0, explain: "git rm deletes the file from the working tree and stages that deletion for the next commit." },
+      { q: "What does git mv old.txt new.txt do?", options: ["Renames old.txt to new.txt and stages the rename", "Copies old.txt to new.txt", "Moves old.txt to another repository", "Deletes old.txt"], answer: 0, explain: "git mv renames the file and stages the change, so the rename is recorded in the next commit." },
+    ]
+  },
+  {
+    id: "git",
+    lang: "Git",
+    level: "pro",
+    title: "Git Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "What is the main difference between git merge and git rebase?", options: ["merge keeps the branch history with a merge commit, while rebase replays your commits in a straight line", "rebase keeps the history, merge rewrites it", "merge only works on remote branches", "rebase deletes the branch"], answer: 0, explain: "merge joins histories with a merge commit; rebase moves your commits on top of the other branch for a linear history." },
+      { q: "What is git reflog used for?", options: ["To find commits that are no longer on any branch, like ones lost after a reset", "To list all remote branches", "To show the commit history in a graph", "To delete old commits"], answer: 0, explain: "The reflog records where HEAD pointed, so you can recover commits that no branch points to any more." },
+      { q: "What does git bisect do?", options: ["It finds the commit that introduced a bug by testing commits one by one", "It splits a repository in two", "It deletes half of your commits", "It compares two branches"], answer: 0, explain: "bisect does a binary search through history: you mark commits good or bad until it finds the first bad one." },
+      { q: "What does git fetch --prune do?", options: ["It removes remote-tracking branches that were deleted on the remote", "It deletes your local branches", "It deletes the remote repository", "It removes untracked files"], answer: 0, explain: "--prune cleans up remote-tracking branches whose real branch no longer exists on the remote." },
+      { q: "What does git push --force-with-lease do?", options: ["It force-pushes, but refuses if someone else pushed new commits you do not have", "It pushes without checking anything", "It deletes the remote branch", "It pushes only one commit"], answer: 0, explain: "--force-with-lease is the safer force-push: it fails if the remote moved since you last fetched, so you cannot overwrite someone else's work by accident." },
+    ]
+  },
+  {
+    id: "git",
+    lang: "Git",
+    level: "extraordinary",
+    title: "Git Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "Why should you never rebase commits you have already pushed?", options: ["Rebasing rewrites their hashes, so your teammates' copies of the history no longer match", "Rebasing deletes the commits", "Rebasing is not allowed on shared branches by Git", "Rebasing creates a merge conflict every time"], answer: 0, explain: "Rebase creates new commits with new hashes, so anyone who already pulled the old ones ends up with two copies of the same work." },
+      { q: "You run git reset --hard HEAD~1 with an untracked file in the folder. What happens to it?", options: ["It is deleted", "Nothing — reset --hard only touches tracked files", "It is staged", "It is stashed"], answer: 1, explain: "reset --hard restores tracked files to the target commit, but untracked files are left completely alone." },
+      { q: "What does git push origin :feature do?", options: ["It deletes the feature branch on the remote", "It pushes your feature branch", "It creates a branch called feature", "It downloads the feature branch"], answer: 0, explain: "Pushing an empty source before the colon deletes that branch on the remote." },
+      { q: "What does git log -S \"password\" do?", options: ["It finds commits that changed how many times the word password appears", "It searches commit messages for the word password", "It shows only commits by the author password", "It lists files containing password"], answer: 0, explain: "-S is the pickaxe search: it finds commits where the count of that string in the code changed." },
+      { q: "You run git fetch ../remote.git main, fetching from a folder path instead of a remote name. What is updated?", options: ["Only FETCH_HEAD — origin/main is not updated", "origin/main, but not FETCH_HEAD", "Your local main branch", "Both origin/main and your local main"], answer: 0, explain: "Fetching from a URL instead of a remote name records the result only in FETCH_HEAD; remote-tracking branches are updated only when you fetch from a named remote." },
+    ]
+  },
+  {
+    id: "html",
+    lang: "HTML",
+    level: "easy",
+    title: "HTML Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "Which element is the root of every HTML document?", options: ["<html>", "<head>", "<body>", "<main>"], answer: 0, explain: "Every HTML document has one <html> element wrapping the head and the body." },
+      { q: "What goes inside the <head> of a page?", options: ["The text and images visitors see", "Information about the page, like its title and links to stylesheets", "The navigation menu", "The page footer"], answer: 1, explain: "head holds metadata — the title, stylesheet links and meta tags — that is not shown on the page itself." },
+      { q: "What does <br> do?", options: ["Starts a new paragraph", "Inserts a line break", "Makes text bold", "Draws a horizontal line"], answer: 1, explain: "br is a void element that breaks the current line." },
+      { q: "What does target=\"_blank\" do on a link?", options: ["Opens the link in a new tab", "Downloads the linked file", "Hides the link", "Opens the link in the same tab"], answer: 0, explain: "target=_blank tells the browser to open the link in a new tab." },
+      { q: "What does <a href=\"mailto:aryan@example.com\"> do when clicked?", options: ["Opens the user's email app to write to that address", "Opens a web page", "Downloads a file", "Shows the address on the page"], answer: 0, explain: "A mailto: link opens the email app with the address already filled in." },
+    ]
+  },
+  {
+    id: "html",
+    lang: "HTML",
+    level: "intermediate",
+    title: "HTML Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What does <a href=\"#about\"> do?", options: ["Opens a page called about", "Jumps to the element with id=\"about\" on the same page", "Downloads the about section", "Creates a new page"], answer: 1, explain: "A link starting with # jumps to the element whose id matches the text after the #." },
+      { q: "What does <input type=\"checkbox\"> let the user do?", options: ["Type a password", "Tick or untick a single option", "Pick one option from a group", "Choose a file to upload"], answer: 1, explain: "A checkbox is an on/off box the user can tick or untick." },
+      { q: "Three <input type=\"radio\"> elements share the same name. How many can the user pick?", options: ["All three", "Only one", "None", "The first one only"], answer: 1, explain: "Radio buttons with the same name form one group, so only one can be selected at a time." },
+      { q: "What does <tr> create inside a table?", options: ["A table cell", "A table row", "A table caption", "A table column"], answer: 1, explain: "tr is a table row, and it holds th or td cells." },
+      { q: "What is the <main> element for?", options: ["The navigation links", "The main content of the page", "The sidebar", "The page footer"], answer: 1, explain: "main marks the central content of the page, and there should be only one per page." },
+    ]
+  },
+  {
+    id: "html",
+    lang: "HTML",
+    level: "hard",
+    title: "HTML Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "When should you use <article>?", options: ["For any paragraph", "For a self-contained piece of content, like a blog post", "For the navigation menu", "For a sidebar"], answer: 1, explain: "article marks content that makes sense on its own, such as a blog post or a news story." },
+      { q: "What does <aside> usually hold?", options: ["The main article", "Content related to the page, like a sidebar", "The page title", "A form"], answer: 1, explain: "aside marks content that is related but separate, such as a sidebar or a pull quote." },
+      { q: "What does <td colspan=\"2\"> do?", options: ["Makes the cell twice as tall", "Makes the cell span two columns", "Makes the cell span two rows", "Hides the cell"], answer: 1, explain: "colspan stretches a cell across two columns; rowspan stretches it across rows." },
+      { q: "What does <pre> do to the text inside it?", options: ["Makes it bold", "Keeps the spaces and line breaks exactly as written", "Hides it", "Centres it"], answer: 1, explain: "pre preserves whitespace and line breaks, which normal HTML collapses into single spaces." },
+      { q: "What does <dl> create?", options: ["A bulleted list", "A description list of terms and their definitions", "A numbered list", "A dropdown list"], answer: 1, explain: "dl is a description list: dt holds a term and dd holds its definition." },
+    ]
+  },
+  {
+    id: "html",
+    lang: "HTML",
+    level: "pro",
+    title: "HTML Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "A form uploads a file. Which enctype must it use?", options: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain", "No enctype is needed"], answer: 1, explain: "File uploads need enctype=multipart/form-data so the file bytes travel in the request body." },
+      { q: "What is submitted when the user picks <option value=\"in\">India</option>?", options: ["India", "in", "Both India and in", "Nothing"], answer: 1, explain: "The form submits the option's value attribute, not the text shown to the user." },
+      { q: "What is the <picture> element for?", options: ["Showing a picture on the page", "Letting the browser pick a different image for different screen sizes", "Adding a caption to an image", "Playing a video"], answer: 1, explain: "picture holds several <source> images, and the browser picks the one that fits the screen." },
+      { q: "What does srcset do on an <img>?", options: ["Sets the image title", "Gives the browser several sizes of the same image to choose from", "Makes the image a link", "Loads the image lazily"], answer: 1, explain: "srcset lists the same image at different widths so the browser can pick the best size for the screen." },
+      { q: "What does a <template> element do?", options: ["Shows its content on the page", "Holds HTML that stays hidden until JavaScript clones it into the page", "Styles the page", "Creates a form"], answer: 1, explain: "The content of template is not rendered; JavaScript can clone it and insert it when needed." },
+    ]
+  },
+  {
+    id: "html",
+    lang: "HTML",
+    level: "extraordinary",
+    title: "HTML Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "A form has <input type=\"checkbox\" name=\"news\"> and the user leaves it unchecked. What is submitted for news?", options: ["off", "false", "Nothing at all — unchecked boxes are not submitted", "An empty string"], answer: 2, explain: "An unchecked checkbox is not a successful control, so the browser sends nothing for that name." },
+      { q: "Why add rel=\"noopener\" to a link with target=\"_blank\"?", options: ["It makes the link open faster", "It stops the new page from controlling your page through window.opener", "It hides the link from search engines", "It downloads the page instead"], answer: 1, explain: "Without noopener, the new page can reach your page with window.opener and change it; noopener blocks that." },
+      { q: "What is the difference between <progress> and <meter>?", options: ["They are identical", "progress shows how much of a task is done; meter shows a measurement within a range", "meter shows task progress; progress shows a measurement", "progress is only for downloads"], answer: 1, explain: "progress is for a task that finishes, like an upload; meter is a gauge, like a battery level or a score out of 100." },
+      { q: "What is the difference between <del> and <s>?", options: ["They are identical", "del marks text that was removed from the document; s marks text that is no longer correct", "s marks removed text; del marks incorrect text", "del makes text bold"], answer: 1, explain: "del means the text was deleted in an edit; s means the text is no longer accurate, like an old price." },
+      { q: "Is <input type=text> valid HTML, with no quotes around text?", options: ["No — attribute values must always be quoted", "Yes — quotes are optional when the value has no spaces or special characters", "Only in HTML4", "Only for the type attribute"], answer: 1, explain: "Unquoted values are valid when they contain no spaces or characters like = or \"; quotes are still the safer habit." },
+    ]
+  },
+  {
+    id: "css",
+    lang: "CSS",
+    level: "easy",
+    title: "CSS Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "Which selector targets the element with id=\"header\"?", options: [".header", "#header", "header", "*header"], answer: 1, explain: "A # before the name targets an id, so #header selects the element with id=\"header\"." },
+      { q: "What does the * selector match?", options: ["Only the first element on the page", "Every element on the page", "Only elements with a class", "Only the body element"], answer: 1, explain: "The universal selector * matches every element on the page." },
+      { q: "What does cursor: pointer do?", options: ["Makes the mouse pointer a hand over the element", "Makes the element clickable by itself", "Moves the element to the pointer", "Hides the mouse pointer"], answer: 0, explain: "cursor: pointer changes the mouse pointer to a hand, usually over links and buttons." },
+      { q: "What does border-radius: 10px do?", options: ["Adds a 10px border", "Rounds the corners of the element", "Makes the element 10px wide", "Adds 10px of margin"], answer: 1, explain: "border-radius rounds the element's corners; a larger value makes them rounder." },
+      { q: "Which property controls the space between lines of text?", options: ["letter-spacing", "line-height", "word-spacing", "text-indent"], answer: 1, explain: "line-height sets the height of each line of text, which controls the space between lines." },
+    ]
+  },
+  {
+    id: "css",
+    lang: "CSS",
+    level: "intermediate",
+    title: "CSS Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "In a flex container with flex-direction: column, what does align-items: center do?", options: ["Centres the items vertically", "Centres the items horizontally", "Makes the items wrap onto a new line", "Stretches the items to full width"], answer: 1, explain: "In a column the cross axis is horizontal, so align-items centres items horizontally." },
+      { q: "Which selector targets only paragraphs that are direct children of a div?", options: ["div p", "div > p", "div + p", "div ~ p"], answer: 1, explain: "The > combinator selects direct children only; div p would match paragraphs nested at any depth." },
+      { q: "What does position: fixed do?", options: ["Positions the element against its nearest parent", "Keeps the element in the same place on screen while the page scrolls", "Removes the element from the page", "Makes the element stick only inside its parent"], answer: 1, explain: "A fixed element is positioned against the viewport, so it stays put while the page scrolls." },
+      { q: "What is the difference between visibility: hidden and display: none?", options: ["visibility: hidden keeps the element's space on the page, display: none removes it entirely", "display: none keeps the space, visibility: hidden removes it", "They do exactly the same thing", "visibility: hidden deletes the element from the HTML"], answer: 0, explain: "visibility: hidden hides the element but its box still takes up space; display: none removes it from layout completely." },
+      { q: "What does flex-wrap: wrap do?", options: ["Makes flex items shrink to fit on one line", "Lets flex items move onto a new line when they run out of space", "Centres the flex items", "Makes the container taller"], answer: 1, explain: "With flex-wrap: wrap, items that do not fit move onto a new line instead of squashing together." },
+    ]
+  },
+  {
+    id: "css",
+    lang: "CSS",
+    level: "hard",
+    title: "CSS Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "Two stacked divs have margin-bottom: 30px and margin-top: 20px. How much space is between them?", options: ["50px", "30px — vertical margins collapse to the larger one", "20px", "10px"], answer: 1, explain: "Adjacent vertical margins collapse: the bigger margin wins, so the gap is 30px, not 50px." },
+      { q: "Which selector matches every second list item?", options: ["li:nth-child(2n)", "li:nth-child(2)", "li:second", "li:even"], answer: 0, explain: ":nth-child(2n) matches the 2nd, 4th, 6th children and so on — every even one." },
+      { q: "What does flex: 1 on a flex item do?", options: ["Makes the item 1px wide", "Lets the item grow to take an equal share of the free space", "Fixes the item width to 100%", "Hides the item"], answer: 1, explain: "flex: 1 is shorthand for flex-grow: 1, so the item grows to share the free space with its siblings." },
+      { q: "Which declaration beats an inline style on the same element?", options: ["A rule with !important", "An ID selector", "A later rule in the stylesheet", "A class selector"], answer: 0, explain: "An author rule with !important beats even an inline style; without !important, the inline style wins." },
+      { q: "What is needed for text-overflow: ellipsis to show \"...\" on clipped text?", options: ["white-space: nowrap, overflow: hidden and a width limit", "display: none and overflow: visible", "text-align: center and a font size", "position: absolute and z-index: 1"], answer: 0, explain: "Ellipsis only appears when the text is forced onto one line, clipped by overflow, and the box has a width to clip against." },
+    ]
+  },
+  {
+    id: "css",
+    lang: "CSS",
+    level: "pro",
+    title: "CSS Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "In a flex row, what does margin-left: auto on the last item do?", options: ["Centres the item", "Pushes the item to the far right edge of the row", "Adds a fixed 10px margin", "Removes the item from the row"], answer: 1, explain: "In flexbox, auto margins absorb the free space, so margin-left: auto pushes the item to the far side." },
+      { q: "What is the specificity of :is(.card, #main)?", options: ["A class — :is counts as one class", "An ID — :is takes the highest specificity of its arguments", "Zero — :is has no specificity", "Two classes"], answer: 1, explain: ":is() takes the specificity of its most specific argument, so #main inside makes it count as an ID selector." },
+      { q: "One element has opacity: 0 and another has visibility: hidden. Which one still receives mouse clicks?", options: ["The opacity: 0 one — it is still rendered and clickable; visibility: hidden ignores pointer events", "The visibility: hidden one", "Neither of them", "Both of them"], answer: 0, explain: "opacity: 0 only makes the element transparent, so it still receives clicks; visibility: hidden removes it from hit-testing." },
+      { q: "A parent has line-height: 150% and font-size: 20px. Its child has font-size: 10px. What is the child's line-height?", options: ["15px", "30px — the percentage is computed once on the parent (30px) and that value is inherited", "20px", "10px"], answer: 1, explain: "A percentage line-height is computed to a fixed length on the parent (150% of 20px is 30px) and the child inherits that 30px." },
+      { q: "An absolutely positioned element has left: 10px, right: 10px and width: 100px on a left-to-right page. Which value is ignored?", options: ["left", "right — the box is over-constrained, so in left-to-right layout the right value is ignored", "width", "None — all three apply"], answer: 1, explain: "With left, width and right all set, the box is over-constrained, and in left-to-right layout the browser ignores right." },
+    ]
+  },
+  {
+    id: "css",
+    lang: "CSS",
+    level: "extraordinary",
+    title: "CSS Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "Why must link styles be written in the order :link, :visited, :hover, :active (LVHA)?", options: ["Browsers refuse any other order", "All four have equal specificity, so a later rule wins — if :hover came first, :link would override it", ":hover must come last or links stop working", "It is only a convention with no effect"], answer: 1, explain: "The four pseudo-classes have the same specificity, so source order decides; LVHA keeps :hover and :active able to override :link and :visited." },
+      { q: "A div contains an h2, then two paragraphs. Which paragraph does p:nth-child(2) match?", options: ["The second paragraph", "The first paragraph — it is the 2nd child of the div", "Both paragraphs", "Neither paragraph"], answer: 1, explain: ":nth-child counts all siblings, so the first paragraph is child number 2 (after the h2) and matches." },
+      { q: "Which selector styles a card that contains an image?", options: [".card img", ".card:has(img)", ".card > img", ".card img:first-child"], answer: 1, explain: ":has() is the parent selector: .card:has(img) matches a card that contains an img anywhere inside it." },
+      { q: "Two inline-block buttons have a small gap between them even with no margin set. What causes it?", options: ["The line break and spaces in the HTML between them render as a space", "The default button border", "The parent padding", "The gap property"], answer: 0, explain: "Whitespace between inline-block elements in the HTML renders as a space; removing it (or setting font-size: 0 on the parent) removes the gap." },
+      { q: "Which of these does NOT create a new stacking context?", options: ["position: relative with z-index: 1", "opacity: 0.5", "transform: translateX(10px)", "position: relative with no z-index set"], answer: 3, explain: "A positioned element with z-index: auto does not create a stacking context, but opacity below 1, a transform and a z-index all do." },
+    ]
+  },
+  {
+    id: "react",
+    lang: "React",
+    level: "easy",
+    title: "React Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "What is JSX?", options: ["JavaScript syntax that looks like HTML", "A CSS framework", "A database language", "A new programming language"], answer: 0, explain: "JSX lets you write HTML-like markup inside JavaScript; a build tool turns it into ordinary JavaScript calls." },
+      { q: "What does createRoot(document.getElementById(\"root\")).render(<App />) do?", options: ["Creates a new component", "Mounts the App component into the page at the root element", "Downloads React from the internet", "Deletes the root element"], answer: 1, explain: "createRoot picks the DOM node and render mounts the App component tree inside it." },
+      { q: "Why must a component name start with a capital letter?", options: ["So React treats it as a component instead of a plain HTML tag", "So the file loads faster", "So JSX compiles at all", "It does not matter at all"], answer: 0, explain: "React treats lowercase names like <div> as built-in HTML elements and capitalised names like <Button> as components." },
+      { q: "Which hook gives a component its own state?", options: ["useState", "useEffect", "useRef", "useMemo"], answer: 0, explain: "useState returns the current value and a setter; useEffect is for side effects and useRef for mutable values or DOM nodes." },
+      { q: "What is the virtual DOM?", options: ["A copy of the real DOM that React keeps in memory to work out the smallest set of changes", "A second browser window", "A database of components", "The HTML file on disk"], answer: 0, explain: "React compares its in-memory copy with the previous one and updates only the real DOM nodes that actually changed." },
+    ]
+  },
+  {
+    id: "react",
+    lang: "React",
+    level: "intermediate",
+    title: "React Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "When does useEffect(() => {...}, [count]) run?", options: ["After the first render and after every render where count changed", "Only once, after the first render", "After every render", "Before the first render"], answer: 0, explain: "The dependency array [count] tells React to re-run the effect only when count changes (and once after the first render)." },
+      { q: "What is the difference between props and state?", options: ["Props are passed in from a parent and read-only; state is owned by the component and can change", "They are the same thing", "State is passed in from a parent and props are owned by the component", "Props can change but state cannot"], answer: 0, explain: "Props flow down from a parent and must not be mutated; state lives inside the component and changes with its setter." },
+      { q: "A list is rendered with no key prop at all. What does React do?", options: ["It crashes", "It warns in the console and falls back to using the item indexes", "It renders nothing", "It uses the item text as the key automatically"], answer: 1, explain: "React warns about the missing key and uses indexes as a fallback, which can mix up row state when the list changes." },
+      { q: "What is an uncontrolled input?", options: ["An input whose value React does not manage — you read it with a ref when you need it", "An input with no value prop that React warns about", "An input that cannot be typed in", "An input inside a form"], answer: 0, explain: "An uncontrolled input keeps its own value in the DOM; you read it through a ref instead of syncing it to state." },
+      { q: "What happens if a component calls setCount(count + 1) directly in its body during rendering?", options: ["It works fine", "It triggers another render, which calls setCount again — an infinite loop (React eventually throws \"Too many re-renders\")", "React ignores the call", "It throws a compile error"], answer: 1, explain: "Calling a setter during rendering schedules another render, which calls the setter again, so React loops until it throws its \"Too many re-renders\" error." },
+    ]
+  },
+  {
+    id: "react",
+    lang: "React",
+    level: "hard",
+    title: "React Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "How do you focus a text input when a button is clicked, using a ref?", options: ["inputRef.current.focus() after attaching ref={inputRef} to the input", "setFocus(true) on the input", "document.getElementById inside the render", "input.focus = true"], answer: 0, explain: "Attach the ref to the input with ref={inputRef}, then call inputRef.current.focus() — .current holds the real DOM node." },
+      { q: "What does wrapping a component in React.memo do?", options: ["It skips re-rendering the component when its props have not changed", "It stores the component in memory forever", "It prevents the component from ever updating", "It turns the component into a class"], answer: 0, explain: "memo compares the new props with the old ones and reuses the last render when they are unchanged." },
+      { q: "When does a useEffect callback run relative to the browser painting the screen?", options: ["Before the paint", "After the paint — effects run after React has updated the screen", "During the paint", "Before the first render"], answer: 1, explain: "useEffect is deferred until after the browser paints, so it never blocks the user from seeing the update." },
+      { q: "How can a deeply nested component read a value without it being passed down as props through every level?", options: ["Context — a Provider above it supplies the value and the component reads it with useContext", "Global variables only", "It cannot — props must pass through every level", "localStorage"], answer: 0, explain: "Context lets a Provider pass a value down the tree so any descendant can read it with useContext, skipping the middle components." },
+      { q: "What does useMemo(() => expensiveCalc(a, b), [a, b]) do?", options: ["It runs the calculation once and reuses the result until a or b changes", "It runs the calculation on every render", "It stores the result in localStorage", "It delays the calculation by 1 second"], answer: 0, explain: "useMemo caches the returned value and only recomputes it when a dependency in the array changes." },
+    ]
+  },
+  {
+    id: "react",
+    lang: "React",
+    level: "pro",
+    title: "React Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "When should you use useReducer instead of useState?", options: ["When state updates involve several related values or complex transitions, so one dispatch describes the change", "When you need state in a class component", "When state never changes", "When you want to avoid re-renders entirely"], answer: 0, explain: "useReducer centralises related updates in one reducer function, which is clearer than many separate useState calls for complex state." },
+      { q: "What happens when a component throws an error during rendering and there is no error boundary?", options: ["The whole React tree unmounts", "React retries the render automatically", "Only that component disappears", "The error is ignored"], answer: 0, explain: "Without an error boundary to catch it, the error propagates and React unmounts the entire tree; a boundary is needed to show a fallback UI." },
+      { q: "What does startTransition do?", options: ["It marks a state update as non-urgent so React can keep the UI responsive and interrupt it if needed", "It speeds up the update", "It delays the update by 1 second", "It prevents the update"], answer: 0, explain: "startTransition tells React the update can wait, so urgent updates like typing stay responsive while the transition renders in the background." },
+      { q: "What does <Suspense fallback={<p>Loading...</p>}> do?", options: ["It shows the fallback while a lazy component or data is still loading, then swaps in the real content", "It delays rendering by 1 second", "It catches JavaScript errors", "It hides the component forever"], answer: 0, explain: "Suspense shows the fallback UI until the lazy component or suspended data is ready, then renders the real content." },
+      { q: "What does useDeferredValue(value) do?", options: ["It returns a version of the value that React updates later, so urgent updates like typing stay responsive", "It delays state by exactly 1 second", "It memoizes a component", "It cancels re-renders"], answer: 0, explain: "useDeferredValue gives you a lagging copy of a value, so the urgent render happens first and the expensive one follows when React is free." },
+    ]
+  },
+  {
+    id: "react",
+    lang: "React",
+    level: "extraordinary",
+    title: "React Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "A parent renders two identical <Counter /> components, then swaps their order in the JSX. What happens to each counter's state?", options: ["The state moves with each Counter", "The state stays with the position, so each position keeps its old count — the counters look swapped", "Both counters reset to zero", "React throws an error"], answer: 1, explain: "React preserves state by position in the tree, not by component identity, so swapping the order leaves each position's state where it was." },
+      { q: "What is a callback ref?", options: ["A function passed as ref that React calls with the DOM node on mount and with null on unmount", "A ref that calls setState", "A hook for event callbacks", "A ref that only works in class components"], answer: 0, explain: "A callback ref is a function, not an object: React calls it with the DOM node when the element mounts and with null when it unmounts." },
+      { q: "Why does React provide useSyncExternalStore for reading an external store?", options: ["So concurrent renders always read a consistent snapshot and never show torn (mixed old and new) values", "To make the store faster", "To replace useState", "To sync state with localStorage automatically"], answer: 0, explain: "An external store can change between renders, so useSyncExternalStore subscribes and forces a re-render from a consistent snapshot." },
+      { q: "What does useId() return?", options: ["A stable unique id that is the same on the server and the client, for linking labels to inputs", "A random number on every render", "The component's key", "A UUID stored in state"], answer: 0, explain: "useId generates a unique id that stays the same across renders and matches between server and client rendering, so it is safe for accessibility attributes." },
+      { q: "What does useCallback(() => save(id), [id]) return when the component re-renders with the same id?", options: ["A new function every time", "The same function reference as before, because the dependencies did not change", "undefined", "The result of calling save"], answer: 1, explain: "useCallback returns the cached function while its dependencies are unchanged, so memoized children receiving it do not re-render." },
+    ]
+  },
+  {
+    id: "dbms",
+    lang: "DBMS",
+    level: "easy",
+    title: "DBMS Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "What does DBMS stand for?", options: ["Data Base Management System", "Data Binary Management Software", "Direct Backup Management System", "Distributed Basic Memory System"], answer: 0, explain: "DBMS stands for Database Management System — software that stores, organises and retrieves data." },
+      { q: "Which SQL statement creates a new table?", options: ["MAKE TABLE", "CREATE TABLE", "NEW TABLE", "ADD TABLE"], answer: 1, explain: "CREATE TABLE is the DDL statement that defines a new table." },
+      { q: "In a relation, what is a column also called?", options: ["A tuple", "A schema", "An attribute", "A domain"], answer: 2, explain: "Each column is an attribute; each row is a tuple." },
+      { q: "Which SQL statement deletes a whole table, including its structure?", options: ["DELETE TABLE", "REMOVE TABLE", "DROP TABLE", "CLEAR TABLE"], answer: 2, explain: "DROP TABLE removes the table and its definition; DELETE only removes rows." },
+      { q: "What is a database schema?", options: ["The data stored in the tables", "The structure of the database: its tables, columns, keys and relationships", "A backup copy of the database", "A single SQL query"], answer: 1, explain: "A schema is the blueprint of a database — what tables exist and how they are organised." },
+    ]
+  },
+  {
+    id: "dbms",
+    lang: "DBMS",
+    level: "intermediate",
+    title: "DBMS Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What does DELETE FROM Students; do?", options: ["Deletes the Students table itself", "Deletes all rows from Students but keeps the table", "Deletes only the first row", "Deletes the whole database"], answer: 1, explain: "DELETE without WHERE removes every row; the table structure stays." },
+      { q: "What is the difference between a primary key and a unique key?", options: ["A primary key can repeat, a unique key cannot", "A primary key can never be NULL, but a unique key can contain NULL", "A unique key can never be NULL, but a primary key can", "There is no difference"], answer: 1, explain: "A primary key is unique and never NULL; a unique key is unique but may hold NULL values." },
+      { q: "What is a composite key?", options: ["A key made of two or more columns together", "A key that changes often", "A foreign key linking two tables", "A key stored in two databases"], answer: 0, explain: "A composite key uses several columns together to identify a row, for example (student_id, course_id)." },
+      { q: "What does ROLLBACK do?", options: ["Makes the transaction permanent", "Undoes all changes made by the current transaction", "Deletes the transaction log", "Commits half of the transaction"], answer: 1, explain: "ROLLBACK undoes everything the transaction did since it began; COMMIT makes it permanent." },
+      { q: "A candidate key that is not chosen as the primary key is called what?", options: ["An alternate key", "A superkey", "A foreign key", "A partial key"], answer: 0, explain: "Any candidate key not picked as the primary key is an alternate key." },
+    ]
+  },
+  {
+    id: "dbms",
+    lang: "DBMS",
+    level: "hard",
+    title: "DBMS Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "Every relation in BCNF is also in 3NF, but a relation in 3NF is not always in BCNF. Why?", options: ["BCNF is weaker than 3NF", "BCNF also requires every determinant to be a superkey, which 3NF does not", "3NF forbids all redundancy and BCNF allows some", "BCNF only applies to tables with a single key"], answer: 1, explain: "3NF allows a non-key attribute to determine a prime attribute; BCNF forbids every FD whose left side is not a superkey." },
+      { q: "T1 and T2 both read balance = 1000. T1 writes 1200 and commits; T2 writes 900 and commits, overwriting T1's change. What is this?", options: ["A dirty read", "A lost update", "A phantom read", "A deadlock"], answer: 1, explain: "T2's write overwrites T1's committed update, so T1's change is lost." },
+      { q: "A schedule is conflict-serializable. What else is always true of it?", options: ["It is also view-serializable", "It is never view-serializable", "It must use strict two-phase locking", "It cannot contain any writes"], answer: 0, explain: "Every conflict-serializable schedule is view-serializable, but the reverse is not true — some view-serializable schedules are not conflict-serializable." },
+      { q: "In a B-tree (not a B+ tree), where can data records live?", options: ["Only in the leaf nodes", "In internal nodes as well as leaf nodes", "Only in the root node", "Outside the tree, in a separate file"], answer: 1, explain: "A B-tree stores keys with their record pointers in every node; a B+ tree keeps data only in the leaves." },
+      { q: "Enrolments.student_id is a foreign key to Students.id with ON DELETE SET NULL. What happens when a Students row is deleted?", options: ["The delete is rejected", "The matching Enrolments rows are deleted too", "student_id becomes NULL in the matching Enrolments rows", "The Students row is kept"], answer: 2, explain: "ON DELETE SET NULL keeps the referencing rows but clears their foreign key to NULL." },
+    ]
+  },
+  {
+    id: "dbms",
+    lang: "DBMS",
+    level: "pro",
+    title: "DBMS Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "What is a cascadeless schedule?", options: ["A schedule with no transactions at all", "A schedule in which no transaction reads data written by an uncommitted transaction", "A schedule in which every transaction commits", "A schedule that uses no locks"], answer: 1, explain: "In a cascadeless schedule no transaction reads uncommitted data, so an abort can never force other transactions to abort." },
+      { q: "T1 writes a value, T2 reads it, then T1 aborts. What must happen to T2?", options: ["T2 can commit normally", "T2 must also abort — a cascading rollback", "T2 must wait for T1 to restart", "T2's read is simply ignored"], answer: 1, explain: "T2 read data that no longer exists once T1 aborts, so T2 must roll back too." },
+      { q: "What is a checkpoint in database recovery?", options: ["A backup of the whole database taken every hour", "A point where the DBMS flushes log records and dirty pages to disk, so recovery starts from there", "A lock placed on the whole database", "The moment a transaction commits"], answer: 1, explain: "At a checkpoint all log records and modified pages are written to stable storage, so recovery only needs to work forward from the last checkpoint." },
+      { q: "What is the difference between a primary index and a secondary index?", options: ["A primary index is on the field the file is ordered by; a secondary index is on any other field", "A primary index is faster in every case", "A secondary index can only be built on a primary key", "There is no difference"], answer: 0, explain: "A primary index is built on the ordering key field of an ordered file; a secondary index can be built on any non-ordering field." },
+      { q: "T1 reads row X, T2 updates and commits row X, then T1 reads row X again and gets a different value. What is this?", options: ["A dirty read", "A non-repeatable read", "A phantom read", "A lost update"], answer: 1, explain: "A non-repeatable read means the same row gives different values within one transaction because another transaction changed it." },
+    ]
+  },
+  {
+    id: "dbms",
+    lang: "DBMS",
+    level: "extraordinary",
+    title: "DBMS Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "Relation R(A, B, C, D) has FDs AB -> C, C -> B, B -> D. Which set is a candidate key?", options: ["AB", "AD", "A", "D"], answer: 0, explain: "AB+ is {A, B, C, D}: AB gives C, C gives B and B gives D. AD+ is only {A, D}, A+ is {A} and D+ is {D}, so AB is the only candidate key." },
+      { q: "A relation is in BCNF. Must it also be in 4NF?", options: ["Yes, BCNF is the strongest normal form", "No, BCNF checks only functional dependencies, so a multivalued dependency can still violate 4NF", "No, 4NF is weaker than BCNF", "Yes, but only if it has a single candidate key"], answer: 1, explain: "BCNF only restricts functional dependencies; 4NF additionally forbids non-trivial multivalued dependencies whose left side is not a superkey." },
+      { q: "Schedule S: r1(A) w2(A) w1(A) r2(A) w1(B) r2(B) w2(B) w2(A). Is S conflict-serializable?", options: ["Yes, equivalent to T1 then T2", "No, but it is view-serializable, equivalent to T1 then T2", "No, and it is not view-serializable either", "Yes, equivalent to T2 then T1"], answer: 1, explain: "The precedence graph has a cycle T1 -> T2 -> T1, so S is not conflict-serializable; but every read reads from the same writer as in T1 then T2, and the final writes match, so it is view-serializable." },
+      { q: "Which locking technique prevents phantom reads, where new rows appear in a range a transaction already read?", options: ["Locking single rows only", "Predicate locking — locking the condition (range) itself, not just existing rows", "Shared locks only", "No locking at all"], answer: 1, explain: "A predicate lock covers the whole condition, so no new row matching it can be inserted until the transaction ends." },
+      { q: "In multi-granularity locking, what does an intention-shared (IS) lock on a table mean?", options: ["The whole table is locked for writing", "The transaction intends to take shared locks on some rows of the table", "No other transaction may read the table", "The table is locked until the database shuts down"], answer: 1, explain: "An IS lock signals that shared locks will be taken on finer units below, so conflicting exclusive locks on the whole table are blocked." },
+    ]
+  },
+  {
+    id: "os",
+    lang: "Operating Systems",
+    level: "easy",
+    title: "Operating Systems Mock Test — Easy",
+    minutes: 10,
+    questions: [
+      { q: "What is the kernel of an operating system?", options: ["The desktop wallpaper program", "The core of the OS that runs in privileged mode and manages the hardware", "A user application", "A file manager"], answer: 1, explain: "The kernel is the privileged core of the OS; it manages the CPU, memory, files and devices." },
+      { q: "What is the difference between a program and a process?", options: ["A program is a file on disk; a process is a program in execution", "They are the same thing", "A process is a file; a program runs it", "A program uses memory, a process does not"], answer: 0, explain: "A program is passive code on disk; a process is that code running, with its own memory and state." },
+      { q: "A process is waiting for a disk read to finish. Which state is it in?", options: ["Ready", "Running", "Waiting (blocked)", "Terminated"], answer: 2, explain: "A process waiting for I/O is in the waiting (blocked) state until the I/O completes." },
+      { q: "What does the long-term (job) scheduler control?", options: ["Which process runs next on the CPU", "Which processes are admitted into the ready queue — the degree of multiprogramming", "How long a time quantum lasts", "Which page to evict from memory"], answer: 1, explain: "The long-term scheduler decides which jobs enter the system, controlling how many processes run at once." },
+      { q: "What is spooling?", options: ["Storing jobs on disk so the I/O of one job overlaps the computation of another", "A way to speed up the CPU", "Deleting old files automatically", "Compressing the disk"], answer: 0, explain: "Spooling queues I/O work on disk (for example print jobs) so slow devices do not hold up the CPU." },
+    ]
+  },
+  {
+    id: "os",
+    lang: "Operating Systems",
+    level: "intermediate",
+    title: "Operating Systems Mock Test — Intermediate",
+    minutes: 10,
+    questions: [
+      { q: "What is response time in CPU scheduling?", options: ["The time from submission until the process finishes", "The time from submission until the first response is produced", "The time a process spends waiting for I/O", "The time of one context switch"], answer: 1, explain: "Response time measures how quickly a process first reacts, not when it completes." },
+      { q: "What is the convoy effect?", options: ["Short processes finishing quickly", "Short processes stuck behind one long process under FCFS", "The CPU overheating under load", "Many processes arriving at the same time"], answer: 1, explain: "Under FCFS, one long job at the front delays every short job behind it — the convoy effect." },
+      { q: "What is the main difference between a mutex and a binary semaphore?", options: ["There is no difference", "A mutex has ownership — only the thread that locked it may unlock it; a binary semaphore can be signalled by any process", "A mutex can be held by many processes at once", "A binary semaphore is faster in every case"], answer: 1, explain: "A mutex is owned by the thread that locked it; a binary semaphore has no owner and any process may signal it." },
+      { q: "What is starvation in operating systems?", options: ["A process that waits indefinitely because others keep getting the resource first", "A process that uses too much memory", "A deadlock between two processes", "A process that crashes on start"], answer: 0, explain: "Starvation is indefinite waiting: higher-priority work keeps arriving ahead of the starving process." },
+      { q: "What is demand paging?", options: ["Loading every page of a process at start-up", "Loading a page into memory only when it is first referenced", "Loading pages in alphabetical order", "Never loading pages from disk"], answer: 1, explain: "With demand paging, a page is loaded only when the process touches it; the first touch causes a page fault that loads it." },
+    ]
+  },
+  {
+    id: "os",
+    lang: "Operating Systems",
+    level: "hard",
+    title: "Operating Systems Mock Test — Hard",
+    minutes: 10,
+    questions: [
+      { q: "P1 (arrival 0, burst 6), P2 (arrival 2, burst 8), P3 (arrival 4, burst 7), P4 (arrival 5, burst 3) run under FCFS. What is the average turnaround time?", options: ["13.50", "12.50", "15.25", "7.50"], answer: 0, explain: "Completion times are 6, 14, 21 and 24, so turnarounds are 6, 12, 17 and 19, averaging 13.5." },
+      { q: "For the same four processes, what is the average waiting time under non-preemptive SJF?", options: ["5.00", "7.50", "6.50", "8.75"], answer: 0, explain: "Order is P1, P4, P3, P2; waiting times are 0, 1, 5 and 14, averaging 5.0." },
+      { q: "What is aging in CPU scheduling?", options: ["Making processes older so they use less CPU", "Gradually raising the priority of a waiting process so it cannot starve", "Killing processes that wait too long", "Lowering the priority of new processes"], answer: 1, explain: "Aging raises a waiting process's priority over time, so even the lowest-priority job eventually runs." },
+      { q: "What is the difference between C-SCAN and C-LOOK disk scheduling?", options: ["C-LOOK goes to the disk end, C-SCAN does not", "C-LOOK only travels as far as the last request in each direction, while C-SCAN travels to the disk end", "C-LOOK serves requests in arrival order", "There is no difference"], answer: 1, explain: "C-LOOK is C-SCAN without the wasted travel to the disk end; it reverses at the last request instead." },
+      { q: "What does the progress requirement of the critical-section problem say?", options: ["A process inside its critical section must leave within a time limit", "If no process is in the critical section, the choice of who enters next cannot be delayed by processes that do not want to enter", "Every waiting process must enter within a fixed number of turns", "Only one process may ever request the critical section"], answer: 1, explain: "Progress means the entry decision is made only by processes that want to enter, and it cannot be postponed forever; the fixed-number-of-turns rule is bounded waiting, a separate requirement." },
+    ]
+  },
+  {
+    id: "os",
+    lang: "Operating Systems",
+    level: "pro",
+    title: "Operating Systems Mock Test — Pro",
+    minutes: 10,
+    questions: [
+      { q: "P1 (burst 6), P2 (burst 4), P3 (burst 5), all arriving at 0, run under Round Robin with quantum 3. When does P2 finish?", options: ["13", "12", "15", "10"], answer: 0, explain: "Timeline: P1 0-3, P2 3-6, P3 6-9, P1 9-12, P2 12-13, so P2 finishes at 13." },
+      { q: "What is the difference between preemptive and non-preemptive scheduling?", options: ["Preemptive scheduling never switches processes", "Preemptive scheduling can take the CPU away from a running process; non-preemptive lets it run until it finishes or blocks", "Non-preemptive scheduling is only for real-time systems", "There is no difference"], answer: 1, explain: "A preemptive scheduler can interrupt a running process (for example when its quantum ends); a non-preemptive one cannot." },
+      { q: "In the bounded-buffer (producer-consumer) problem, what do the empty and full semaphores count?", options: ["Empty counts filled slots and full counts free slots", "Empty counts free slots and full counts filled slots", "Both count the total buffer size", "Empty counts producers and full counts consumers"], answer: 1, explain: "Empty starts at the buffer size and falls as items are added; full starts at 0 and rises as items are added." },
+      { q: "Which page replacement algorithm never shows Belady's anomaly?", options: ["FIFO", "LRU", "Random replacement", "All of them can show it"], answer: 1, explain: "LRU is a stack algorithm, so giving it more frames can never increase its page faults; FIFO can." },
+      { q: "What is the main difference between paging and segmentation?", options: ["Paging splits memory into fixed-size pages; segmentation splits it into variable-size logical units such as code, data and stack", "Segmentation uses fixed-size blocks and paging uses variable sizes", "Paging is for disks and segmentation is for memory", "There is no difference"], answer: 0, explain: "Paging divides memory into equal fixed pages; segmentation divides it by logical meaning, into units of different sizes." },
+    ]
+  },
+  {
+    id: "os",
+    lang: "Operating Systems",
+    level: "extraordinary",
+    title: "Operating Systems Mock Test — Extraordinary",
+    minutes: 10,
+    questions: [
+      { q: "TLB hit ratio is 90%, TLB access is 10 ns, memory access is 100 ns. What is the effective access time?", options: ["120 ns", "110 ns", "210 ns", "100 ns"], answer: 0, explain: "Hit costs 10 + 100 = 110 ns; miss costs 10 + 100 + 100 = 210 ns. EAT = 0.9 x 110 + 0.1 x 210 = 120 ns." },
+      { q: "What is the difference between a page fault and a segmentation fault?", options: ["They are the same thing", "A page fault means the page is on disk and can be loaded; a segmentation fault means the process touched memory it is not allowed to access", "A segmentation fault can be fixed by loading a page", "A page fault always crashes the program"], answer: 1, explain: "A page fault is handled by loading the missing page; a segmentation fault is an illegal access and kills the process." },
+      { q: "In the many-to-one thread model, all user threads map to a single kernel thread. If one user thread blocks on I/O, what happens?", options: ["Only that thread blocks", "The whole process blocks, because there is only one kernel thread", "Another kernel thread takes over automatically", "The process is killed"], answer: 1, explain: "With only one kernel thread, a blocking system call blocks it, so no user thread of the process can run." },
+      { q: "What happens to a child process when its parent dies before the child finishes?", options: ["It is killed at once", "It becomes an orphan and is adopted by the init process", "It becomes a zombie forever", "It takes over its parent's pid"], answer: 1, explain: "An orphaned process is adopted by init (pid 1), which waits for it so it is reaped when it exits." },
+      { q: "What is the difference between a hard link and a soft (symbolic) link?", options: ["A hard link is another directory entry pointing to the same inode; a soft link is a separate file holding the path of its target", "A soft link shares the inode; a hard link stores a path", "A hard link can point to a directory", "There is no difference"], answer: 0, explain: "A hard link is a second name for the same inode, so deleting one name leaves the file; a soft link is a small file containing a path, and it dangles if the target is deleted." },
     ]
   },
 ];

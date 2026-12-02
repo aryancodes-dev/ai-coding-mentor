@@ -1,9 +1,9 @@
-/* AI Coding Mentor service worker (v2.4.2): cache-first for static assets, network-first for /api.
-   v2.4.2: the cache name MUST change on every release. Before this, the
+/* AI Coding Mentor service worker (v2.5.0): cache-first for static assets, network-first for /api.
+   v2.5.0: the cache name MUST change on every release. Before this, the
    name stayed 'acm-v2' since v2.0.0 and sw.js itself never changed, so
    the browser never installed a new worker and users kept the old
    CSS/JS forever even after uploading a new version. */
-var CACHE = 'acm-v2.4.2';
+var CACHE = 'acm-v2.5.0';
 var STATIC_ASSETS = [
   './', 'index.html', 'auth.html', 'help.html', 'offline.html',
   'level-test.html', 'paths.html', 'mentor.html', 'trainer.html',

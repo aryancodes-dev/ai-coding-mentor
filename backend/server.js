@@ -11,6 +11,7 @@ const { examRoutes } = require('./src/routes/exam');
 const { certRoutes } = require('./src/routes/cert');
 const { proRoutes, handleProWebhook } = require('./src/routes/pro');
 const { adminRoutes } = require('./src/routes/admin');
+const { publicRoutes } = require('./src/routes/public');
 const { processDueReviews } = require('./src/review');
 const { emailConfigured } = require('./src/mailer');
 
@@ -64,7 +65,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     ok: true,
     status: 'alive',
-    version: '2.0.0',
+    version: '2.1.0',
     apps: ['ai-coding-mentor'],
   });
 });
@@ -80,6 +81,8 @@ app.use('/api', examRoutes(db));
 app.use('/api', certRoutes(db));
 app.use('/api', proRoutes(db));
 app.use('/api', adminRoutes(db));
+// v2.5.0: public site config (ad settings). No auth, no database.
+app.use('/api', publicRoutes());
 
 // 404 for unknown API routes (keeps the JSON shape consistent).
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Unknown API route.' }));

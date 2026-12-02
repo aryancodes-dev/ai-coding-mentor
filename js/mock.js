@@ -1,5 +1,5 @@
-/* js/mock.js — mock tests + interviews page (v2.0.0).
-   40 timed tests: 8 paths x 5 levels (Easy, Intermediate, Hard, Pro,
+/* js/mock.js — mock tests + interviews page (v2.5.0).
+   80 timed tests: 16 paths x 5 levels (Easy, Intermediate, Hard, Pro,
    Extraordinary), 5 questions in 10 minutes each. A level unlocks
    after passing the previous one (60% or more). Passing a mock test
    records the level pass, which also counts towards the exam practice

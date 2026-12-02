@@ -54,11 +54,16 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 60vh; }
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
+/* v2.4.1: the sticky header must be on #app-header (the JS-injected
+   wrapper). .site-header alone cannot stick — its parent is only as
+   tall as the header itself, so the header scrolled away on Help and
+   Settings and the user had to scroll all the way back up. */
+#app-header { position: sticky; top: 0; z-index: 60; }
 .site-header .header-inner {
   max-width: 1100px; margin: 0 auto; padding: 12px 16px;
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); white-space: nowrap; flex-shrink: 0; }
 .logo:hover { text-decoration: none; }
 .logo-mark {
   width: 36px; height: 36px; border-radius: 9px; flex: 0 0 auto;
@@ -105,7 +110,7 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 60vh; }
 .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-block { width: 100%; }
-.btn-sm { padding: 7px 12px; font-size: 0.9rem; border-radius: 8px; }
+.btn-sm { padding: 7px 12px; font-size: 0.9rem; border-radius: 8px; white-space: nowrap; }
 
 /* Cards / grid */
 .card {
@@ -116,14 +121,10 @@ main.container { padding-top: 24px; padding-bottom: 48px; min-height: 60vh; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  /* Desktop nav: one row, never wrapped into 2-3 rows. The 15 links do
-     not fit the 1100px header in one row, so the row scrolls horizontally
-     instead of wrapping. The hamburger (below 960px, incl. under 768px)
-     is untouched. */
-  .site-header .header-inner { flex-wrap: nowrap; }
-  .nav { display: flex; width: auto; flex-direction: row; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; }
-  .nav a { flex: 0 0 auto; }
-  .nav-toggle { display: none; }
+  /* v2.4.1 nav: hamburger menu at EVERY width. The 15 links do not fit
+     a single row even at 1920px, so the v2.3.0 horizontal-scroll row
+     hid Help, Settings and Pro off-screen to the right. The dropdown
+     menu shows every link; nothing is hidden. */
   .header-actions { margin-left: auto; }
 }
 
@@ -413,3 +414,28 @@ body.exam-blurred main, body.exam-blurred #app-header, body.exam-blurred #app-fo
 .ad-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
 #adblock-wall { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
 #adblock-wall .adblock-card { max-width: 480px; text-align: center; }
+
+/* v2.4.1 — whole Pro card is tappable, not just the Pay button. */
+#pro-card { cursor: pointer; }
+#pro-card:hover { border-color: var(--accent); }
+#pro-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pro-card a, #pro-card button { cursor: pointer; }
+
+/* v2.4.1 — Pro upsell popup (free users only, once per 24h). */
+#pro-popup { position: fixed; inset: 0; z-index: 9000; background: rgba(2, 6, 23, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pro-popup-card { max-width: 420px; width: 100%; text-align: center; position: relative; }
+.pro-popup-close { position: absolute; top: 6px; right: 12px; background: none; border: none; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.pro-popup-card h2 { margin-top: 10px; }
+
+/* v2.4.1 — spinner while the payment order is being created
+   (the free backend sleeps and takes a few seconds to wake). */
+.pay-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: pay-spin 0.8s linear infinite; vertical-align: -2px; }
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+
+/* v2.4.1 — floating AI button must not cover content. */
+.assistant-fab { transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease; }
+.assistant-fab-hidden { transform: translateY(90px); opacity: 0; pointer-events: none; }
+body.nav-open .assistant-fab { display: none; }
+/* Footer clearance: the last links must be able to scroll above the
+   floating button, so the footer gets room underneath. */
+.site-footer { padding-bottom: 96px; }

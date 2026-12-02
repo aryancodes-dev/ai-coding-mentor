@@ -1,4 +1,4 @@
-/* AI Coding Mentor — Settings page logic (v2.0.0).
+/* AI Coding Mentor — Settings page logic (v2.4.1).
    User-facing sections only: Profile, Theme, Language, Notifications,
    Pro plan + Transactions, Learning data, Advanced, Help, About.
    There is NO backend-connection section and NO key section anywhere

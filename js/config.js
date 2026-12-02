@@ -1,4 +1,4 @@
-/* AI Coding Mentor — platform configuration (v2.0.0).
+/* AI Coding Mentor — platform configuration (v2.4.1).
    The backend is the platform's own Render service, named exactly
    ai-coding-mentor-backend. Render gave it the public URL
    https://ai-coding-mentor-backend-2w8r.onrender.com (the plain
@@ -10,6 +10,6 @@
    says so honestly. */
 var ACM_CONFIG = {
   BACKEND_URL: 'https://ai-coding-mentor-backend-2w8r.onrender.com',
-  VERSION: '2.0.0',
+  VERSION: '2.4.1',
   APP_NAME: 'AI Coding Mentor'
 };

@@ -5,7 +5,7 @@
    records the level pass, which also counts towards the exam practice
    set. Auto-submit at 0:00, score screen with per-question review,
    results saved via ACM.progress.recordMock.
-   Interviews: 20 expandable Q&A cards. (v2.4.0: the AI Interviewer
+   Interviews: 20 expandable Q&A cards. (v2.4.1: the AI Interviewer
    button was removed — it only showed a toast and the feature did
    not exist. Nothing is Pro-locked now; Pro only removes ads.) */
 (function () {

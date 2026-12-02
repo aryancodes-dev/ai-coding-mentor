@@ -140,7 +140,7 @@
     html += '</div><div id="check-feedback" aria-live="polite"></div>';
     html += '<p><button type="button" class="btn btn-primary" id="mark-done"' + (d ? " disabled" : "") + ">" +
       (d ? "Lesson done" : "Mark as done") + "</button></p>";
-    /* v2.4.0 ads: free users see an ad after every 3rd lesson
+    /* v2.4.1 ads: free users see an ad after every 3rd lesson
        (lessons 3 and 6). js/ads.js fills or removes the slot;
        Pro users never see it. */
     if ((i + 1) % 3 === 0) {

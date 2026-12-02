@@ -1,7 +1,7 @@
-/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.0).
+/* AI Coding Mentor — Strict anti-cheat exam page (v2.4.1).
    Login REQUIRED (redirects to auth.html when not logged in).
    Practice set must be completed before the exam unlocks.
-   v2.4.0: exams are FREE — no Pro plan needed. 20 questions per
+   v2.4.1: exams are FREE — no Pro plan needed. 20 questions per
    exam (was 10): Basic needs 18/20 (90%), Hard needs 19/20 (95%).
    Rules, all enforced here:
    - DESKTOP-ONLY: on mobile (touch / small screen) the page shows

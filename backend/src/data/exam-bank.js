@@ -1,7 +1,7 @@
 // src/data/exam-bank.js — server-side certificate exam question bank (v2.0.0).
 // Original questions written for the AI Coding Mentor certificate exams.
 // 8 paths x 2 tiers (Basic / Hard) x 20 questions = 320 questions.
-// v2.4.0: every question is HARD — no easy questions. Basic tier is
+// v2.4.1: every question is HARD — no easy questions. Basic tier is
 // hard fundamentals (tricky core semantics, edge cases); Hard tier
 // is expert-level (spec subtleties, advanced behaviour).
 // Each question: { id, q, options: [4 strings], answer: index of correct option }.

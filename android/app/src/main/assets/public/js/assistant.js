@@ -340,6 +340,24 @@
   function init() {
     if (document.getElementById('assistant-fab')) return;
     build();
+    /* v2.4.1: the floating AI button covers the last words of lines
+       at the right edge while the user reads. Hide it while scrolling
+       down; bring it back when scrolling up. */
+    var lastY = window.scrollY || 0;
+    var fabHidden = false;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      var fab = document.getElementById('assistant-fab');
+      if (!fab) return;
+      if (y > lastY + 8 && !fabHidden) {
+        fabHidden = true;
+        fab.classList.add('assistant-fab-hidden');
+      } else if (y < lastY - 8 && fabHidden) {
+        fabHidden = false;
+        fab.classList.remove('assistant-fab-hidden');
+      }
+      lastY = y;
+    }, { passive: true });
   }
 
   window.ACM_ASSISTANT = { init: init, open: open, close: close, ask: ask };

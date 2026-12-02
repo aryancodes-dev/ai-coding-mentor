@@ -18,6 +18,7 @@
   <meta name="twitter:image" content="https://aryancodes-dev.github.io/ai-coding-mentor/assets/icon-512.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +58,7 @@
         <p><a class="btn btn-ghost" href="paths.html">Start learning free</a></p>
       </section>
 
-      <section class="card" aria-labelledby="pro-plan-heading">
+      <section class="card" id="pro-card" aria-labelledby="pro-plan-heading" tabindex="0" role="button" aria-label="Pro plan, 89 rupees per month. Tap anywhere on this card to pay.">
         <h2 id="pro-plan-heading">Pro — ₹89/month</h2>
         <ul>
           <li>No ads anywhere — no ad after lessons, no ad on any page</li>
@@ -66,8 +67,9 @@
           <li>Support keeping the platform free for everyone</li>
         </ul>
         <div id="pro-action" aria-live="polite">
-          <p class="muted small">You need to be logged in before you pay, so your payment and Pro status can be linked to your account. <a href="auth.html">Log in / Register</a></p>
+          <p class="muted small" id="login-hint">You need to be logged in before you pay, so your payment and Pro status can be linked to your account. <a href="auth.html">Log in / Register</a></p>
           <p><button type="button" class="btn btn-primary" id="pay-btn">Pay ₹89/month with Razorpay</button></p>
+          <p class="muted small">Tap anywhere on this card to pay — UPI, QR, card, netbanking, wallet.</p>
           <p id="pay-status" aria-live="polite"></p>
         </div>
       </section>

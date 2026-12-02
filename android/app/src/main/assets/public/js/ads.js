@@ -1,4 +1,4 @@
-/* AI Coding Mentor — Ads (v2.4.0).
+/* AI Coding Mentor — Ads (v2.4.1).
    Free users see an ad after every 3rd lesson; Pro users see none.
    HOW TO CONNECT REAL ADS (Aryan): set provider to 'adsense' below
    and fill in client + slot + probeUrl once you have an AdSense
@@ -12,7 +12,13 @@
    interrupted, certificates must always be verifiable, and a Pro
    user with a blocker must still be able to log in. Honest limit:
    client-side detection stops casual blocking; a determined user
-   can bypass any client-side check. */
+   can bypass any client-side check.
+   PRO POPUP (v2.4.1): free users see a "Pay Rs 89 — Remove Ads"
+   popup once, 8 seconds after the site opens, and once more 3
+   seconds after the first ad they actually see (whichever comes
+   first — at most once per 24 hours per device). Pro users never
+   see it. It never runs on exam, certificate, verify, auth or
+   pricing pages, and never while the blocker wall is showing. */
 (function () {
   'use strict';
 
@@ -29,6 +35,12 @@
 
   /* Pages where the blocker wall never runs (see header). */
   var WALL_EXCLUDED = ['exam.html', 'certificate.html', 'verify.html', 'auth.html'];
+  /* Pages where the Pro popup never runs: the wall list, plus
+     pricing (the user is already looking at the pay box). */
+  var POPUP_EXCLUDED = WALL_EXCLUDED.concat(['pricing.html']);
+  var POPUP_DELAY_MS = 8000;       /* first popup: 8s after the site opens */
+  var POPUP_AFTER_AD_MS = 3000;    /* 3s after the first ad the user sees */
+  var POPUP_COOLDOWN_MS = 24 * 60 * 60 * 1000; /* at most once per 24h */
 
   function currentPage() {
     try {
@@ -61,6 +73,7 @@
     if (!el || el.getAttribute('data-ad-filled')) return;
     if (isPro()) { el.remove(); return; }
     el.setAttribute('data-ad-filled', '1');
+    schedulePopupAfterAd(el);
     if (ADS_CONFIG.provider === 'adsense' && ADS_CONFIG.client && ADS_CONFIG.slot) {
       el.innerHTML = '<span class="ad-label">Advertisement</span>' +
         '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(ADS_CONFIG.client) +
@@ -173,6 +186,82 @@
     });
   }
 
+  /* ---- Pro upsell popup ---- */
+  var popupEl = null;
+  var adPopupTimer = null;
+
+  function popupShownThisSession() {
+    try { return sessionStorage.getItem('acm_pro_popup_session') === '1'; } catch (e) { return false; }
+  }
+  function markPopupShown() {
+    try { sessionStorage.setItem('acm_pro_popup_session', '1'); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('acm_pro_popup_last', String(Date.now())); } catch (e) { /* ignore */ }
+  }
+  function popupShownRecently() {
+    try {
+      var last = parseInt(localStorage.getItem('acm_pro_popup_last') || '0', 10);
+      return !!last && (Date.now() - last) < POPUP_COOLDOWN_MS;
+    } catch (e) { return false; }
+  }
+  function canShowPopup() {
+    if (isPro()) return false;
+    if (POPUP_EXCLUDED.indexOf(currentPage()) !== -1) return false;
+    if (wallEl) return false;
+    if (popupEl) return false;
+    if (popupShownThisSession()) return false;
+    if (popupShownRecently()) return false;
+    return true;
+  }
+  function dismissPopup() {
+    markPopupShown();
+    if (popupEl) { popupEl.remove(); popupEl = null; }
+  }
+  function showProPopup() {
+    if (!canShowPopup()) return;
+    markPopupShown();
+    popupEl = document.createElement('div');
+    popupEl.id = 'pro-popup';
+    popupEl.setAttribute('role', 'dialog');
+    popupEl.setAttribute('aria-label', 'Go Pro to remove ads');
+    popupEl.innerHTML = '<div class="pro-popup-card card"><button type="button" class="pro-popup-close" aria-label="Close">&times;</button>' +
+      '<h2>Remove all ads</h2>' +
+      '<p>Free learning shows a short ad after every 3rd lesson. Go <strong>Pro — ₹89/month</strong> and learn with zero ads, anywhere.</p>' +
+      '<p><a class="btn btn-primary" href="pricing.html">Pay ₹89 — Remove Ads</a></p>' +
+      '<p><button type="button" class="btn btn-ghost pro-popup-later">Maybe later</button></p></div>';
+    document.body.appendChild(popupEl);
+    popupEl.querySelector('.pro-popup-close').addEventListener('click', dismissPopup);
+    popupEl.querySelector('.pro-popup-later').addEventListener('click', dismissPopup);
+    popupEl.addEventListener('click', function (e) { if (e.target === popupEl) dismissPopup(); });
+  }
+  function maybeShowPopup() {
+    if (!canShowPopup()) return;
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', function onVis() {
+        if (!document.hidden) { document.removeEventListener('visibilitychange', onVis); maybeShowPopup(); }
+      });
+      return;
+    }
+    showProPopup();
+  }
+  /* After the first ad the user actually SEES on screen, offer Pro
+     3 seconds later — that is when the value is clearest. Only once;
+     showing it after every ad would drive users away. */
+  function schedulePopupAfterAd(el) {
+    if (!el || adPopupTimer || popupShownThisSession() || popupShownRecently()) return;
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            io.disconnect();
+            adPopupTimer = setTimeout(maybeShowPopup, POPUP_AFTER_AD_MS);
+            return;
+          }
+        }
+      }, { threshold: 0.2 });
+      io.observe(el);
+    } catch (e) { /* observer unavailable; the 8-second popup still runs */ }
+  }
+
   function init() {
     fillAllSlots();
     /* Lesson slots are rendered dynamically (paths.js), so watch for
@@ -181,12 +270,16 @@
       var obs = new MutationObserver(function () { fillAllSlots(); });
       if (document.body) obs.observe(document.body, { childList: true, subtree: true });
     } catch (e) { /* observer unavailable; slots are filled on load */ }
+    /* Pro popup: 8 seconds after the site opens (free users only). */
+    if (POPUP_EXCLUDED.indexOf(currentPage()) === -1) {
+      setTimeout(maybeShowPopup, POPUP_DELAY_MS);
+    }
     if (WALL_EXCLUDED.indexOf(currentPage()) !== -1) return;
     setTimeout(runCheck, 600);
   }
 
   if (typeof window.ACM === 'undefined') window.ACM = {};
-  window.ACM.ads = { isPro: isPro, fillSlots: fillAllSlots, check: runCheck };
+  window.ACM.ads = { isPro: isPro, fillSlots: fillAllSlots, check: runCheck, showPopup: maybeShowPopup };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

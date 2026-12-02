@@ -338,9 +338,15 @@
           toggle.addEventListener('click', function () {
             var open = navEl.classList.toggle('open');
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            /* v2.4.1: hide the floating AI button while the menu is open —
+               it used to cover the Log in button in the open menu. */
+            document.body.classList.toggle('nav-open', open);
           });
           navEl.addEventListener('click', function (e) {
-            if (e.target && e.target.tagName === 'A') navEl.classList.remove('open');
+            if (e.target && e.target.tagName === 'A') {
+              navEl.classList.remove('open');
+              document.body.classList.remove('nav-open');
+            }
           });
         }
         var themeBtn = header.querySelector('[data-acm-theme]');
@@ -371,7 +377,7 @@
     progress: progress,
     ai: ai,
     esc: esc,
-    config: (typeof ACM_CONFIG !== 'undefined' ? ACM_CONFIG : { VERSION: '2.0.0' }),
+    config: (typeof ACM_CONFIG !== 'undefined' ? ACM_CONFIG : { VERSION: '2.4.1' }),
     levels: LEVELS,
     levelLabels: LEVEL_LABELS,
     backendUrl: BACKEND_URL
@@ -393,7 +399,7 @@
     if (typeof window.ACM_ASSISTANT !== 'undefined' && window.ACM_ASSISTANT.init) {
       window.ACM_ASSISTANT.init();
     }
-    /* Ads (v2.4.0): free users see an ad after every 3rd lesson and
+    /* Ads (v2.4.1): free users see an ad after every 3rd lesson and
        a blocker wall when an ad blocker is on; Pro users see none.
        Loaded here so every page gets it without editing each HTML
        file. js/ads.js does the work; ads are optional — the site

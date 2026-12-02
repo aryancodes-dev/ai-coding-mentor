@@ -1,4 +1,4 @@
-/* AI Coding Mentor — Pricing / Pro checkout (v2.4.0).
+/* AI Coding Mentor — Pricing / Pro checkout (v2.4.1).
    Pro is Rs. 89/month and removes ads. Everything else — lessons,
    trainer, mock tests, exams, certificates — is free for everyone.
    The Pay button calls POST /api/pro/order,
@@ -15,11 +15,22 @@
 
   var payBtn = document.getElementById('pay-btn');
   var statusEl = document.getElementById('pay-status');
+  var proCard = document.getElementById('pro-card');
+  var loginHint = document.getElementById('login-hint');
   if (!payBtn) return;
 
-  function setStatus(msg, isError) {
+  function setStatus(msg, isError, showSpinner) {
     if (!statusEl) return;
-    statusEl.textContent = msg || '';
+    statusEl.textContent = '';
+    if (showSpinner) {
+      var sp = document.createElement('span');
+      sp.className = 'pay-spinner';
+      sp.setAttribute('aria-hidden', 'true');
+      statusEl.appendChild(sp);
+      statusEl.appendChild(document.createTextNode(' ' + (msg || '')));
+    } else {
+      statusEl.textContent = msg || '';
+    }
     if (isError) {
       statusEl.setAttribute('role', 'alert');
       statusEl.style.cssText = 'display:block; border:2px solid var(--danger); background:var(--surface); color:var(--danger); font-weight:700; padding:12px 14px; border-radius:10px; margin-top:12px;';
@@ -32,6 +43,8 @@
   function refreshState() {
     var user = ACM.auth.currentUser();
     var pro = ACM.progress.get().pro || {};
+    /* Logged-in users must never see the "log in before you pay" line. */
+    if (loginHint) loginHint.style.display = user.guest ? '' : 'none';
     if (pro.active && pro.until) {
       payBtn.textContent = 'Pro active until ' + pro.until;
       payBtn.disabled = true;
@@ -44,7 +57,11 @@
     }
   }
 
-  payBtn.addEventListener('click', function () {
+  /* The whole Pro card is tappable, not just the small Pay button:
+     a tap anywhere on the card (title, features, empty space) starts
+     the same pay flow. Taps on links inside the card (Log in) keep
+     their normal behaviour. Keyboard: Enter/Space on the card pays. */
+  function startPay() {
     var user = ACM.auth.currentUser();
     if (user.guest) {
       window.location.href = 'auth.html';
@@ -52,8 +69,9 @@
     }
     var pro = ACM.progress.get().pro || {};
     if (pro.active) return;
+    if (payBtn.disabled) return;
     payBtn.disabled = true;
-    setStatus('Creating your secure payment order…');
+    setStatus('Creating your secure payment order… This can take a few seconds while the server wakes up — please wait.', false, true);
     ACM.api.post('/api/pro/order', { plan: 'pro' }).then(function (res) {
       if (!res || res.offline) {
         payBtn.disabled = false;
@@ -133,7 +151,24 @@
       payBtn.disabled = false;
       setStatus('Pro payments cannot be started right now. No money was taken. Please try again in a little while.', true);
     });
+  }
+
+  payBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    startPay();
   });
+  if (proCard) {
+    proCard.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
+      startPay();
+    });
+    proCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startPay();
+      }
+    });
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     ACM.nav.render();
